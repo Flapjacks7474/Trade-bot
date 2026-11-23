@@ -12,12 +12,58 @@ void split(const std::string& s, char c, std::string& a, std::string& b) {
 }
 }
 
+// ================================================================================================= garage / racing saves
+namespace {
+Json strArr(const std::vector<std::string>& v) { Json a = Json::makeArray(); for (const auto& x : v) a.push(Json::makeString(x)); return a; }
+std::vector<std::string> strVec(const Json& a) { std::vector<std::string> v; for (const Json& x : a.items()) v.push_back(x.str()); return v; }
+template <class T> Json numMap(const std::map<std::string, T>& m) { Json o = Json::makeObject(); for (const auto& kv : m) o.set(kv.first, Json::makeNumber(static_cast<double>(kv.second))); return o; }
+
+Json captureGarage(const GarageState& g) {
+    Json cars = Json::makeArray();
+    for (const OwnedCar& c : g.cars)
+        cars.push(Json::makeObject().set("id", Json::makeString(c.id)).set("def", Json::makeString(c.def)).set("garage", Json::makeString(c.garage))
+                  .set("state", Json::makeString(c.state)).set("color", Json::makeString(c.color)).set("damage", Json::makeNumber(c.damage))
+                  .set("km", Json::makeNumber(c.km)).set("x", Json::makeNumber(c.x)).set("z", Json::makeNumber(c.z)).set("heading", Json::makeNumber(c.heading))
+                  .set("repairs", Json::makeNumber(c.repairs)).set("upgrades", strArr(c.upgrades)));
+    return Json::makeObject().set("cars", cars).set("active", Json::makeString(g.active)).set("preset", Json::makeString(g.preset))
+        .set("next", Json::makeNumber(g.next)).set("slots", numMap(g.slots));
+}
+
+GarageState restoreGarage(const Json& s) {
+    GarageState g;
+    for (const Json& j : s["cars"].items()) {
+        OwnedCar c; c.id = j["id"].str(); c.def = j["def"].str(); c.garage = j["garage"].str(); c.state = j["state"].strOr("Stored");
+        c.color = j["color"].strOr("#9b2226"); c.damage = j["damage"].num(); c.km = j["km"].num(); c.x = j["x"].num(); c.z = j["z"].num();
+        c.heading = j["heading"].num(); c.repairs = j["repairs"].integer(); c.upgrades = strVec(j["upgrades"]);
+        g.cars.push_back(c);
+    }
+    g.active = s["active"].str(); g.preset = s["preset"].strOr("Street"); g.next = s["next"].integer(1);
+    for (const auto& kv : s["slots"].members()) g.slots[kv.first] = kv.second.integer();
+    return g;
+}
+
+Json captureRacing(const RacingState& r) {
+    return Json::makeObject().set("points", Json::makeNumber(r.points)).set("attempts", numMap(r.attempts)).set("wins", numMap(r.wins))
+        .set("best", numMap(r.best)).set("resolved", strArr(r.resolved));
+}
+
+RacingState restoreRacing(const Json& s) {
+    RacingState r; r.points = s["points"].integer();
+    for (const auto& kv : s["attempts"].members()) r.attempts[kv.first] = kv.second.integer();
+    for (const auto& kv : s["wins"].members()) r.wins[kv.first] = kv.second.integer();
+    for (const auto& kv : s["best"].members()) r.best[kv.first] = kv.second.num();
+    r.resolved = strVec(s["resolved"]);
+    return r;
+}
+}
+
 // ================================================================================================= data
 bool GameData::load(const std::function<std::string(const std::string&)>& read, std::vector<std::string>& errors) {
     struct Src { const char* path; const char* member; Json* out; };
     const Src srcs[] = { { "Missions/chapter1.json", "Missions", &missions }, { "Dialogue/chapter1_dialogue.json", "Dialogues", &dialogues },
                          { "Dialogue/npc_conversations.json", "Rules", &rules }, { "Characters/npc_profiles.json", "Npcs", &npcs },
-                         { "World/southside_layout.json", nullptr, &layout } };
+                         { "World/southside_layout.json", nullptr, &layout }, { "Vehicles/vehicles.json", nullptr, &vehicles },
+                         { "Racing/races.json", "Races", &races } };
     const size_t before = errors.size();
     for (const Src& s : srcs) {
         const std::string text = read(s.path);
@@ -246,6 +292,7 @@ Json Game::capture(double px, double pz) const {
         .set("missions", missions->capture())
         .set("player", Json::makeObject().set("contacts", c).set("inventory", inv))
         .set("fightCount", Json::makeNumber(fightCount))
+        .set("garage", captureGarage(garage)).set("racing", captureRacing(racing))
         .set("world", world->capture())
         .set("pos", Json::makeObject().set("x", Json::makeNumber(px)).set("z", Json::makeNumber(pz)));
 }
@@ -260,10 +307,157 @@ bool Game::restore(const Json& s) {
     contacts.clear(); for (const Json& x : s["player"]["contacts"].items()) contacts.push_back(x.str());
     inventory.clear(); for (const auto& kv : s["player"]["inventory"].members()) inventory[kv.first] = kv.second.integer();
     fightCount = s["fightCount"].integer();
+    garage = restoreGarage(s["garage"]);
+    racing = restoreRacing(s["racing"]);
     world->restore(s["world"]);
     savedX = s["pos"]["x"].num(); savedZ = s["pos"]["z"].num();
     lastHour_ = -1;
     return true;
+}
+
+// ================================================================================================= garage
+const Json* Game::vehicleDef(const std::string& id) const { for (const Json& v : data_.vehicles["Vehicles"].items()) if (v["Id"].str() == id) return &v; return nullptr; }
+const Json* Game::garageDef(const std::string& id) const { for (const Json& g : data_.vehicles["Garages"].items()) if (g["Id"].str() == id) return &g; return nullptr; }
+bool Game::ownsGarage(const std::string& id) const { const Json* g = garageDef(id); return g && (*g)["StarterOwned"].boolean(); }
+
+int Game::capacity(const std::string& id) const {
+    const Json* g = garageDef(id); if (!g || !ownsGarage(id)) return 0;
+    auto extra = garage.slots.find(id);
+    return std::min((*g)["MaxCapacity"].integer(), (*g)["BaseCapacity"].integer() + (extra == garage.slots.end() ? 0 : extra->second));
+}
+
+int Game::assigned(const std::string& id) const { int n = 0; for (const OwnedCar& c : garage.cars) if (c.garage == id) ++n; return n; }
+OwnedCar* Game::car(const std::string& id) { for (OwnedCar& c : garage.cars) if (c.id == id) return &c; return nullptr; }
+
+std::string Game::buyCar(const std::string& defId, const std::string& garageId, const std::string& key) {
+    const Json* d = vehicleDef(defId); const Json* g = garageDef(garageId);
+    if (!d || !g || !contains((*g)["ForSale"], defId)) return "Not sold here";
+    if (bank.wasPosted("vehicle.buy." + key + ".cash") || bank.wasPosted("vehicle.buy." + key + ".checking")) return "Already bought";
+    const Json* home = nullptr;
+    for (const Json& x : data_.vehicles["Garages"].items()) if (ownsGarage(x["Id"].str()) && assigned(x["Id"].str()) < capacity(x["Id"].str())) { home = &x; break; }
+    if (!home) return "No garage space";
+    if (bank.pay("vehicle.buy." + key, static_cast<Cents>((*d)["BaseValueCents"].num()), "Bought " + (*d)["DisplayName"].str()) != PostResult::Posted) return "Not enough money";
+    OwnedCar c; c.id = "veh." + std::to_string(garage.next++); c.def = defId; c.garage = (*home)["Id"].str();
+    garage.cars.push_back(c);
+    toasts.push_back("Bought the " + (*d)["DisplayName"].str() + ". It's parked at " + (*home)["DisplayName"].str() + ".");
+    return "Ok";
+}
+
+OwnedCar* Game::retrieve(const std::string& carId) {
+    OwnedCar* c = car(carId); if (!c || c->state != "Stored") return nullptr;
+    const Json* g = garageDef(c->garage); if (!g) return nullptr;
+    c->state = "Out"; c->x = (*g)["SpawnX"].num(); c->z = (*g)["SpawnZ"].num(); c->heading = (*g)["SpawnHeadingDeg"].num();
+    garage.active = carId;
+    return c;
+}
+
+Car Game::makeCar(const OwnedCar& c) const {
+    const Json* d = vehicleDef(c.def);
+    Car out(d ? statsFor(*d, c.upgrades, data_.vehicles["Upgrades"]) : CarStats(), garage.preset, c.damage);
+    out.x = c.x; out.z = c.z; out.heading = c.heading;
+    return out;
+}
+
+void Game::recordDrive(OwnedCar& c, const Car& driven, double meters) {
+    c.x = driven.x; c.z = driven.z; c.heading = driven.heading; c.damage = driven.damage; c.km += meters / 1000;
+    if (driven.wrecked()) c.state = "Wrecked";
+}
+
+bool Game::store(OwnedCar& c, const std::string& garageId) {
+    if (!ownsGarage(garageId)) return false;
+    c.state = "Stored"; c.garage = garageId;
+    if (garage.active == c.id) garage.active.clear();
+    return true;
+}
+
+Cents Game::repairCost(const OwnedCar& c) const {
+    const Json* d = vehicleDef(c.def);
+    return c.damage <= 0.01 || !d ? 0 : 2500 + jsRound((*d)["BaseValueCents"].num() * 0.004 * c.damage);
+}
+
+std::string Game::repair(OwnedCar& c) {
+    const Cents cost = repairCost(c); if (!cost) return "Nothing to fix";
+    if (bank.pay("vehicle.repair." + c.id + "." + std::to_string(c.repairs), cost, "Repair") != PostResult::Posted) return "Not enough money";
+    c.damage = 0; ++c.repairs; if (c.state == "Wrecked") c.state = "Stored";
+    return "Ok";
+}
+
+std::string Game::tow(OwnedCar& c) {
+    if (c.state != "Out" && c.state != "Wrecked") return "It is not out";
+    if (bank.pay("vehicle.tow." + c.id + "." + std::to_string(minutes), 15000, "Tow") != PostResult::Posted) return "Not enough money";
+    if (c.state == "Out") c.state = "Stored";
+    if (garage.active == c.id) garage.active.clear();
+    return "Ok";
+}
+
+std::string Game::upgrade(OwnedCar& c, const std::string& upId) {
+    const Json* u = nullptr;
+    for (const Json& x : data_.vehicles["Upgrades"].items()) if (x["Id"].str() == upId) { u = &x; break; }
+    const Json* d = vehicleDef(c.def);
+    if (!u || !d || !contains((*d)["UpgradeSlots"], (*u)["Slot"].str()) || std::find(c.upgrades.begin(), c.upgrades.end(), upId) != c.upgrades.end()) return "Not available";
+    if (bank.pay("vehicle.upgrade." + c.id + "." + upId, static_cast<Cents>((*u)["PriceCents"].num()), (*u)["DisplayName"].str()) != PostResult::Posted) return "Not enough money";
+    // one upgrade per slot: the new part replaces the old one
+    std::vector<std::string> keep;
+    for (const std::string& x : c.upgrades) {
+        std::string slot;
+        for (const Json& y : data_.vehicles["Upgrades"].items()) if (y["Id"].str() == x) { slot = y["Slot"].str(); break; }
+        if (slot != (*u)["Slot"].str()) keep.push_back(x);
+    }
+    keep.push_back(upId); c.upgrades = keep;
+    return "Ok";
+}
+
+// ================================================================================================= racing
+std::unique_ptr<Race> Game::beginRace(const std::string& raceId, const Car& playerCar, std::string& error) {
+    const Json* def = nullptr;
+    for (const Json& r : data_.races.items()) if (r["Id"].str() == raceId) { def = &r; break; }
+    if (!def) { error = "Unknown race"; return nullptr; }
+    if (playerCar.wrecked()) { error = "Your car is wrecked"; return nullptr; }
+    const int attempt = racing.attempts[raceId] + 1;
+    const Cents fee = static_cast<Cents>((*def)["EntryFeeCents"].num());
+    if (fee > 0 && bank.pay("race." + raceId + ".attempt." + std::to_string(attempt) + ".entry", fee, (*def)["DisplayName"].str() + " entry") != PostResult::Posted) {
+        error = "Entry costs " + Bank::fmt(fee); return nullptr;
+    }
+    racing.attempts[raceId] = attempt;
+    return std::make_unique<Race>(*def, playerCar, data_.vehicles["Vehicles"], static_cast<uint64_t>(minutes) * 7919ULL + static_cast<uint64_t>(attempt), attempt);
+}
+
+RaceOutcome Game::resolveRace(const Race& race) {
+    const Json& def = race.def;
+    const std::string id = def["Id"].str(), key = "race." + id + ".attempt." + std::to_string(race.attempt);
+    const Racer& p = race.player();
+    RaceOutcome out; out.place = p.place; out.dnf = race.dnf; out.rankBefore = racingRank(); out.rankAfter = out.rankBefore;
+    if (std::find(racing.resolved.begin(), racing.resolved.end(), key) != racing.resolved.end()) { out.already = true; return out; }
+    racing.resolved.push_back(key);
+    if (!race.dnf) {
+        const size_t i = static_cast<size_t>(p.place - 1);
+        const Cents purse = static_cast<Cents>(def["PurseCents"][i].num());
+        if (purse > 0 && bank.post(key + ".purse", "cash", purse, def["DisplayName"].str() + " purse") == PostResult::Posted) out.purse = purse;
+        if (p.place == 1) {
+            ++racing.wins[id];
+            const Cents bonus = static_cast<Cents>(def["FirstWinBonusCents"].num());
+            if (bonus > 0 && bank.post("race." + id + ".first_win", "cash", bonus, "First win bonus") == PostResult::Posted) out.bonus = bonus;
+        }
+        out.points = def["RankPoints"][i].integer(); racing.points += out.points;
+        auto best = racing.best.find(id);
+        if (best == racing.best.end() || best->second == 0 || p.time < best->second) racing.best[id] = p.time;
+        const bool clean = p.impacts <= 1;
+        RepChange ch;
+        if (p.place == 1) {
+            ch.face["Respect"] = 3; if (!clean) ch.face["Notoriety"] = 2;
+            ch.image["Popularity"] = clean ? 3 : 1; if (!clean) ch.image["Credibility"] = -1;
+        } else if (p.place <= 3) ch.face["Respect"] = 1;
+        rep.apply(ch);
+        trigger("race.finished." + id);
+        if (p.place == 1) trigger("race.won." + id);
+    } else {
+        RepChange ch; ch.face["Respect"] = -1; rep.apply(ch);
+    }
+    for (const Racer& r : race.racers)
+        if (!r.isPlayer && !r.npc.empty())
+            social.modify(r.npc, !race.dnf && p.place < r.place ? StatMap{ { "Respect", 4 }, { "Rivalry", 5 } } : StatMap{ { "Respect", -1 }, { "Rivalry", 2 } });
+    out.rankAfter = racingRank();
+    return out;
 }
 
 } // namespace ffts

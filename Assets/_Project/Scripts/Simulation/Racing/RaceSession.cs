@@ -98,7 +98,7 @@ namespace FFTS.Racing
             Elapsed += dt;
             foreach (var r in Racers)
             {
-                if (r.Finished) { r.Car.Step(new DriveInput { Brake = 1 }, dt); continue; } // roll to a stop past the line
+                if (r.Finished) { r.Car.Step(new DriveInput { Brake = r.Car.Speed > 0.05f ? 1f : 0f }, dt); continue; } // roll to a stop past the line (BUG-018: a held brake at rest reverses)
                 var input = r.IsPlayer ? playerInput : r.Driver.Think(this, r);
                 r.Car.Step(input, dt);
                 r.TopSpeedSeen = Math.Max(r.TopSpeedSeen, r.Car.Speed);

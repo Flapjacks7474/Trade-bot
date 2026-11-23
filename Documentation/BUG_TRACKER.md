@@ -20,6 +20,7 @@
 | BUG-014 | Low | Fixed | Blender clips for clinch strikes had zero length (sim frame data 1/1/0) | template dry-run | Clinch-strike clips span the 20-tick clinch cooldown, impact on tick 6 |
 | BUG-015 | Low | Open | Storyboard intro renders crop the head and feet (intro camera too tight) | `storyboard/frames/*/000_intro.png` | Widen intro lens (42 mm → 30 mm) in `ffts_export_and_boards.py` and re-render |
 | BUG-017 | Low | Open | Five clips and their board panels were made before the balance pass, so they are 1 tick off the data (karate.oi_zuki startup 13→14; wrestling.shiver 6→5, elbow_smash 10→9, double_leg 7→6; reach changes on karate/taekwondo ranges don't affect timing) | compare `fight_rig_report.txt` with the JSON | Re-run the Blender bootstrap (rig + export + boards) and the regenerated board script |
+| BUG-018 | Medium | Fixed 2026-11-23 | Racers that finished kept a full brake held; at a standstill a held brake means reverse, so finished AI cars backed away from the line at 7 m/s (C#, JS, C++) | AI-only sprint fingerprint: finished cars at -6.995 m/s | Brake only while still rolling forward; regression test in `CoreTests/test_session.cpp` |
 | BUG-016 | Low | Open | Opponent dummy in board renders doesn't react to throws (stays in guard) | throw panels | Drive the dummy with `react.thrown` / `react.grappled` in the board render |
 
 Other open bugs: none known. Expect many once the slice runs in Unity; log them here with repro steps.

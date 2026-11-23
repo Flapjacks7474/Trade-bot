@@ -1,6 +1,7 @@
 // Stand-alone tests for the FFTSCore story/session layer. Mirrors WebPrototype/tests/session.test.mjs and the C#
 // CampaignTests so the three implementations agree. Build and run: Unreal/FightForTheSouth/CoreTests/run.sh
 #include "FFTSSession.h"
+#include <cmath>
 #include <cstdio>
 #include <fstream>
 #include <functional>
@@ -178,6 +179,89 @@ int main(int argc, char** argv) {
         g.sleepUntilMorning();
         CHECK(g.clockText() == "Tue 08:00", g.clockText());
         g.minutes += 14 * 60; CHECK(g.segment() == "Night", g.segment());
+    });
+
+    test("driving model matches the reference trace (JS / C#)", [] {
+        // Same inputs as the JS fingerprint: Kudzu-class car with Engine Stage 1, Arcade preset, steer, handbrake, rough surface.
+        const GameData& d = data();
+        Car c(statsFor(d.vehicles["Vehicles"][1], { "upgrade.engine_stage1" }, d.vehicles["Upgrades"]), "Arcade");
+        const double expect[6][5] = { { 0, 10.239121268, 11.916965766, 0, 0 }, { 0, 39.003342707, 22.216002811, 0, 0 },
+                                       { 20.881465416, 73.753260621, 29.932293851, 79.433317380, 11.321884225 },
+                                       { 70.611329691, 61.971354658, 35.495931358, 154.249685119, 15.218598051 },
+                                       { 75.559061541, 11.855050883, 36.692028758, -120.451908978, 15.027704123 },
+                                       { 15.882853485, 2.501528432, 40.338057075, -50.385646720, 14.364583052 } };
+        for (int i = 0; i < 600; ++i) {
+            DriveInput in; in.throttle = 1; in.steer = i > 200 ? 0.6 : 0; in.handbrake = i > 400 && i < 450; in.surface = i > 300 ? 0.7 : 1;
+            c.step(in, 1.0 / 60);
+            if (i % 100 == 99) {
+                const double* e = expect[i / 100];
+                const double got[5] = { c.x, c.z, c.speed, c.heading, c.drift };
+                for (int k = 0; k < 5; ++k) CHECK(std::fabs(got[k] - e[k]) < 1e-6, "step " + std::to_string(i) + " value " + std::to_string(k) + " = " + std::to_string(got[k]));
+            }
+        }
+        CHECK(std::fabs(c.impact(10) - 13.289473684) < 1e-6 && c.speed < 17, "impact damage and speed loss");
+    });
+
+    test("garage: one starter slot, repair, upgrade, tow (same results as JS)", [] {
+        Game g(data());
+        g.bank.post("t", "cash", 500000, "test");
+        CHECK(g.buyCar("vehicle.magnolia_cruiser", "garage.grandma_driveway", "x") == "Not sold here", "driveway sells nothing");
+        CHECK(g.buyCar("vehicle.magnolia_cruiser", "garage.southside_motors", "a") == "Ok", "buy");
+        CHECK(g.buyCar("vehicle.kudzu_rs", "garage.southside_motors", "b") == "No garage space", "starter driveway holds one car");
+        OwnedCar& c = g.garage.cars[0];
+        CHECK(c.garage == "garage.grandma_driveway" && c.state == "Stored", "parked at Grandma's");
+        c.damage = 37.5;
+        CHECK(g.repairCost(c) == 13750 && g.repair(c) == "Ok" && g.repair(c) == "Nothing to fix", "repair");
+        CHECK(g.upgrade(c, "upgrade.engine_stage1") == "Ok" && g.upgrade(c, "upgrade.engine_stage1") == "Not available", "upgrade once");
+        CHECK(g.tow(c) == "It is not out", "can't tow a stored car");
+        OwnedCar* out = g.retrieve(c.id);
+        CHECK(out && out->state == "Out" && out->x == -60 && out->z == 22, "spawns at the driveway");
+        CHECK(g.tow(c) == "Ok" && c.state == "Stored" && g.garage.active.empty(), "tow");
+        CHECK(g.bank.total() == 310250, "money " + std::to_string(g.bank.total()));
+    });
+
+    test("buy a car, race, rewards once, save round trip", [] {
+        Game g(data());
+        g.bank.post("test", "cash", 200000, "test");
+        CHECK(g.buyCar("vehicle.magnolia_cruiser", "garage.southside_motors", "k1") == "Ok", "buy");
+        CHECK(g.buyCar("vehicle.magnolia_cruiser", "garage.southside_motors", "k1") == "Already bought", "idempotent");
+        OwnedCar* c = g.retrieve(g.garage.cars[0].id);
+        std::string err;
+        auto race = g.beginRace("race.southside.pecan_sprint", g.makeCar(*c), err);
+        CHECK(race != nullptr, err);
+        for (int i = 0; i < 200; ++i) race->step(DriveInput(), 1.0 / 60);
+        for (const Json& cp : race->def["Checkpoints"].items()) {
+            race->player().car.x = cp["X"].num(); race->player().car.z = cp["Z"].num(); race->player().car.speed = 0;
+            race->step(DriveInput(), 1.0 / 60);
+        }
+        const RaceOutcome o = g.resolveRace(*race);
+        CHECK(o.place == 1 && o.purse == 30000 && o.bonus == 25000 && o.points == 60, "first place pays purse + bonus");
+        const Cents money = g.bank.total();
+        CHECK(g.resolveRace(*race).already && g.bank.total() == money, "paid once");
+        CHECK(g.missions->status("mission.ch1.home_again") == "Active", "race does not disturb the story");
+        Game h(data());
+        std::string perr;
+        CHECK(h.restore(Json::parse(g.capture(1, 2).dump(), &perr)) && perr.empty(), "restore");
+        CHECK(h.bank.total() == money && h.racing.points == 60 && h.garage.cars.size() == 1 && h.racing.wins["race.southside.pecan_sprint"] == 1, "saved garage + racing");
+        CHECK(h.capture(1, 2).dump() == g.capture(1, 2).dump(), "byte-identical");
+        std::string err2;
+        Car wrecked = g.makeCar(g.garage.cars[0]); wrecked.damage = 100;
+        CHECK(!g.beginRace("race.southside.pecan_sprint", wrecked, err2) && err2 == "Your car is wrecked", "wrecked car refused");
+    });
+
+    test("AI racers finish the sprint, then stop past the line (BUG-018)", [] {
+        const GameData& d = data();
+        Game g(d); g.bank.post("t", "cash", 100000, "test");
+        std::string err;
+        auto race = g.beginRace("race.southside.pecan_sprint", Car(statsFor(d.vehicles["Vehicles"][0])), err);
+        CHECK(race != nullptr, err);
+        for (int i = 0; i < 60 * 140; ++i) race->step(DriveInput(), 1.0 / 60);
+        for (const Racer& r : race->racers) {
+            if (r.isPlayer) continue;
+            CHECK(r.done, r.name + " did not finish");
+            CHECK(std::fabs(r.car.speed) < 0.01, r.name + " still moving after the finish: " + std::to_string(r.car.speed));
+        }
+        CHECK(race->racers[1].place == 1 && std::fabs(race->racers[1].time - 19.35) < 1e-6, "Rell wins in 19.35 s like the reference");
     });
 
     std::printf("\n%d passed, %d failed\n", g_pass, g_fail);

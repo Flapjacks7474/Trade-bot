@@ -131,7 +131,7 @@ export class Race {
     }
     this.elapsed += dt;
     for (const r of this.racers) {
-      if (r.done) { r.car.step({ brake: 1 }, dt); continue; }
+      if (r.done) { r.car.step({ brake: r.car.speed > 0.05 ? 1 : 0 }, dt); continue; } // roll to a stop (BUG-018: a held brake at rest reverses)
       r.car.step(r.isPlayer ? input : r.ai.think(this, r), dt);
       const c = this.def.Checkpoints[r.next];
       if (Math.hypot(r.car.x - c.X, r.car.z - c.Z) <= c.Radius) {
