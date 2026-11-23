@@ -2,6 +2,16 @@
 
 All notable changes. Dates are UTC.
 
+## 2026-11-23 — Unreal vehicles, racing and Southside
+- FFTSCore: driving model, race AI, races, garage/upgrades/repair/tow (`FFTSVehicles`, `ffts::Game` garage + racing);
+  open-world rules from the browser build (`FFTSExplore`: places and enter triggers, interactions, talk rules, venues,
+  witnesses, objective marker, driving spots); `FFTSCoords.h`, the one sim <-> Unreal mapping.
+- Fixed BUG-018: AI racers that had finished reversed back past the line (C++, C#, JS).
+- CoreTests: session suite now 18 tests (driving trace, garage, racing, explore, coordinates).
+- Unreal (not compiled yet): Southside story mode (`FFTSSouthside.*`: graybox from the layout, explorer character and
+  camera, NPC bodies, HUD with dialogue and objective marker, story fights, autosave); fight director story mode;
+  F2 in the Dojo opens Southside. The subsystem now converts coordinates with `FFTSCoords.h` (it swapped axes before).
+
 ## 2026-11-17 — Unreal story layer
 - FFTSCore: one FINESS BANK (`FFTSBank`, merged the duplicate combat bank), story/missions/relationships (`FFTSStory`),
   living world (`FFTSWorld`), game session + dialogue + JSON saves (`FFTSSession`), JSON writer.

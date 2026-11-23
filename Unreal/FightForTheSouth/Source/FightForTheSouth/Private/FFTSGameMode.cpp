@@ -63,23 +63,30 @@ void AFFTSGameMode::EnsureArena()
 				}
 		}
 	}
-	if (!bHasLight)
+	if (!bHasLight) EnsureLights(W);
+}
+
+void AFFTSGameMode::EnsureLights(UWorld* W)
+{
+	if (!W || TActorIterator<ADirectionalLight>(W)) return;
+	FActorSpawnParameters P; P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	ADirectionalLight* Sun = W->SpawnActor<ADirectionalLight>(FVector(0, 0, 800), FRotator(-35.f, -120.f, 0), P);   // key light from the camera side (camera looks along -Y)
+	if (UDirectionalLightComponent* SunLight = Sun ? Cast<UDirectionalLightComponent>(Sun->GetLightComponent()) : nullptr)
 	{
-		ADirectionalLight* Sun = W->SpawnActor<ADirectionalLight>(FVector(0, 0, 800), FRotator(-35.f, -120.f, 0), P);   // key light from the camera side (camera looks along -Y)
-		if (UDirectionalLightComponent* SunLight = Cast<UDirectionalLightComponent>(Sun->GetLightComponent()))
-		{
-			SunLight->SetMobility(EComponentMobility::Movable);
-			SunLight->SetIntensity(6.f);
-			SunLight->SetAtmosphereSunLight(true);
-		}
-		ASkyLight* Sky = W->SpawnActor<ASkyLight>(FVector(0, 0, 500), FRotator::ZeroRotator, P);
+		SunLight->SetMobility(EComponentMobility::Movable);
+		SunLight->SetIntensity(6.f);
+		SunLight->SetAtmosphereSunLight(true);
+	}
+	ASkyLight* Sky = W->SpawnActor<ASkyLight>(FVector(0, 0, 500), FRotator::ZeroRotator, P);
+	if (Sky)
+	{
 		Sky->GetLightComponent()->SetMobility(EComponentMobility::Movable);
 		Sky->GetLightComponent()->bRealTimeCapture = true;
 		Sky->GetLightComponent()->SetIntensity(1.f);
-		AActor* Atmos = W->SpawnActor<AActor>(FVector::ZeroVector, FRotator::ZeroRotator, P);
-		USkyAtmosphereComponent* SkyAtmo = NewObject<USkyAtmosphereComponent>(Atmos);
-		Atmos->SetRootComponent(SkyAtmo);
-		SkyAtmo->RegisterComponent();
-		Sky->GetLightComponent()->RecaptureSky();
 	}
+	AActor* Atmos = W->SpawnActor<AActor>(FVector::ZeroVector, FRotator::ZeroRotator, P);
+	USkyAtmosphereComponent* SkyAtmo = NewObject<USkyAtmosphereComponent>(Atmos);
+	Atmos->SetRootComponent(SkyAtmo);
+	SkyAtmo->RegisterComponent();
+	if (Sky) Sky->GetLightComponent()->RecaptureSky();
 }

@@ -3,6 +3,8 @@
 #include "CoreMinimal.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "FFTSCombat.h"
+#include "FFTSCoords.h"
+#include "FFTSExplore.h"
 #include "FFTSSession.h"
 #include "FFTSGameSubsystem.generated.h"
 
@@ -27,13 +29,27 @@ public:
 	ffts::StyleLoadout& Styles() { return *Loadout; }
 	ffts::Game& GetSession() { return *Session; }   // valid after Initialize (always created, even if content failed to load)
 	bool HasSession() const { return Session.IsValid(); }
+	/** A fresh story: Monday 08:00, $40, nothing learned. Used at start-up and when Southside opens (the Dojo unlocks everything). */
+	void NewGame();
+	ffts::Explorer& Explore() { return *Explorer; }   // open-world rules (places, interactions, venues); valid after Initialize
+
+	// ---- coordinates: the only conversion between simulation metres (X/Z ground) and Unreal centimetres (FFTSCoords.h)
+	static FVector ToUe(double SimX, double SimZ, double SimY = 0) { const ffts::UePoint P = ffts::simToUe(SimX, SimZ, SimY); return FVector(P.X, P.Y, P.Z); }
+	static ffts::GroundPoint ToSim(const FVector& V) { return ffts::ueToSim(V.X, V.Y); }
+
+	/** The dialogue on screen, or null. Started by StartDialogue, cleared by ChooseDialogue when it ends. */
+	ffts::DialogueRunner* ActiveDialogue() { return Dialogue.Get(); }
+	bool StartDialogue(const FString& DialogueId, const FString& NpcId);
+	/** Picks an option. Returns the fighter id the dialogue starts a fight with ("" if none); ends the dialogue when it finishes. */
+	FString ChooseDialogue(const FString& OptionId, bool& bEnded);
+	void EndDialogue();
 
 	// ---- story / UI helpers (Blueprint-callable so widgets can be built without C++)
 	/** Reports a world trigger (entered a location, interacted, finished something). */
 	UFUNCTION(BlueprintCallable, Category = "FFTS")
 	void Trigger(const FString& TriggerId);
 
-	/** Advances the game clock and NPCs. PlayerX/Y are world units (cm); the simulation uses metres. */
+	/** Advances the game clock and NPCs. PlayerLocation is in Unreal space (cm); converted with ToSim. */
 	UFUNCTION(BlueprintCallable, Category = "FFTS")
 	void TickWorld(float DeltaSeconds, FVector PlayerLocation, bool bClockRunning);
 
@@ -76,5 +92,8 @@ private:
 	ffts::GameData StoryData;
 	TUniquePtr<ffts::Game> Session;          // owns the one FINESS BANK ($40 starting cash, as in the Unity build)
 	TUniquePtr<ffts::StyleLoadout> Loadout;  // pays for training through Session->bank
+	TUniquePtr<ffts::Explorer> Explorer;
+	TUniquePtr<ffts::DialogueRunner> Dialogue;
+	FString DialogueNpc;
 	FString SlotPath(const FString& Slot) const;
 };

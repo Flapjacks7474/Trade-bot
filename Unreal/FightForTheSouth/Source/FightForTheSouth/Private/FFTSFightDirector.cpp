@@ -30,7 +30,8 @@ UFFTSGameSubsystem* AFFTSFightDirector::Game() const
 void AFFTSFightDirector::BeginPlay()
 {
 	Super::BeginPlay();
-	if (UFFTSGameSubsystem* G = Game()) G->UnlockAllStylesForDojo();
+	if (!bStoryMode)
+		if (UFFTSGameSubsystem* G = Game()) G->UnlockAllStylesForDojo();
 	PlayerBody = SpawnFighter(FLinearColor(0.10f, 0.28f, 0.70f));   // player: blue
 	OpponentBody = SpawnFighter(FLinearColor(0.60f, 0.10f, 0.08f));   // opponent: red
 
@@ -60,26 +61,36 @@ void AFFTSFightDirector::StartFight()
 	if (!G || !G->IsContentValid()) { AddFeed(TEXT("Content failed to load - see the Output Log (LogFFTS).")); return; }
 	CombatDatabase& Db = G->Database();
 	const FighterDef* Pd = Db.fighter("fighter.player");
-	const FighterDef* Od = Db.fighter(UFFTSGameSubsystem::ToStd(Opponents[OpponentIndex % 3]));
+	const FString OppId = bStoryMode ? StoryOpponentId : FString(Opponents[OpponentIndex % 3]);
+	const FighterDef* Od = Db.fighter(UFFTSGameSubsystem::ToStd(OppId));
 	if (!Pd || !Od) { AddFeed(TEXT("Missing fighter data.")); return; }
 	PlayerDef = *Pd; OpponentDef = *Od;
 
 	TArray<FString> Base = G->BaseStyleIds();
-	PlayerPrimary = FMath::Clamp(PlayerPrimary, 0, Base.Num() - 1);
+	if (Base.Num() == 0) { AddFeed(TEXT("No styles loaded.")); return; }
 	StyleLoadout& L = G->Styles();
-	const FString Second = PlayerSecondary >= 0 && Base.IsValidIndex(PlayerSecondary) && PlayerSecondary != PlayerPrimary ? Base[PlayerSecondary] : FString();
-	L.equip(UFFTSGameSubsystem::ToStd(Base[PlayerPrimary]), UFFTSGameSubsystem::ToStd(Second));
+	if (bStoryMode)
+	{
+		// Story fights use what the player has learned and equipped; Street Fighting is always known.
+		if (L.equipped.empty()) L.equip(UFFTSGameSubsystem::ToStd(Base[0]));
+	}
+	else
+	{
+		PlayerPrimary = FMath::Clamp(PlayerPrimary, 0, Base.Num() - 1);
+		const FString Second = PlayerSecondary >= 0 && Base.IsValidIndex(PlayerSecondary) && PlayerSecondary != PlayerPrimary ? Base[PlayerSecondary] : FString();
+		L.equip(UFFTSGameSubsystem::ToStd(Base[PlayerPrimary]), UFFTSGameSubsystem::ToStd(Second));
+	}
 	std::shared_ptr<Moveset> Pm = L.buildMoveset();
 	std::vector<std::string> OppStyles = OpponentDef.styles;
-	if (OpponentStyle >= 0 && Base.IsValidIndex(OpponentStyle)) OppStyles = { UFFTSGameSubsystem::ToStd(Base[OpponentStyle]) };
+	if (!bStoryMode && OpponentStyle >= 0 && Base.IsValidIndex(OpponentStyle)) OppStyles = { UFFTSGameSubsystem::ToStd(Base[OpponentStyle]) };
 	std::shared_ptr<Moveset> Om = Db.buildMoveset(OppStyles);
 	if (!Pm || !Om) { AddFeed(TEXT("Could not build movesets.")); return; }
 
 	++FightCount;
 	Simulation = MakeUnique<CombatSimulation>(CombatConfig(), std::make_unique<Fighter>(PlayerDef, Pm, -1.1f),
 		std::make_unique<Fighter>(OpponentDef, Om, 1.1f), "fight.ue." + std::to_string(FightCount));
-	Ai = MakeUnique<FighterAI>(*Simulation->B, OpponentDef.aiStyle, OpponentDef.aiDifficulty, 0x5EEDULL + FightCount * 7919ULL);
-	Accumulator = 0.f; Latched = FFFTSFightButtons();
+	Ai = MakeUnique<FighterAI>(*Simulation->B, OpponentDef.aiStyle, OpponentDef.aiDifficulty, (bStoryMode ? StorySeed : 0x5EEDULL) + FightCount * 7919ULL);
+	Accumulator = 0.f; OverTime = -1.f; Latched = FFFTSFightButtons();
 	EventFeed.Reset();
 	AddFeed(FString::Printf(TEXT("FIGHT! You (%s) vs %s (%s)"), *PlayerStyleLabel(), *OpponentName(), *OpponentStyleLabel()));
 }
@@ -121,6 +132,26 @@ void AFFTSFightDirector::Tick(float DeltaSeconds)
 		if (!Simulation->isOver()) StepOnce();
 	}
 	Present(DeltaSeconds);
+	if (bStoryMode && Simulation->isOver())
+	{
+		OverTime = OverTime < 0.f ? 0.f : OverTime + DeltaSeconds;
+		if (OverTime > 2.6f) FinishStoryFight();   // same pause on the result as the browser build
+	}
+}
+
+void AFFTSFightDirector::FinishStoryFight()
+{
+	const FightResult Result = Simulation->result;
+	TFunction<void(const FightResult&)> Done = MoveTemp(OnStoryFightOver);
+	Simulation.Reset();
+	Ai.Reset();
+	if (PlayerBody) PlayerBody->Destroy();
+	if (OpponentBody) OpponentBody->Destroy();
+	if (APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0))
+		if (APawn* Pawn = PC->GetPawn()) PC->SetViewTargetWithBlend(Pawn, 0.4f);
+	if (FightCamera) FightCamera->Destroy();
+	Destroy();
+	if (Done) Done(Result);
 }
 
 void AFFTSFightDirector::StepOnce()

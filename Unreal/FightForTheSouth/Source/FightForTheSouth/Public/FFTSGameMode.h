@@ -17,6 +17,9 @@ public:
 	AFFTSGameMode();
 	virtual void StartPlay() override;
 
+	/** Sun, sky light and atmosphere, unless the level already has a directional light. Shared with Southside. */
+	static void EnsureLights(UWorld* World);
+
 private:
 	void EnsureArena();
 };

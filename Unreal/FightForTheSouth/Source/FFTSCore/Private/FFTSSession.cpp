@@ -328,6 +328,7 @@ int Game::capacity(const std::string& id) const {
 
 int Game::assigned(const std::string& id) const { int n = 0; for (const OwnedCar& c : garage.cars) if (c.garage == id) ++n; return n; }
 OwnedCar* Game::car(const std::string& id) { for (OwnedCar& c : garage.cars) if (c.id == id) return &c; return nullptr; }
+const OwnedCar* Game::car(const std::string& id) const { for (const OwnedCar& c : garage.cars) if (c.id == id) return &c; return nullptr; }
 
 std::string Game::buyCar(const std::string& defId, const std::string& garageId, const std::string& key) {
     const Json* d = vehicleDef(defId); const Json* g = garageDef(garageId);

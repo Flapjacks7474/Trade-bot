@@ -1,5 +1,7 @@
 // Stand-alone tests for the FFTSCore story/session layer. Mirrors WebPrototype/tests/session.test.mjs and the C#
 // CampaignTests so the three implementations agree. Build and run: Unreal/FightForTheSouth/CoreTests/run.sh
+#include "FFTSCoords.h"
+#include "FFTSExplore.h"
 #include "FFTSSession.h"
 #include <cmath>
 #include <cstdio>
@@ -262,6 +264,95 @@ int main(int argc, char** argv) {
             CHECK(std::fabs(r.car.speed) < 0.01, r.name + " still moving after the finish: " + std::to_string(r.car.speed));
         }
         CHECK(race->racers[1].place == 1 && std::fabs(race->racers[1].time - 19.35) < 1e-6, "Rell wins in 19.35 s like the reference");
+    });
+
+    test("explore: enter triggers fire once per entry, current place, objective marker", [] {
+        Game g(data());
+        Explorer ex(g);
+        ObjectiveTarget t = ex.objectiveTarget();
+        CHECK(t.any && t.hasPoint && t.x == -60 && t.z == 40, "first objective points at Grandma's house");
+        CHECK(ex.updatePlace(-60, 10).empty() && ex.currentLocation().empty(), "spawn is outside every location");
+        const std::string entered = ex.updatePlace(-60, 34);
+        CHECK(!entered.empty() && ex.currentLocation() == "location.southside.grandma_house", "entered Grandma's house: " + entered);
+        CHECK(g.missions->progress("mission.ch1.home_again")->hasDone("arrive_home"), "enter trigger reached the mission");
+        CHECK(ex.updatePlace(-60, 35).empty(), "staying inside does not fire again");
+        t = ex.objectiveTarget();
+        const WorldNpc* gr = g.world->npc("npc.grandma");
+        CHECK(gr && t.hasPoint && t.x == gr->pos.x && t.z == gr->pos.z, "next objective (talk to Grandma) points at Grandma");
+        ex.updatePlace(0, 0);
+        CHECK(ex.currentLocation().empty(), "left the house");
+        CHECK(!ex.updatePlace(-60, 34).empty(), "coming back counts as a new entry");
+    });
+
+    test("explore: interaction candidates, availability, rest and look", [] {
+        Game g(data());
+        Explorer ex(g);
+        Interactable c;
+        CHECK(ex.candidate(-58, 34.2, "", c) && c.kind == InteractKind::Interaction && c.verb == "look", "photo marker in reach");
+        const Interactable* deliver = nullptr;
+        for (const Interactable& m : ex.markers()) if (m.id == "ia.grandma_house.deliver") deliver = &m;
+        CHECK(deliver && !ex.markerAvailable(*deliver), "delivery marker hidden until the errand wants it");
+        CHECK(!ex.candidate(-30, 0, "", c), "nothing in reach in the street");
+        ActResult r = ex.activate(c);
+        CHECK(r.action == ActAction::Toast && r.text.find("old photo") != std::string::npos, "looking at the photo");
+        CHECK(g.missions->progress("mission.ch1.home_again")->hasDone("look_photo"), "photo trigger counted");
+        CHECK(ex.candidate(-56, 34, "", c) && c.verb == "rest", "bed in reach");
+        const long long before = g.minutes;
+        r = ex.activate(c);
+        CHECK(r.save && g.minutes > before && g.hour() == 8 && r.text.rfind("You slept until morning. ", 0) == 0, "rest sleeps until 08:00 and asks for a save");
+        int garages = 0;
+        for (const Interactable& m : ex.markers()) if (m.kind == InteractKind::Garage) { ++garages; CHECK(ex.markerAvailable(m), "garage doors always open"); }
+        CHECK(garages == static_cast<int>(data().vehicles["Garages"].size()), "one door per garage");
+    });
+
+    test("explore: NPC talk, indoors rule, parked car, fights and driving spots", [] {
+        Game g(data());
+        Explorer ex(g);
+        WorldNpc* gr = g.world->npc("npc.grandma");
+        CHECK(gr != nullptr, "Grandma exists");
+        Interactable c;
+        CHECK(ex.candidate(gr->pos.x + 1, gr->pos.z, "", c) && c.kind == InteractKind::Npc && c.id == "npc.grandma", "Grandma in reach");
+        CHECK(c.prompt == "Talk to " + g.npcName("npc.grandma"), "talk prompt");
+        ActResult r = ex.activate(c);
+        CHECK(r.action == ActAction::Dialogue && r.dialogueId == "dialogue.grandma.welcome", "Grandma's welcome: " + r.dialogueId);
+        // Sleeping NPCs are indoors (except Grandma); NPCs driving somewhere can't be stopped.
+        for (auto& kv : g.world->npcs) {
+            const std::string saved = kv.second.activity, status = kv.second.status;
+            kv.second.activity = "sleep"; kv.second.status = "At";
+            CHECK(ex.npcIndoors(kv.first) == (kv.first != "npc.grandma"), kv.first + " indoors rule");
+            kv.second.activity = saved; kv.second.status = status;
+        }
+        // A parked car is a candidate within 3.6 m; a wrecked one only says so.
+        OwnedCar car; car.id = "car.test"; car.def = data().vehicles["Vehicles"][0]["Id"].str(); car.state = "Out"; car.x = 30; car.z = 0;
+        g.garage.cars.push_back(car);
+        CHECK(ex.candidate(33, 0, "car.test", c) && c.kind == InteractKind::Car && c.prompt.rfind("Drive ", 0) == 0, "parked car in reach");
+        CHECK(ex.activate(c).action == ActAction::EnterCar, "get in");
+        CHECK(!ex.candidate(34, 0, "car.test", c), "3.6 m reach");
+        // Fights
+        CHECK(ex.venueAt(-60, -70) == "Sanctioned" && ex.venueAt(110, -80) == "Underground" && ex.venueAt(0, 0) == "Street", "venues");
+        CHECK(Explorer::npcForFighter("fighter.dre") == "npc.dre", "fighter -> npc");
+        CHECK(ex.fightToast("npc.dre", "Sanctioned").find("sparring") != std::string::npos, "fight toast");
+        const std::vector<std::string> w = ex.witnesses(gr->pos.x, gr->pos.z, "npc.grandma");
+        for (const std::string& id : w) CHECK(id != "npc.grandma", "opponent is not a witness");
+        // Driving
+        const Json* gs = ex.garageSpotNear(-60, 22);
+        CHECK(gs && (*gs)["Id"].str() == "garage.grandma_driveway", "park at Grandma's driveway");
+        const Json* rs = ex.raceStartNear(-150, -120);
+        CHECK(rs && (*rs)["Id"].str() == "race.southside.pecan_sprint", "race start in reach");
+        CHECK(!ex.raceStartNear(0, 0), "no race in the middle of town");
+        const Vec2 p = Explorer::exitPoint(10, 10, 90);
+        CHECK(std::fabs(p.x - 10) < 1e-9 && std::fabs(p.z - 12.4) < 1e-9, "exit to the driver's side");
+    });
+
+    test("coordinates: sim <-> Unreal mapping round trips and keeps headings", [] {
+        const UePoint u = simToUe(-60, 10, 1.5);
+        CHECK(u.X == 1000 && u.Y == -6000 && u.Z == 150, "spawn in Unreal space");
+        const GroundPoint s = ueToSim(u.X, u.Y);
+        CHECK(s.x == -60 && s.z == 10, "round trip");
+        // Heading 90 points along sim +X; in Unreal yaw 90 points along +Y, which is sim +X. Same number.
+        CHECK(simHeadingToUeYaw(90) == 90, "heading = yaw");
+        const UePoint e = simSizeToUe(12, 10, 6);
+        CHECK(e.X == 1000 && e.Y == 1200 && e.Z == 600, "box size");
     });
 
     std::printf("\n%d passed, %d failed\n", g_pass, g_fail);

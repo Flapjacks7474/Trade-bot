@@ -29,8 +29,12 @@ public:
 	/** Controller rumble: bHeavy uses the large (low-frequency) motors, otherwise the small ones. */
 	void Rumble(float Intensity, float Duration, bool bHeavy);
 
-private:
+protected:
+	/** Called every frame when no fight is running (Southside exploring, dialogue, menus). */
+	virtual void TickWithoutFight(float DeltaTime) {}
 	AFFTSFightDirector* Director();
+
+private:
 	TWeakObjectPtr<AFFTSFightDirector> CachedDirector;
 	void UpdateInputDevice();
 	bool bUsingGamepad = false;

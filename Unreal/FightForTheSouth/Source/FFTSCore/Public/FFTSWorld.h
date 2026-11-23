@@ -58,10 +58,11 @@ public:
     Json capture() const;
     void restore(const Json& list);
 
-    std::map<std::string, WorldNpc> npcs;
-private:
     double speed(const std::string& id) const;
     const Json* profile(const std::string& id) const;
+
+    std::map<std::string, WorldNpc> npcs;
+private:
     Json layout_;
     RoadGraph graph_;
     std::vector<Json> profiles_;

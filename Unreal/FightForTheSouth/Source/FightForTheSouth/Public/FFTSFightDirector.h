@@ -22,7 +22,7 @@ struct FFFTSFightButtons
  * AI's, places both fighters on the fight line, picks each fighter's clip and time from the simulation state, and
  * drives the side-on fight camera. Port of the Unity FightDirector + FighterAnimator.
  *
- * Dojo controls (also shown on the HUD): Tab / Q cycle your primary / secondary style, V cycles the opponent's style,
+ * Story fights: see bStoryMode. Dojo controls (also shown on the HUD): Tab / Q cycle your primary / secondary style, V cycles the opponent's style,
  * N next opponent, R restart.
  */
 UCLASS()
@@ -52,6 +52,15 @@ public:
 	UPROPERTY(EditAnywhere, Category = "FFTS")
 	FVector FightOrigin = FVector(0, 0, 100);
 
+	// ---- story fights (Southside). Set before the actor begins play (SpawnActorDeferred), then FinishSpawning.
+	/** Story mode: fights StoryOpponentId once with the player's own styles (no Dojo unlocks or shortcuts), waits a
+	 *  moment on the result, calls OnStoryFightOver, gives the camera back and destroys itself and its fighters. */
+	bool bStoryMode = false;
+	FString StoryOpponentId;
+	uint64 StorySeed = 0x5EED;
+	TFunction<void(const ffts::FightResult&)> OnStoryFightOver;
+	bool IsStoryMode() const { return bStoryMode; }
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
@@ -80,5 +89,7 @@ private:
 	int32 OpponentIndex = 1;
 	int32 PlayerPrimary = 0, PlayerSecondary = -1, OpponentStyle = -1;
 	int32 FightCount = 0;
+	float OverTime = -1.f;   // story mode: seconds since the fight ended
+	void FinishStoryFight();
 	TArray<FString> EventFeed;
 };

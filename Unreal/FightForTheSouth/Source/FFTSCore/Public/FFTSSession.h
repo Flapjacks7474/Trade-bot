@@ -120,6 +120,7 @@ public:
     int capacity(const std::string& garageId) const;
     int assigned(const std::string& garageId) const;
     OwnedCar* car(const std::string& carId);
+    const OwnedCar* car(const std::string& carId) const;
     std::string buyCar(const std::string& defId, const std::string& garageId, const std::string& key);
     OwnedCar* retrieve(const std::string& carId);
     Car makeCar(const OwnedCar& c) const;
@@ -157,6 +158,7 @@ public:
     GarageState garage;
     RacingState racing;
     double savedX = 0, savedZ = 0;   // player position from the last restore
+    const GameData& data() const { return data_; }
 
 private:
     bool pinMet(const Json& e) const;

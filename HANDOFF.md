@@ -4,7 +4,8 @@
 > first: it lists every requirement and recommendation with its status. The Unity notes below are kept as reference.
 > Core rules live in engine-free C++ (`Source/FFTSCore`) and are tested with `Unreal/FightForTheSouth/CoreTests/run.sh`
 > (combat + story/session, also `run.sh asan`). Pipeline scripts: `Unreal/README.md`.
-> Not yet compiled on the PC: the Xbox controller pass and the story session in `UFFTSGameSubsystem`.
+> Not yet compiled on the PC: the Xbox controller pass, the story session in `UFFTSGameSubsystem`, and Southside
+> (`FFTSSouthside.*`, F2 in the Dojo). Vehicles, racing and the open-world rules are ported and tested in FFTSCore.
 
 You are taking over an in-progress Unity 6.3 LTS open-world action RPG. Read this file first, then
 `Documentation/PROJECT_STATUS.md`. The original full design brief is condensed in `Documentation/MasterGameDesignDocument.md`

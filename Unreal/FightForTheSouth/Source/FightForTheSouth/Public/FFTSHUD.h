@@ -13,7 +13,7 @@ class FIGHTFORTHESOUTH_API AFFTSHUD : public AHUD
 public:
 	virtual void DrawHUD() override;
 
-private:
+protected:
 	void Bar(float X, float Y, float W, float H, float Fraction, const FLinearColor& Color, bool bRightToLeft);
 	void Text(const FString& S, float X, float Y, const FLinearColor& Color, float Scale = 1.f);
 };

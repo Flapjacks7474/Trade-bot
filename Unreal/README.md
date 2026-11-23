@@ -42,9 +42,21 @@ mapping and bone poses.
 `FFTSBank`, `FFTSStory` (reputation, relationships, story flags with the Chapter 7 reveal guard, missions), `FFTSWorld`
 (road graph, NPC schedules and travel) and `FFTSSession` (`ffts::Game`: clock, triggers, rewards, talk rules, fight
 consequences, dialogue runner, JSON save/load) are line-for-line ports of `WebPrototype/src/sim/story.js`, `world.js` and
-`session.js`. Vehicles and racing are not ported yet. `UFFTSGameSubsystem` owns one `ffts::Game` (its bank also pays for
-style training) and exposes Blueprint calls: `Trigger`, `TickWorld`, `GetClockText`, `GetMoneyText`, `GetTrackedMission`,
-`TakeToasts`, `SaveToSlot` / `LoadFromSlot` (`Saved/SaveGames/<slot>.json`, written atomically).
-Simulation X/Z map to Unreal X/Y (sim metres = Unreal cm / 100).
+`session.js`, and `FFTSVehicles` (driving, race AI, races) ports `vehicles.js`. `FFTSExplore` (`ffts::Explorer`) holds the
+open-world rules of `src/game/main.js`: places and enter triggers, what is in reach, what "act" does, venues, witnesses,
+the objective marker and the driving spots. `UFFTSGameSubsystem` owns one `ffts::Game` (its bank also pays for style
+training) and one `Explorer`, and exposes `Trigger`, `TickWorld`, `GetClockText`, `GetMoneyText`, `GetTrackedMission`,
+`TakeToasts`, `SaveToSlot` / `LoadFromSlot` (`Saved/SaveGames/<slot>.json`, written atomically), `NewGame` and the dialogue.
 
-Tests: `CoreTests/run.sh` (combat 13 + session 10, including a full Chapter 1 playthrough and a byte-identical save round trip).
+Coordinates: `FFTSCoords.h` is the only conversion. UE.X = sim z × 100, UE.Y = sim x × 100, UE yaw = sim heading
+(0 = +Z, clockwise toward +X). Use `UFFTSGameSubsystem::ToUe` / `ToSim`.
+
+## Southside (story mode)
+F2 in the Dojo (or hold View and press Menu on the pad; console `open Dojo?game=southside`) opens Southside on the same
+empty map. `AFFTSSouthsideDirector` builds a graybox from `southside_layout.json`, NPC bodies follow their schedules, and
+story fights run in `AFFTSFightDirector` story mode with the player's own styles. Controls: WASD / left stick move,
+Shift or full stick run, mouse / right stick camera, E / A act, 1–5 or W/S + E (D-pad + A) in dialogue, F5 save,
+F9 load, F3 back to the Dojo. Autosave slot `autosave`. Garages, driving and races are not on screen in Unreal yet.
+
+Tests: `CoreTests/run.sh` (combat 13 + session 18, including a full Chapter 1 playthrough, a byte-identical save round
+trip, the driving trace against JS/C#, garage and racing, and the explore rules).

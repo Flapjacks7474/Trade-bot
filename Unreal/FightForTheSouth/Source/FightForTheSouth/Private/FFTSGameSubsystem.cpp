@@ -44,10 +44,20 @@ void UFFTSGameSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 		ContentErrors.Add(FromStd(E));
 		UE_LOG(LogFFTS, Error, TEXT("Content: %s"), *FromStd(E));
 	}
-	Session = MakeUnique<ffts::Game>(StoryData);
-	Loadout = MakeUnique<ffts::StyleLoadout>(Db, &Session->bank);
+	NewGame();
 	bLoaded = true;
 	UE_LOG(LogFFTS, Log, TEXT("FFTS content: %d styles, %d fighters, %d errors"), (int32)Db.styles().size(), (int32)Db.fighters().size(), ContentErrors.Num());
+}
+
+void UFFTSGameSubsystem::NewGame()
+{
+	EndDialogue();
+	// Explorer and Loadout point into the session, so they go first and come back after it.
+	Explorer.Reset();
+	Loadout.Reset();
+	Session = MakeUnique<ffts::Game>(StoryData);
+	Loadout = MakeUnique<ffts::StyleLoadout>(Db, &Session->bank);
+	Explorer = MakeUnique<ffts::Explorer>(*Session);
 }
 
 void UFFTSGameSubsystem::UnlockAllStylesForDojo()
@@ -73,8 +83,6 @@ FString UFFTSGameSubsystem::StyleName(const FString& Id) const
 }
 
 // ------------------------------------------------------------------------------------------------ story / saves
-static constexpr double CmToM = 0.01;
-
 void UFFTSGameSubsystem::Trigger(const FString& TriggerId)
 {
 	if (Session) Session->trigger(ToStd(TriggerId));
@@ -82,7 +90,37 @@ void UFFTSGameSubsystem::Trigger(const FString& TriggerId)
 
 void UFFTSGameSubsystem::TickWorld(float DeltaSeconds, FVector PlayerLocation, bool bClockRunning)
 {
-	if (Session) Session->tick(DeltaSeconds, PlayerLocation.X * CmToM, PlayerLocation.Y * CmToM, bClockRunning);
+	if (!Session) return;
+	const ffts::GroundPoint P = ToSim(PlayerLocation);
+	Session->tick(DeltaSeconds, P.x, P.z, bClockRunning);
+}
+
+bool UFFTSGameSubsystem::StartDialogue(const FString& DialogueId, const FString& NpcId)
+{
+	EndDialogue();
+	if (!Session) return false;
+	Dialogue.Reset(Session->startDialogue(ToStd(DialogueId)).release());
+	if (!Dialogue || Dialogue->finished()) { Dialogue.Reset(); return false; }
+	DialogueNpc = NpcId;
+	if (!NpcId.IsEmpty()) Session->world->hold(ToStd(NpcId), true);   // the NPC waits while you talk
+	return true;
+}
+
+FString UFFTSGameSubsystem::ChooseDialogue(const FString& OptionId, bool& bEnded)
+{
+	bEnded = false;
+	if (!Dialogue) { bEnded = true; return FString(); }
+	const ffts::DialogueChoice C = Dialogue->choose(ToStd(OptionId));
+	if (!C.ok) return FString();
+	if (C.ended || Dialogue->finished()) { bEnded = true; EndDialogue(); }
+	return FromStd(C.fight);
+}
+
+void UFFTSGameSubsystem::EndDialogue()
+{
+	if (Session && !DialogueNpc.IsEmpty()) Session->world->hold(ToStd(DialogueNpc), false);
+	DialogueNpc.Reset();
+	Dialogue.Reset();
 }
 
 FString UFFTSGameSubsystem::GetClockText() const { return Session ? FromStd(Session->clockText()) : FString(); }
@@ -127,7 +165,8 @@ bool UFFTSGameSubsystem::SaveToSlot(const FString& Slot, FVector PlayerLocation)
 	for (const std::string& Id : Loadout->equipped) Equipped.push(ffts::Json::makeString(Id));
 	Styles.set("learned", Learned).set("equipped", Equipped);
 	ffts::Json Save = ffts::Json::makeObject();
-	Save.set("session", Session->capture(PlayerLocation.X * CmToM, PlayerLocation.Y * CmToM)).set("styles", Styles)
+	const ffts::GroundPoint P = ToSim(PlayerLocation);
+	Save.set("session", Session->capture(P.x, P.z)).set("styles", Styles)
 		.set("z", ffts::Json::makeNumber(PlayerLocation.Z));
 	const FString Path = SlotPath(Slot);
 	// Write to a temp file and move it into place, so a crash mid-write never leaves a half-written save.
@@ -154,6 +193,9 @@ bool UFFTSGameSubsystem::LoadFromSlot(const FString& Slot, FVector& OutPlayerLoc
 	for (const ffts::Json& Id : Save["styles"]["learned"].items()) Learned.push_back(Id.str());
 	for (const ffts::Json& Id : Save["styles"]["equipped"].items()) Equipped.push_back(Id.str());
 	Loadout->restore(Learned, Equipped);
-	OutPlayerLocation = FVector(Session->savedX / CmToM, Session->savedZ / CmToM, Save["z"].num());
+	EndDialogue();
+	Explorer->inside.clear();   // places are re-entered (and their triggers re-checked) from the loaded position
+	OutPlayerLocation = ToUe(Session->savedX, Session->savedZ);
+	OutPlayerLocation.Z = Save["z"].num();
 	return true;
 }
