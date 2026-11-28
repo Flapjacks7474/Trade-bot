@@ -49,6 +49,10 @@ Xavier Omari Hayes "XOmeezie" (TD-019). Target: a polished Unity vertical slice 
   `appearance_catalog.json` (plus Lime and Emerald fabrics and four new colourways). JS tests 28/28 pass; C# not run.
 - `StoryBible.md` now follows the Master Plan's five-act story; the eight-chapter version is archived.
 - `LicensedContent.md`, TD-019 to TD-021, README and HANDOFF updated.
+- **Porch Lights** (the slice's crew encounter) added as data: `mission.ch1.porch_lights` (unlocks after Home Again, runs
+  beside the main chain), Ms. Tate's house, NPCs Ms. Bernice Tate, Junior Mercer and Blade with schedules and story pins,
+  `fighter.junior`, looks for Junior and Ms. Tate, two dialogues and conversation rules. Browser test added (29/29 pass,
+  smoke test passes); the matching C# test `PorchLightsJuniorShakedownThenBladeLearnsXaviersName` is written, not yet run.
 
 ## Current milestone
 

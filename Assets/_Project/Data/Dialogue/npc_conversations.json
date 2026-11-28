@@ -123,6 +123,64 @@
     {
       "NpcId": "npc.marlo",
       "DialogueId": "dialogue.marlo.intro"
+    },
+    {
+      "NpcId": "npc.tate",
+      "MissionActive": "mission.ch1.porch_lights",
+      "ObjectivesNotDone": [
+        "mission.ch1.porch_lights/win_junior"
+      ],
+      "Bark": "Ms. Tate: That boy's been on my porch every first of the month since spring."
+    },
+    {
+      "NpcId": "npc.tate",
+      "RequireFlags": [
+        "ch1.blade_met"
+      ],
+      "Bark": "Ms. Tate: Your grandmother raised you right, baby. Tell Ruth I said thank you."
+    },
+    {
+      "NpcId": "npc.tate",
+      "Bark": "Ms. Tate waves from her porch."
+    },
+    {
+      "NpcId": "npc.junior",
+      "MissionActive": "mission.ch1.porch_lights",
+      "ObjectivesDone": [
+        "mission.ch1.porch_lights/confront_junior"
+      ],
+      "ObjectivesNotDone": [
+        "mission.ch1.porch_lights/win_junior"
+      ],
+      "FightId": "fighter.junior",
+      "Venue": "Street"
+    },
+    {
+      "NpcId": "npc.junior",
+      "MissionActive": "mission.ch1.porch_lights",
+      "ObjectivesNotDone": [
+        "mission.ch1.porch_lights/confront_junior"
+      ],
+      "DialogueId": "dialogue.junior.shakedown"
+    },
+    {
+      "NpcId": "npc.junior",
+      "Bark": "Junior: Keep walking."
+    },
+    {
+      "NpcId": "npc.blade",
+      "MissionActive": "mission.ch1.porch_lights",
+      "ObjectivesDone": [
+        "mission.ch1.porch_lights/win_junior"
+      ],
+      "ObjectivesNotDone": [
+        "mission.ch1.porch_lights/meet_blade"
+      ],
+      "DialogueId": "dialogue.blade.porch"
+    },
+    {
+      "NpcId": "npc.blade",
+      "Bark": "Blade doesn't look up. \"Not today.\""
     }
   ]
 }

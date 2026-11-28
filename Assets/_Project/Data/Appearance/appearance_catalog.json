@@ -2228,6 +2228,90 @@
           "Colorway": "fab.gold"
         }
       }
+    },
+    "look.junior": {
+      "Body": {
+        "HeightCm": 177,
+        "Weight": 0.2,
+        "Muscle": 0.6,
+        "ShoulderWidth": 0.55,
+        "HipWidth": 0.45,
+        "ArmLength": 0.55,
+        "LegLength": 0.55
+      },
+      "SkinTone": "skin.06",
+      "FacePreset": "facepreset.youthful",
+      "Face": {},
+      "EyeColor": "eye.dark_brown",
+      "Hair": "hair.curly_top",
+      "HairColor": "haircol.red_dye",
+      "FacialHair": "facial.clean",
+      "Outfit": {
+        "Head": {
+          "ItemId": "cloth.snapback",
+          "Colorway": "fab.red"
+        },
+        "Top": {
+          "ItemId": "cloth.jersey",
+          "Colorway": "fab.red"
+        },
+        "Bottoms": {
+          "ItemId": "cloth.joggers",
+          "Colorway": "fab.black"
+        },
+        "Shoes": {
+          "ItemId": "cloth.court_hightop",
+          "Colorway": "fab.black"
+        },
+        "Neck": {
+          "ItemId": "cloth.cuban_link",
+          "Colorway": "fab.silver"
+        },
+        "Wrist": {
+          "ItemId": "cloth.rubber_bands",
+          "Colorway": "fab.red"
+        }
+      }
+    },
+    "look.tate": {
+      "Body": {
+        "HeightCm": 157,
+        "Weight": 0.4,
+        "Muscle": 0.1,
+        "ShoulderWidth": 0.35,
+        "HipWidth": 0.55,
+        "ArmLength": 0.5,
+        "LegLength": 0.45
+      },
+      "SkinTone": "skin.08",
+      "FacePreset": "facepreset.oval",
+      "Face": {},
+      "EyeColor": "eye.dark_brown",
+      "Hair": "hair.afro",
+      "HairColor": "haircol.grey",
+      "FacialHair": null,
+      "Outfit": {
+        "Top": {
+          "ItemId": "cloth.thermal",
+          "Colorway": "fab.cream"
+        },
+        "Outerwear": {
+          "ItemId": "cloth.zip_hoodie",
+          "Colorway": "fab.heather"
+        },
+        "Bottoms": {
+          "ItemId": "cloth.slacks",
+          "Colorway": "fab.khaki"
+        },
+        "Shoes": {
+          "ItemId": "cloth.slides",
+          "Colorway": "fab.white"
+        },
+        "Eyewear": {
+          "ItemId": "cloth.round_shades",
+          "Colorway": "fab.silver"
+        }
+      }
     }
   }
 }

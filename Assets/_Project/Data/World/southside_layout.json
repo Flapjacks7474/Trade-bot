@@ -106,6 +106,19 @@
       ]
     },
     {
+      "Id": "location.southside.tate_house",
+      "DisplayName": "Ms. Tate's House",
+      "Type": "residence",
+      "X": -40,
+      "Z": 40,
+      "Width": 10,
+      "Depth": 10,
+      "Height": 6,
+      "Color": "#b7a58c",
+      "EnterTrigger": "location.southside.tate_house",
+      "Interactions": []
+    },
+    {
       "Id": "location.southside.apartments",
       "DisplayName": "Pecan Court Apartments",
       "Type": "residence",
@@ -356,6 +369,33 @@
       "OffsetZ": -10,
       "Color": "#06d6a0",
       "PlacementId": "placement.marlo"
+    },
+    {
+      "NpcId": "npc.tate",
+      "DisplayName": "Ms. Tate",
+      "LocationId": "location.southside.tate_house",
+      "OffsetX": -2,
+      "OffsetZ": -6,
+      "Color": "#c8b6a6",
+      "PlacementId": "placement.tate"
+    },
+    {
+      "NpcId": "npc.junior",
+      "DisplayName": "Junior",
+      "LocationId": "location.southside.tate_house",
+      "OffsetX": 2,
+      "OffsetZ": -6,
+      "Color": "#d62828",
+      "PlacementId": "placement.junior"
+    },
+    {
+      "NpcId": "npc.blade",
+      "DisplayName": "Blade",
+      "LocationId": "location.southside.the_yard",
+      "OffsetX": 0,
+      "OffsetZ": -14,
+      "Color": "#9d0208",
+      "PlacementId": "placement.blade"
     }
   ]
 }

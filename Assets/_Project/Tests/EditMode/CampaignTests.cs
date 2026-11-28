@@ -235,5 +235,40 @@ namespace FFTS.Tests
             var r = saves.Load("autosave_0");
             Assert.AreEqual(LoadOutcome.RecoveredFromBackup, r.Outcome);
         }
+
+        // Vertical slice crew encounter (mirrors the browser test 'Porch Lights').
+        [Test]
+        public void PorchLightsJuniorShakedownThenBladeLearnsXaviersName()
+        {
+            const string Porch = "mission.ch1.porch_lights";
+            var s = TestContent.NewSession();
+            var rules = TestRules.Rules(s);
+            Assert.AreEqual(MissionStatus.Locked, s.Missions.Status(Porch));
+            s.ReportTrigger("location.southside.grandma_house");
+            TestContent.Talk(s, "dialogue.grandma.welcome", "respect", "photo", "ok");
+            Assert.AreEqual(MissionStatus.Active, s.Missions.Status(Porch));
+            Assert.AreEqual(MissionStatus.Active, s.Missions.Status(M2), "the main chain is untouched");
+
+            for (int i = 0; i < 1200 && !s.LivingWorld.IsAt("npc.junior", "location.southside.tate_house"); i++) s.TickWorld(1f, 0, 0);
+            Assert.IsTrue(s.LivingWorld.IsAt("npc.junior", "location.southside.tate_house"));
+            s.ReportTrigger("location.southside.tate_house");
+            Assert.AreEqual("dialogue.junior.shakedown", rules.Choose(s, "npc.junior").DialogueId);
+            Assert.AreEqual("fighter.junior", TestContent.Talk(s, "dialogue.junior.shakedown", "respect", "refuse"));
+            Assert.AreEqual("fighter.junior", rules.Choose(s, "npc.junior").FightId);
+
+            // A loss fails the mission and it restarts from the confrontation checkpoint.
+            s.OnFightCompleted(TestContent.Lose("fighter.junior"), "fighter.junior", VenueType.Street, "location.southside.tate_house", new[] { "npc.tate" });
+            Assert.AreEqual(MissionStatus.Active, s.Missions.Status(Porch));
+            Assert.AreEqual("fighter.junior", rules.Choose(s, "npc.junior").FightId);
+            s.OnFightCompleted(TestContent.Win("fighter.junior"), "fighter.junior", VenueType.Street, "location.southside.tate_house", new[] { "npc.tate" });
+
+            for (int i = 0; i < 1200 && !s.LivingWorld.IsAt("npc.blade", "location.southside.tate_house"); i++) s.TickWorld(1f, 0, 0);
+            Assert.IsTrue(s.LivingWorld.IsAt("npc.blade", "location.southside.tate_house"), "Blade drives over from The Yard");
+            Assert.AreEqual("dialogue.blade.porch", rules.Choose(s, "npc.blade").DialogueId);
+            TestContent.Talk(s, "dialogue.blade.porch", "who", "xavier", "ok");
+            Assert.AreEqual(MissionStatus.Completed, s.Missions.Status(Porch));
+            Assert.IsTrue(s.Story.Has("ch1.blade_met"));
+            StringAssert.Contains("Tell Ruth I said thank you", rules.Choose(s, "npc.tate").Bark);
+        }
     }
 }

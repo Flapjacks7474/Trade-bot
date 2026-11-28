@@ -89,6 +89,29 @@
       "PlaceholderModel": "placeholder.capsule.brick"
     },
     {
+      "Id": "fighter.junior",
+      "DisplayName": "Junior Mercer",
+      "Archetype": "Scrapper",
+      "Styles": [
+        "style.street",
+        "style.muay_thai"
+      ],
+      "Stats": {
+        "Strength": 58,
+        "Speed": 60,
+        "Stamina": 55,
+        "Durability": 50,
+        "Technique": 48,
+        "Aggression": 85,
+        "Confidence": 80,
+        "Composure": 35
+      },
+      "AiStyle": "Aggressive",
+      "AiDifficulty": "Normal",
+      "Bio": "The Slaughterhouse. Blade's nephew. Half his uncle's Muay Thai and none of his patience: wild knees, big swings, gasses out.",
+      "PlaceholderModel": "placeholder.capsule.junior"
+    },
+    {
       "Id": "fighter.goldie",
       "DisplayName": "Aurelius \"Goldie\" Crane",
       "Archetype": "Technician",

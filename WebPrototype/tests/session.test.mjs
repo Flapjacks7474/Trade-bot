@@ -29,6 +29,37 @@ test('full Chapter 1 reaches Chapter 2 with correct money', () => {
   assert.equal(g.story.has('story.chairman.identity_revealed'), false);
 });
 
+test('Porch Lights: Junior shakes down Ms. Tate, Blade ends it and learns Xavier\'s name', () => {
+  const g = new Game(gameData());
+  const M = 'mission.ch1.porch_lights';
+  assert.equal(g.missions.status(M), 'Locked');
+  g.trigger('location.southside.grandma_house'); talk(g, 'dialogue.grandma.welcome', 'respect', 'photo', 'ok');
+  assert.equal(g.missions.status(M), 'Active');
+  assert.equal(g.missions.status('mission.ch1.southside_stories'), 'Active', 'the main chain is untouched');
+  // Junior is pinned to Ms. Tate's porch until he is beaten.
+  const junior = g.world.npcs.get('npc.junior');
+  for (let i = 0; i < 1200 && !(junior.loc === 'location.southside.tate_house' && junior.status !== 'Traveling'); i++) g.tick(1, junior.x, junior.z, false);
+  assert.equal(junior.loc, 'location.southside.tate_house');
+  g.trigger('location.southside.tate_house');
+  assert.equal(g.talkTo('npc.junior').DialogueId, 'dialogue.junior.shakedown');
+  assert.equal(talk(g, 'dialogue.junior.shakedown', 'respect', 'refuse'), 'fighter.junior');
+  assert.equal(g.talkTo('npc.junior').FightId, 'fighter.junior', 'after the talk, approaching Junior starts the fight');
+  // Losing fails the mission; it restarts from the confrontation checkpoint.
+  g.onFight({ winnerId: 'fighter.junior', loserId: 'fighter.player', method: 'Knockout' }, 'fighter.junior', 'Street', 'location.southside.tate_house', ['npc.tate']);
+  assert.equal(g.missions.status(M), 'Active');
+  assert.equal(g.talkTo('npc.junior').FightId, 'fighter.junior');
+  g.onFight(win('fighter.junior'), 'fighter.junior', 'Street', 'location.southside.tate_house', ['npc.tate']);
+  // Blade drives over from The Yard.
+  const blade = g.world.npcs.get('npc.blade');
+  for (let i = 0; i < 1200 && !(blade.loc === 'location.southside.tate_house' && blade.status !== 'Traveling'); i++) g.tick(1, blade.x, blade.z, false);
+  assert.equal(blade.loc, 'location.southside.tate_house');
+  assert.equal(g.talkTo('npc.blade').DialogueId, 'dialogue.blade.porch');
+  talk(g, 'dialogue.blade.porch', 'who', 'xavier', 'ok');
+  assert.equal(g.missions.status(M), 'Completed');
+  assert.ok(g.story.has('ch1.blade_met'));
+  assert.match(g.talkTo('npc.tate').Bark, /Tell Ruth I said thank you/);
+});
+
 test('buy a car, race, rewards once, save round trip', () => {
   const g = new Game(gameData());
   g.bank.post('test', 'cash', 200000);

@@ -759,6 +759,191 @@
           "Days": []
         }
       ]
+    },
+    {
+      "NpcId": "npc.tate",
+      "DisplayName": "Ms. Tate",
+      "Color": "#c8b6a6",
+      "Travel": "Walk",
+      "HomeLocation": "location.southside.tate_house",
+      "Personality": {
+        "Confidence": 55,
+        "Temper": 30,
+        "Loyalty": 80,
+        "Ambition": 20,
+        "Trust": 45,
+        "Patience": 75,
+        "Intelligence": 70,
+        "Sociability": 70,
+        "Courage": 60,
+        "Composure": 70
+      },
+      "Schedule": [
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.tate_house",
+          "Activity": "home",
+          "Priority": 0,
+          "Days": []
+        },
+        {
+          "StartHour": 21,
+          "EndHour": 6,
+          "LocationId": "location.southside.tate_house",
+          "Activity": "sleep",
+          "Priority": 1,
+          "Days": []
+        },
+        {
+          "StartHour": 9,
+          "EndHour": 10,
+          "LocationId": "location.southside.corner_store",
+          "Activity": "shop",
+          "Priority": 2,
+          "Days": [
+            2,
+            5
+          ]
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.tate_house",
+          "Activity": "home",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.ch1.porch_lights",
+          "ObjectivesNotDone": [
+            "mission.ch1.porch_lights/meet_blade"
+          ]
+        }
+      ]
+    },
+    {
+      "NpcId": "npc.junior",
+      "DisplayName": "Junior Mercer",
+      "Color": "#d62828",
+      "Travel": "Walk",
+      "HomeLocation": "location.southside.apartments",
+      "Personality": {
+        "Confidence": 80,
+        "Temper": 85,
+        "Loyalty": 60,
+        "Ambition": 90,
+        "Trust": 20,
+        "Patience": 20,
+        "Intelligence": 50,
+        "Sociability": 55,
+        "Courage": 80,
+        "Composure": 30
+      },
+      "Schedule": [
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.apartments",
+          "Activity": "home",
+          "Priority": 0,
+          "Days": []
+        },
+        {
+          "StartHour": 4,
+          "EndHour": 12,
+          "LocationId": "location.southside.apartments",
+          "Activity": "sleep",
+          "Priority": 1,
+          "Days": []
+        },
+        {
+          "StartHour": 12,
+          "EndHour": 18,
+          "LocationId": "location.southside.the_yard",
+          "Activity": "socialize",
+          "Priority": 2,
+          "Days": []
+        },
+        {
+          "StartHour": 18,
+          "EndHour": 23,
+          "LocationId": "location.southside.basketball_courts",
+          "Activity": "socialize",
+          "Priority": 2,
+          "Days": []
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.tate_house",
+          "Activity": "work",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.ch1.porch_lights",
+          "ObjectivesNotDone": [
+            "mission.ch1.porch_lights/win_junior"
+          ]
+        }
+      ]
+    },
+    {
+      "NpcId": "npc.blade",
+      "DisplayName": "Blade",
+      "Color": "#9d0208",
+      "Travel": "Drive",
+      "HomeLocation": "location.southside.the_yard",
+      "Personality": {
+        "Confidence": 90,
+        "Temper": 55,
+        "Loyalty": 85,
+        "Ambition": 75,
+        "Trust": 25,
+        "Patience": 80,
+        "Intelligence": 80,
+        "Sociability": 35,
+        "Courage": 90,
+        "Composure": 90
+      },
+      "Schedule": [
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.the_yard",
+          "Activity": "work",
+          "Priority": 0,
+          "Days": []
+        },
+        {
+          "StartHour": 3,
+          "EndHour": 9,
+          "LocationId": "location.southside.the_yard",
+          "Activity": "sleep",
+          "Priority": 1,
+          "Days": []
+        },
+        {
+          "StartHour": 9,
+          "EndHour": 12,
+          "LocationId": "location.southside.community_gym",
+          "Activity": "train",
+          "Priority": 2,
+          "Days": []
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.tate_house",
+          "Activity": "socialize",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.ch1.porch_lights",
+          "ObjectivesDone": [
+            "mission.ch1.porch_lights/win_junior"
+          ],
+          "ObjectivesNotDone": [
+            "mission.ch1.porch_lights/meet_blade"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -532,6 +532,89 @@
       "Unlocks": []
     },
     {
+      "Id": "mission.ch1.porch_lights",
+      "Title": "Porch Lights",
+      "Chapter": 1,
+      "Order": 7,
+      "Category": "Main",
+      "GiverNpc": "npc.tate",
+      "LocationId": "location.southside.tate_house",
+      "Cause": "Junior Mercer has been collecting from Ms. Tate next door every first of the month, and Blade never signed off on it.",
+      "Purpose": "First crew encounter: introduce the Slaughterhouse and its code, Junior and Blade, and let Blade learn Xavier's name.",
+      "Summary": "Check on Ms. Tate next door, deal with Junior Mercer, and meet the man who runs Southside.",
+      "Prerequisites": {
+        "MissionsCompleted": [
+          "mission.ch1.home_again"
+        ],
+        "MinChapter": 1,
+        "FlagsAtLeast": {},
+        "FlagsAbsent": []
+      },
+      "Objectives": [
+        {
+          "Id": "go_porch",
+          "Text": "Check on Ms. Tate next door",
+          "Trigger": "location.southside.tate_house",
+          "Optional": false,
+          "Checkpoint": true
+        },
+        {
+          "Id": "confront_junior",
+          "Text": "Confront Junior Mercer",
+          "Trigger": "dialogue.junior.shakedown.done",
+          "Optional": false,
+          "Checkpoint": true
+        },
+        {
+          "Id": "win_junior",
+          "Text": "Beat Junior",
+          "Trigger": "fight.won.fighter.junior",
+          "Optional": false,
+          "Checkpoint": true
+        },
+        {
+          "Id": "meet_blade",
+          "Text": "Talk to Blade",
+          "Trigger": "dialogue.blade.porch.done",
+          "Optional": false,
+          "Checkpoint": false
+        }
+      ],
+      "FailureConditions": [
+        "fight.lost.fighter.junior"
+      ],
+      "Rewards": [
+        {
+          "Type": "Relationship",
+          "Target": "npc.tate",
+          "Relationship": {
+            "Trust": 15,
+            "Affection": 10
+          }
+        },
+        {
+          "Type": "Relationship",
+          "Target": "npc.blade",
+          "Relationship": {
+            "Respect": 10
+          }
+        },
+        {
+          "Type": "Reputation",
+          "FaceCard": {
+            "Respect": 4
+          }
+        },
+        {
+          "Type": "Flag",
+          "Target": "ch1.blade_met",
+          "Value": 1
+        }
+      ],
+      "Recovery": "RestartFromCheckpoint",
+      "Unlocks": []
+    },
+    {
       "Id": "mission.side.grandmas_errand",
       "Title": "Grandma's Errand",
       "Chapter": 1,

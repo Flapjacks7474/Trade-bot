@@ -157,7 +157,9 @@ editorial review before inclusion.
 | — | Denise Hayes | Mother (died spring 2026) | Took Xavier to Memphis in 2012; appears in memories and photos | Not yet |
 | — | Det. Angela Ward | Police detective, Table task force | Will use anyone; ally, handler or the one who arrests Xavier | Not yet |
 | — | Deacon Odell Pruitt | Southside's old boss, now in a nursing home | Bitter; tells the 2012 story as a half-truth | Not yet |
-| — | Junior Mercer | Blade's nephew (Slaughterhouse) | Wants a war; breaks Blade's code; Act 1 *Porch Lights* | Not yet (vertical slice) |
+| `npc.junior` | Junior Mercer | Blade's nephew (Slaughterhouse) | 20, hothead, wants a war, breaks Blade's code; red snapback and jersey, red-dyed curls. Street + Muay Thai, Aggressive/Normal (`fighter.junior`, `look.junior`) | Porch Lights (shakedown, fight) |
+| `npc.tate` | Ms. Bernice Tate | Grandma Ruth's next-door neighbor | Late 70s, short grey afro, reading glasses, slides on the porch; warm, stubborn, pays Junior because she is scared to say no (`look.tate`) | Porch Lights (giver), barks |
+| `npc.blade` | Silas "Blade" Mercer | Slaughterhouse leader (profile above) | First appears at the end of Porch Lights and learns Xavier's name (`fighter.blade`, `look.blade`) | Porch Lights (ending dialogue) |
 
 Personality values (Confidence, Temper, Loyalty, Ambition, Trust, Patience, Intelligence, Sociability, Courage,
 Composure) are supported by `Personality`. Authored values per character are still to be written.

@@ -600,6 +600,192 @@
           ]
         }
       ]
+    },
+    {
+      "Id": "dialogue.junior.shakedown",
+      "NpcId": "npc.junior",
+      "StartNode": "start",
+      "EndTrigger": "dialogue.junior.shakedown.done",
+      "Nodes": [
+        {
+          "Id": "start",
+          "Speaker": "Junior",
+          "Text": "First of the month, Ms. Tate. Same as always. ...Who you? Keep walking, Memphis. This ain't your porch.",
+          "Options": [
+            {
+              "Id": "respect",
+              "Text": "She's family to us. Whatever she owes, take it up another way.",
+              "Tone": "Respectful",
+              "Next": "money",
+              "Effects": [
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.tate",
+                  "Relationship": {
+                    "Trust": 5
+                  }
+                }
+              ]
+            },
+            {
+              "Id": "challenge",
+              "Text": "Get off her porch.",
+              "Tone": "Challenge",
+              "Next": null,
+              "Effects": [
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.junior",
+                  "Relationship": {
+                    "Rivalry": 5
+                  }
+                }
+              ],
+              "StartFight": "fighter.junior"
+            },
+            {
+              "Id": "threaten",
+              "Text": "Put your hands on her again and see what happens.",
+              "Tone": "Threaten",
+              "Next": null,
+              "Effects": [
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.junior",
+                  "Relationship": {
+                    "Rivalry": 10,
+                    "Fear": 3
+                  }
+                }
+              ],
+              "StartFight": "fighter.junior"
+            }
+          ],
+          "Variants": []
+        },
+        {
+          "Id": "money",
+          "Speaker": "Junior",
+          "Text": "Owe? She don't owe. She pays 'cause it's Southside, and Southside is my uncle's. You covering her, then?",
+          "Options": [
+            {
+              "Id": "refuse",
+              "Text": "I'm covering her. I'm not paying you.",
+              "Tone": "Challenge",
+              "Next": null,
+              "Effects": [
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.junior",
+                  "Relationship": {
+                    "Rivalry": 5
+                  }
+                }
+              ],
+              "StartFight": "fighter.junior"
+            }
+          ],
+          "Variants": []
+        }
+      ]
+    },
+    {
+      "Id": "dialogue.blade.porch",
+      "NpcId": "npc.blade",
+      "StartNode": "start",
+      "EndTrigger": "dialogue.blade.porch.done",
+      "Nodes": [
+        {
+          "Id": "start",
+          "Speaker": "Blade",
+          "Text": "Junior. Car. Now. ...Nobody collects off Ms. Tate. No civilians, that's the code, and he knows it.",
+          "Options": [
+            {
+              "Id": "who",
+              "Text": "And who's the code coming from?",
+              "Tone": "Challenge",
+              "Next": "name",
+              "Effects": [
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.blade",
+                  "Relationship": {
+                    "Respect": 2
+                  }
+                }
+              ]
+            },
+            {
+              "Id": "thanks",
+              "Text": "Appreciate you stepping in.",
+              "Tone": "Respectful",
+              "Next": "name",
+              "Effects": [
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.blade",
+                  "Relationship": {
+                    "Trust": 2
+                  }
+                }
+              ]
+            }
+          ],
+          "Variants": []
+        },
+        {
+          "Id": "name",
+          "Speaker": "Blade",
+          "Text": "Silas Mercer. Around here it's Blade. Your turn.",
+          "Options": [
+            {
+              "Id": "xavier",
+              "Text": "Xavier. Xavier Hayes.",
+              "Tone": "Respectful",
+              "Next": "remember",
+              "Effects": []
+            },
+            {
+              "Id": "xo",
+              "Text": "XOmeezie.",
+              "Tone": "Challenge",
+              "Next": "remember_xo",
+              "Effects": []
+            }
+          ],
+          "Variants": []
+        },
+        {
+          "Id": "remember",
+          "Speaker": "Blade",
+          "Text": "Ruth Hayes's grandson. I'll remember that name. Make sure I remember it for the right reasons.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "We'll see.",
+              "Tone": "Respectful",
+              "Next": null,
+              "Effects": []
+            }
+          ],
+          "Variants": []
+        },
+        {
+          "Id": "remember_xo",
+          "Speaker": "Blade",
+          "Text": "A stage name. Ruth Hayes's grandson, though. I know whose porch you sleep on. I'll remember you.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "Remember it right.",
+              "Tone": "Challenge",
+              "Next": null,
+              "Effects": []
+            }
+          ],
+          "Variants": []
+        }
+      ]
     }
   ]
 }
