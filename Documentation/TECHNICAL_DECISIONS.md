@@ -117,3 +117,12 @@ run), and the Unreal copy of the data will drift from `Assets/_Project/Data`, wh
 - **What carries over:** the C# simulation and data (already Unity-native); from the browser build, the procedural body
   builder, look mapping, fight staging and grade ideas; from Unreal, the FFTSCore rule ports as a cross-check.
 - **Rejected:** keeping three builds in step (triples the work, and none reaches the visual bar).
+
+## TD-022 — Free software only
+Owner's rule (2026-11-28): every tool and piece of software in the pipeline is free. Unity Personal 6.3 LTS, Blender
+(modeling, sculpting, retopology, UVs, cloth, texture painting, rigging), Material Maker, Krita, MakeHuman/MPFB (CC0
+assets), MetaHuman (free, allowed in Unity), Mixamo, Rokoko Video free tier, Poly Haven and KayKit (CC0), Xcode with a
+free Apple ID for iPhone test installs. Dropped: Character Creator, Headshot, Marvelous Designer, Substance Painter,
+paid mocap tiers and paid Unity cloud builds. Freelance artists must deliver Blender-openable files.
+Money that remains in the plan is people and store fees, not software: an optional freelance character artist, the Apple
+Developer Program ($99/yr) when publishing to iPhone, Google Play ($25 once) when publishing to Android.
