@@ -37,9 +37,11 @@ namespace FFTS.Tests
         public void PlayerDefaultLookFollowsTheReferenceCharacter()
         {
             var l = Catalog().Looks["look.player.default"];
-            Assert.AreEqual("hair.shoulder_dreads", l.Hair);
+            // ArtSource/Reference/player_xomeezie_reference.png
+            Assert.AreEqual("hair.short_dreads", l.Hair);
             Assert.AreEqual("cloth.knit_beanie", l.Outfit[OutfitSlot.Head].ItemId);
-            Assert.AreEqual("cloth.layered_chains", l.Outfit[OutfitSlot.Neck].ItemId);
+            Assert.AreEqual("cloth.pullover_hoodie", l.Outfit[OutfitSlot.Outerwear].ItemId);
+            Assert.AreEqual("cloth.rope_chain", l.Outfit[OutfitSlot.Neck].ItemId);
             Assert.AreEqual("cloth.cargo_pants", l.Outfit[OutfitSlot.Bottoms].ItemId);
             Assert.AreEqual("cloth.court_hightop", l.Outfit[OutfitSlot.Shoes].ItemId);
         }
@@ -116,12 +118,12 @@ namespace FFTS.Tests
         {
             var s = TestContent.NewSession();
             Assert.IsNotNull(s.Wardrobe);
-            Assert.AreEqual("hair.shoulder_dreads", s.Wardrobe.Look.Hair);
+            Assert.AreEqual("hair.short_dreads", s.Wardrobe.Look.Hair);
             var save = s.Capture();
             save.Wardrobe = null; // a save from before customisation existed
             var t = TestContent.NewSession();
             t.Restore(save);
-            Assert.AreEqual("hair.shoulder_dreads", t.Wardrobe.Look.Hair);
+            Assert.AreEqual("hair.short_dreads", t.Wardrobe.Look.Hair);
         }
     }
 }

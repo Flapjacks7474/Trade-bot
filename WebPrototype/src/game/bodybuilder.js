@@ -18,7 +18,18 @@ export function buildBodyGeometry(skeleton, D, bodyHeightUnits) {
   const k = bodyHeightUnits / 1.8;                     // skeleton units per metre
   const idx = new Map(skeleton.bones.map((b, i) => [b.name, i]));
   const P = (name) => new THREE.Vector3().setFromMatrixPosition(skeleton.bones[idx.get(name)].matrixWorld);
-  const parts = [];
+  const parts = [], decals = [];
+  // A flat textured patch (atlas rect u0,v0,u1,v1) facing +z, rigid to a bone: prints, logos, buckles.
+  const decal = (at, w, h, rect, bone, tiltX = 0) => {
+    const g = new THREE.PlaneGeometry(w * k, h * k); const uv = g.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, rect[0] + uv.getX(i) * (rect[2] - rect[0]), rect[1] + uv.getY(i) * (rect[3] - rect[1]));
+    if (tiltX) g.applyQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(tiltX, 0, 0)));
+    g.translate(at.x, at.y, at.z);
+    const n = uv.count, si = new Uint16Array(n * 4), sw = new Float32Array(n * 4), bi = idx.get(bone) ?? 0;
+    for (let i = 0; i < n; i++) { si[i * 4] = bi; sw[i * 4] = 1; }
+    g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
+    decals.push(g);
+  };
   const C = (h) => new THREE.Color(h);
   const skin = C(D.skin), hairC = C(D.hair.color), top = C(D.top.color), outer = D.outer ? C(D.outer.color) : null, pants = C(D.bottoms.color), shoe = C(D.shoes.color);
   const sole = ['work_boots', 'dress_shoes'].includes(D.shoes.type) ? C('#2a221b') : C('#eeece6');
@@ -75,7 +86,8 @@ export function buildBodyGeometry(skeleton, D, bodyHeightUnits) {
   const belt = 0.08, lowC = outer && CLOSED_OUTER.has(D.outer.type) ? outer : shirtless ? skin : top;
   const span = (chest.y - hips.y) / k;
   lathe([[0.001, -0.11], [0.1, -0.1], [0.15, -0.06], [0.16, 0.0], [0.152, belt], [0.138, belt + 0.07], [0.14, span], [0.15, span + 0.06]], hips, 'spine',
-    1 + 0.18 * w, (0.74 + 0.3 * w) * puff, (y) => (y < belt - 0.012 ? pants : y < belt + 0.012 ? mix(pants, C('#000'), 0.4) : lowC));
+    1 + 0.18 * w, (0.74 + 0.3 * w) * puff, (y, x, z) => (y < belt - 0.012 ? pants : y < belt + 0.012 ? mix(pants, C('#000'), 0.4)
+      : D.outer?.type === 'pullover_hoodie' && z > 0.07 && Math.abs(x) < 0.09 && y < belt + 0.12 ? mix(outer, C('#000'), 0.25) : lowC));
   const chestW = (0.165 * (0.92 + 0.3 * sh + 0.12 * m)) * puff, chestD = 0.12 * (0.95 + 0.25 * m) * puff;
   const ribs = off(chest, 0, 0.13, 0.005);
   const upper = lathe([[0.145, -0.04], [0.16, 0.05], [0.175, 0.13], [0.18, 0.2], [0.165, 0.25], [0.12, 0.285], [0.06, 0.3], [0.001, 0.305]], chest, 'chest',
@@ -102,10 +114,11 @@ export function buildBodyGeometry(skeleton, D, bodyHeightUnits) {
   blob(off(head, 0, 0.065, 0.03), 0.072 + 0.006 * w, 0.06, 0.078, 'head', skin);                                  // jaw
   for (const s of [-1, 1]) blob(off(hc, s * 0.082, -0.005, -0.005), 0.012, 0.026, 0.018, 'head', skin);             // ears
   const fz = hc.z + 0.096 * k;
+  if (D.signature === 'xo') for (const s of [-1, 1]) blob(off(hc, s * 0.092, -0.03, 0.002), 0.008, 0.008, 0.008, 'head', C('#f4f6fb'));   // diamond studs
   for (const s of [-1, 1]) {
     blob(new THREE.Vector3(hc.x + s * 0.034 * k, hc.y + 0.012 * k, fz - 0.004 * k), 0.016, 0.009, 0.006, 'head', C('#e9e4da'));
     blob(new THREE.Vector3(hc.x + s * 0.034 * k, hc.y + 0.012 * k, fz + 0.0005 * k), 0.0075, 0.0075, 0.004, 'head', C(D.eye));
-    box(new THREE.Vector3(hc.x + s * 0.035 * k, hc.y + 0.033 * k, fz - 0.004 * k), 0.034, 0.008, 0.01, 'head', D.hair.style === 'grey_short' ? hairC : C('#141010'), new THREE.Euler(0, 0, s * -0.12));
+    box(new THREE.Vector3(hc.x + s * 0.035 * k, hc.y + 0.033 * k, fz - 0.004 * k), 0.034, D.signature === 'xo' ? 0.012 : 0.008, 0.01, 'head', D.hair.style === 'grey_short' ? hairC : C('#141010'), new THREE.Euler(0, 0, s * (D.signature === 'xo' ? 0.32 : -0.12)));
   }
   blob(new THREE.Vector3(hc.x, hc.y - 0.012 * k, fz + 0.004 * k), 0.017, 0.026, 0.02, 'head', mix(skin, C('#000'), 0.12));   // nose
   blob(new THREE.Vector3(hc.x, hc.y - 0.06 * k, fz - 0.012 * k), 0.026, 0.009, 0.012, 'head', mix(skin, C('#5a2320'), 0.45)); // lips
@@ -160,12 +173,21 @@ export function buildBodyGeometry(skeleton, D, bodyHeightUnits) {
     if (t === 'square_shades') box(new THREE.Vector3(hc.x, ey, ez), 0.135, 0.032, 0.012, 'head', C('#0b0b0d'));
     else for (const sx of [-1, 1]) blob(new THREE.Vector3(hc.x + sx * 0.034 * k, ey, ez), 0.022, 0.02, 0.006, 'head', t === 'round_shades' ? C('#141418') : C('#cfd6dc'));
   }
+  if (D.signature === 'xo') {
+    decal(off(hc, 0.03, 0.06, 0.106), 0.07, 0.045, [0.5, 0.5, 1, 1], 'head', -0.25);                       // XO on the beanie cuff
+    decal(off(chest, 0, 0.12, chestD + 0.006), 0.27, 0.19, [0, 0, 0.5, 1], 'chest');                           // drippy XO print
+    decal(off(hips, 0, belt, 0.152 * (0.74 + 0.3 * w) * puff + 0.006), 0.07, 0.03, [0.5, 0, 1, 0.5], 'hips');   // XO buckle
+    for (const sx of [-1, 1]) limb(off(chest, sx * 0.03, 0.26, chestD * 0.9), off(chest, sx * 0.032, 0.14, chestD + 0.006), 0.004, 0.004, 'chest', C('#d9d9d9'), { seg: 5 });
+    const wc = new THREE.TorusGeometry(0.07 * k, 0.006 * k, 5, 18, Math.PI); wc.applyQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.6, Math.PI)));
+    const at = off(hips, 0.1, belt - 0.03, 0.07); wc.translate(at.x, at.y, at.z); add(wc, 'hips', C('#cfd3d8'));     // wallet chain
+  }
   // chain(s)
   if (D.neck) {
     const gold = C(D.neck.color), t = D.neck.type;
     const ring = (r, tube, dy) => { const g = new THREE.TorusGeometry(r * k, tube * k, 6, 32); g.scale(1, 1.25, 1); g.applyQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2 - 0.5, 0, 0))); const c = off(chest, 0, 0.27 + dy, 0.045); g.translate(c.x, c.y, c.z); add(g, 'chest', gold); };
     if (t === 'layered_chains') { ring(0.075, 0.006, 0); ring(0.092, 0.005, -0.03); }
     else ring(0.08, t === 'cuban_link' ? 0.012 : 0.008, -0.01);
+    if (D.signature === 'xo') decal(off(chest, 0, 0.19, chestD + 0.02), 0.06, 0.035, [0.5, 0.5, 1, 1], 'chest');
     if (t === 'magnolia_pendant') blob(off(chest, 0, 0.17, chestD + 0.012), 0.02, 0.026, 0.008, 'chest', gold);
   }
 
@@ -198,11 +220,14 @@ export function buildBodyGeometry(skeleton, D, bodyHeightUnits) {
     const th = (0.08 + 0.022 * m + 0.018 * w) * bag, ca = 0.058 + 0.012 * m;
     limb(hp, kn, th, th * 0.72, 'upperleg' + side, pants, { caps: false });
     blob(kn, th * 0.72, th * 0.72, th * 0.72, 'upperleg' + side, pants);
-    if (D.bottoms.type === 'cargo_pants') blob(hp.clone().lerp(kn, 0.5).add(new THREE.Vector3((side === 'l' ? 1 : -1) * th * 0.95 * k, 0, 0)), 0.02, 0.06, 0.05, 'upperleg' + side, mix(pants, C('#000'), 0.2));
+    if (D.bottoms.type === 'cargo_pants' && D.signature === 'xo') for (const f of [0.55, 0.3]) { const at = kn.clone().lerp(hp, f), r = th * (0.72 + 0.28 * f); box(at.add(new THREE.Vector3((side === 'l' ? 1 : -1) * r * k, 0, 0.01 * k)), 0.022, 0.12, 0.1, 'upperleg' + side, mix(pants, C('#2a2a2a'), 0.45)); }
+    else if (D.bottoms.type === 'cargo_pants') blob(hp.clone().lerp(kn, 0.5).add(new THREE.Vector3((side === 'l' ? 1 : -1) * th * 0.95 * k, 0, 0)), 0.02, 0.06, 0.05, 'upperleg' + side, mix(pants, C('#000'), 0.2));
     const knC = shorts ? skin : pants;
     const shortsEnd = shorts ? kn.clone().lerp(an, D.bottoms.type === 'ball_shorts' ? 0.2 : 0.05) : null;
     if (shorts) limb(kn, shortsEnd, th * 0.74, th * 0.7, 'lowerleg' + side, pants, { caps: false });
     limb(kn, an, (shorts ? ca * 1.05 : Math.max(ca * 1.05, th * 0.7)), shorts ? ca * 0.6 : Math.max(ca * 0.75, 0.06 * bag), 'lowerleg' + side, knC, { caps: true });
+    if (D.signature === 'xo') for (const f of [0.84, 0.93]) blob(kn.clone().lerp(an, f), 0.074, 0.022, 0.074, 'lowerleg' + side, mix(pants, C('#000'), f > 0.9 ? 0.2 : 0));   // stacked hems
+    if (D.signature === 'xo') box(kn.clone().lerp(an, 0.3).add(new THREE.Vector3((side === 'l' ? 1 : -1) * 0.068 * k, 0, 0.01 * k)), 0.02, 0.1, 0.085, 'lowerleg' + side, mix(pants, C('#2a2a2a'), 0.45));
     // shoes
     const fwd = toe.clone().sub(an); fwd.y = 0; fwd.normalize();
     const heel = an.clone().add(fwd.clone().multiplyScalar(-0.045 * k)); heel.y = 0.045 * k;
@@ -210,12 +235,15 @@ export function buildBodyGeometry(skeleton, D, bodyHeightUnits) {
     const shoeCtr = heel.clone().lerp(tip, 0.5), len = heel.distanceTo(tip) / k;
     const rot = new THREE.Euler(0, Math.atan2(fwd.x, fwd.z), 0);
     const big = D.shoes.type === 'work_boots' || D.shoes.type === 'court_hightop' ? 1.1 : 1;
-    blob(shoeCtr, 0.05 * big, 0.045 * big, len / 2, 'foot' + side, D.shoes.type === 'slides' ? skin : shoe, { rot });
+    const twoTone = D.signature === 'xo' ? (pos, i, c) => { const d = (pos.getX(i) - shoeCtr.x) * fwd.x + (pos.getZ(i) - shoeCtr.z) * fwd.z, r = d / (len / 2 * k);
+      return r > 0.45 || r < -0.55 || pos.getY(i) > shoeCtr.y + 0.025 * k ? C('#111214') : C('#f2f0ea'); } : null;   // black toe, heel and collar; white panels
+    blob(shoeCtr, 0.05 * big, 0.045 * big, len / 2, 'foot' + side, D.shoes.type === 'slides' ? skin : shoe, { rot, extra: twoTone });
     blob(shoeCtr.clone().setY(0.012 * k), 0.054 * big, 0.013, len / 2 + 0.006, 'foot' + side, sole, { rot });
     if (D.shoes.type === 'slides') blob(shoeCtr.clone().add(fwd.clone().multiplyScalar(0.02 * k)).setY(0.05 * k), 0.05, 0.025, 0.04, 'foot' + side, shoe, { rot });
-    if (HIGH_SHOES.has(D.shoes.type)) limb(an.clone().setY(0.05 * k), an.clone().setY(0.15 * k), 0.06 * big, 0.058 * big, 'lowerleg' + side, D.shoes.type === 'work_boots' ? mix(shoe, C('#000'), 0.12) : shoe, { caps: false });
+    if (HIGH_SHOES.has(D.shoes.type)) limb(an.clone().setY(0.05 * k), an.clone().setY(0.15 * k), 0.06 * big, 0.058 * big, 'lowerleg' + side, D.shoes.type === 'work_boots' ? mix(shoe, C('#000'), 0.12) : D.signature === 'xo' ? C('#111214') : shoe, { caps: false });
   }
   const geo = mergeGeometries(parts, false);
   geo.computeVertexNormals();
+  geo.userData.decals = decals.length ? mergeGeometries(decals, false) : null;
   return geo;
 }

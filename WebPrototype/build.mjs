@@ -3,7 +3,7 @@ import { build } from 'esbuild';
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
 import { gameData } from './build-data.mjs';
 
-const out = await build({ entryPoints: ['src/game/main.js'], bundle: true, format: 'iife', minify: true, write: false, target: ['es2020', 'safari15'], legalComments: 'none' });
+const out = await build({ entryPoints: ['src/game/main.js'], bundle: true, format: 'iife', minify: process.env.NOMIN ? false : true, write: false, target: ['es2020', 'safari15'], legalComments: 'none' });
 const js = out.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const data = JSON.stringify(gameData()).replace(/<\//g, '<\\/');
 const page = readFileSync('page.html', 'utf8') + `\n<script>window.FFTS_DATA=${data};</script>\n<script>${js}</script>\n`;

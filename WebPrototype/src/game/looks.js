@@ -24,6 +24,7 @@ export function makeLooks(catalog) {
       eyewear: item('Eyewear'),
       watch: wrist && wrist.type === 'gold_watch' ? wrist.color : null,
       wraps: !!(wrist && wrist.type === 'hand_wraps'),
+      signature: L.Signature || null,
       build: { muscle: L.Body?.Muscle ?? 0.5, weight: L.Body?.Weight ?? 0.4, shoulder: L.Body?.ShoulderWidth ?? 0.5 }
     };
   };

@@ -18,14 +18,16 @@ test('brands are original: no real-world sportswear or fashion names', () => {
   for (const c of cat.Clothing) assert.ok(!banned.test(c.DisplayName + ' ' + (c.Description || '')), c.DisplayName);
 });
 
-test('player default look follows the reference: dreads under a beanie, chains, cargo pants, high-tops', () => {
+test('player default look follows the reference (ArtSource/Reference/player_xomeezie_reference.png): dreads under a black beanie, black hoodie, silver chain, black cargos, high-tops', () => {
   const l = cat.Looks['look.player.default'];
-  assert.equal(l.Hair, 'hair.shoulder_dreads');
-  assert.equal(l.Outfit.Head.ItemId, 'cloth.knit_beanie');
-  assert.equal(l.Outfit.Neck.ItemId, 'cloth.layered_chains');
-  assert.equal(l.Outfit.Bottoms.ItemId, 'cloth.cargo_pants');
+  assert.equal(l.Hair, 'hair.short_dreads');
+  assert.deepEqual(l.Outfit.Head, { ItemId: 'cloth.knit_beanie', Colorway: 'fab.black' });
+  assert.deepEqual(l.Outfit.Outerwear, { ItemId: 'cloth.pullover_hoodie', Colorway: 'fab.black' });
+  assert.deepEqual(l.Outfit.Neck, { ItemId: 'cloth.rope_chain', Colorway: 'fab.silver' });
+  assert.deepEqual(l.Outfit.Bottoms, { ItemId: 'cloth.cargo_pants', Colorway: 'fab.black' });
   assert.equal(l.Outfit.Shoes.ItemId, 'cloth.court_hightop');
-  assert.ok(l.Body.HeightCm >= 180 && l.Body.Muscle >= 0.7);
+  assert.equal(l.Signature, 'xo');
+  assert.ok(l.Body.HeightCm >= 175);
 });
 
 test('named characters are all clearly distinct from each other', () => {

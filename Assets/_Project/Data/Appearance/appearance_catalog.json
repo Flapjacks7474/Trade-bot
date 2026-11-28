@@ -958,7 +958,7 @@
       "Tags": [
         "streetwear"
       ],
-      "StarterOwned": false,
+      "StarterOwned": true,
       "Description": null
     },
     {
@@ -1419,7 +1419,7 @@
         "streetwear",
         "basic"
       ],
-      "StarterOwned": false,
+      "StarterOwned": true,
       "Description": null
     },
     {
@@ -1557,45 +1557,51 @@
   "Looks": {
     "look.player.default": {
       "Body": {
-        "HeightCm": 185,
-        "Weight": 0.45,
-        "Muscle": 0.8,
-        "ShoulderWidth": 0.75,
+        "HeightCm": 180,
+        "Weight": 0.3,
+        "Muscle": 0.45,
+        "ShoulderWidth": 0.5,
         "HipWidth": 0.45,
         "ArmLength": 0.5,
         "LegLength": 0.5
       },
       "SkinTone": "skin.04",
-      "FacePreset": "facepreset.square",
+      "FacePreset": "facepreset.angular",
       "Face": {
         "face.cheekbones": 0.3
       },
       "EyeColor": "eye.dark_brown",
-      "Hair": "hair.shoulder_dreads",
+      "Hair": "hair.short_dreads",
       "HairColor": "haircol.black",
-      "FacialHair": "facial.goatee",
+      "FacialHair": null,
       "Outfit": {
         "Head": {
           "ItemId": "cloth.knit_beanie",
           "Colorway": "fab.black"
         },
         "Top": {
-          "ItemId": "cloth.graphic_tee",
+          "ItemId": "cloth.plain_tee",
+          "Colorway": "fab.black"
+        },
+        "Outerwear": {
+          "ItemId": "cloth.pullover_hoodie",
           "Colorway": "fab.black"
         },
         "Bottoms": {
           "ItemId": "cloth.cargo_pants",
-          "Colorway": "fab.olive"
+          "Colorway": "fab.black"
         },
         "Shoes": {
           "ItemId": "cloth.court_hightop",
-          "Colorway": "fab.white"
+          "Colorway": "fab.black"
         },
         "Neck": {
-          "ItemId": "cloth.layered_chains",
-          "Colorway": "fab.gold"
+          "ItemId": "cloth.rope_chain",
+          "Colorway": "fab.silver"
         }
-      }
+      },
+      "Signature": "xo",
+      "Reference": "ArtSource/Reference/player_xomeezie_reference.png"
     },
     "look.dre": {
       "Body": {

@@ -92,12 +92,16 @@ export function createCharacter(design) {
   model.scale.setScalar(HEIGHT / lib.info.height * D.height);
   // Swap KayKit's segmented mannequin for a smooth body built from the design, bound to the same skeleton.
   const old = []; model.traverse((o) => o.isSkinnedMesh && old.push(o));
-  const ref = old[0];
+  const ref = old[0], rig = ref.parent;
   const geo = buildBodyGeometry(lib.skeleton, D, lib.info.height).applyMatrix4(lib.bindInverse);
   const body = new THREE.SkinnedMesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, metalness: 0 }));
   body.castShadow = true; body.frustumCulled = false;
-  ref.parent.add(body); body.bind(ref.skeleton, ref.bindMatrix);
+  rig.add(body); body.bind(ref.skeleton, ref.bindMatrix);
   for (const o of old) o.parent.remove(o);
+  if (geo.userData.decals) {
+    const d = new THREE.SkinnedMesh(geo.userData.decals.applyMatrix4(lib.bindInverse), new THREE.MeshStandardMaterial({ map: decalAtlas(), transparent: true, alphaTest: 0.3, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -2 }));
+    d.frustumCulled = false; rig.add(d); d.bind(ref.skeleton, ref.bindMatrix);
+  }
   root.add(model);
   const mixer = new THREE.AnimationMixer(model);
   let current = null, currentName = '';
@@ -120,6 +124,22 @@ function normalizeDesign(d = {}) {
   return { height: 1, skin: '#6b4a35', eye: '#2a170e', hair: { style: 'buzz', color: '#121010' }, facial: null, top: { type: 'plain_tee', color: '#efefea' },
     outer: null, bottoms: { type: 'slim_jeans', color: '#3c5679' }, shoes: { type: 'court_hightop', color: '#efefea' }, head: null, neck: null, watch: null,
     eyewear: null, wraps: false, build: { muscle: 0.5, weight: 0.4, shoulder: 0.5 }, ...d };
+}
+
+// Prints and hardware for signature looks, drawn once: left half the drippy chest "XO" with a crown,
+// top right the small "XO" mark (beanie, pendant), bottom right the belt buckle.
+let atlas = null;
+function decalAtlas() {
+  if (atlas) return atlas;
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d');
+  x.clearRect(0, 0, 512, 256); x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillStyle = '#e9e6df'; x.font = '900 150px Impact, "Arial Black", sans-serif'; x.fillText('XO', 128, 140);
+  for (const [dx, len] of [[-70, 46], [-38, 70], [-6, 34], [30, 58], [70, 40], [92, 64]]) { x.fillRect(128 + dx, 190, 7, len); x.beginPath(); x.arc(131.5 + dx, 190 + len, 6, 0, Math.PI * 2); x.fill(); }
+  x.strokeStyle = '#e9e6df'; x.lineWidth = 5; x.beginPath(); x.moveTo(40, 64); x.lineTo(52, 30); x.lineTo(66, 52); x.lineTo(80, 26); x.lineTo(92, 64); x.closePath(); x.stroke();
+  x.font = '900 92px Impact, "Arial Black", sans-serif'; x.fillText('XO', 384, 66);
+  x.fillStyle = '#c9cdd2'; x.fillRect(272, 140, 224, 96); x.fillStyle = '#2a2c30'; x.font = '900 80px Impact, "Arial Black", sans-serif'; x.fillText('XO', 384, 190);
+  atlas = new THREE.CanvasTexture(c); atlas.colorSpace = THREE.SRGBColorSpace; atlas.anisotropy = 4;
+  return atlas;
 }
 
 /** Picks a locomotion clip for a ground speed in m/s. */
