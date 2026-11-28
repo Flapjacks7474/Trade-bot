@@ -12,8 +12,8 @@ namespace FFTS.Crews
     /// </summary>
     public sealed class CastingInfo
     {
-        public string CastingReference;     // creative casting proposal (real artist) — NOT shown in-game unless cleared
-        public string PlaceholderName;      // original fictional name used until rights are cleared
+        public string CastingReference;     // licensed configuration only (real artist) — NOT shown in-game unless cleared (TD-020)
+        public string PlaceholderName;      // the original character's name; the commercial build always shows this
         public bool LikenessRightsCleared;  // set only with a signed agreement on file (see ASSET_REGISTER.md)
 
         [JsonIgnore] public string DisplayName => LikenessRightsCleared && !string.IsNullOrEmpty(CastingReference) ? CastingReference : PlaceholderName;

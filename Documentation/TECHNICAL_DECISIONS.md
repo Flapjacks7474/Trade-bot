@@ -91,3 +91,29 @@ Schedules are evaluated in game hours; travel advances in real seconds at walkin
 Distance tiers only batch updates (60 m every frame, 250 m every second, beyond that every 5 seconds), so off-screen NPCs
 are never placed instantly. **Tradeoff:** a walker crossing the district can take hours of game time, so schedules start
 trips early and important NPCs drive. Story pins outrank routines so a mission never waits on someone's day off.
+
+## TD-019 — The protagonist is Xavier Omari Hayes, "XOmeezie"
+Approved by Omar on 2026-11-28. First name Xavier, middle name Omari, last name Hayes; stage and street name XOmeezie.
+The name is part of the story (Grandma, the photograph, the Chairman's messages), so it is fixed rather than player-chosen.
+`PlayerIdentity.Name` defaults to "Xavier Omari Hayes", `StageName` to "XOmeezie", and `fighter.player` displays "XOmeezie".
+The look is `look.player.default`, which follows `ArtSource/Reference/player_xomeezie_reference.png`.
+- **Rejected:** a player-chosen first name (breaks voiced dialogue and the reveal clues).
+
+## TD-020 — Two content configurations: commercial (original characters) and licensed (real artists)
+Approved by Omar on 2026-11-28. The commercial-ready game is built around the original leaders Goldie, Verde, Blade,
+Blueprint and Two Rings, each with their own identity, look, backstory and fighting style (`CharacterDatabase.md`). The
+real-artist version (Future, Young Thug, 21 Savage, Lil Baby, 2 Chainz) is an optional licensed configuration that stays
+off until rights are signed. It reuses the TD-013 gate. Details and rules: `LicensedContent.md`.
+- **Pending approval:** move `CastingReference` out of the shipped data into a licensed-only file; give the crews
+  original commercial names.
+
+## TD-021 — Unity is the one official project; Unreal and the browser build are reference-only
+Approved by Omar on 2026-11-28 (reverses the 2026-11-17 move to Unreal). All new work goes into the Unity project
+(Unity 6.3 LTS, URP). `Unreal/` and `WebPrototype/` are kept, unmodified except for fixes the owner asks for, as
+references for code, assets and ideas. They are no longer kept in sync: `Tools/sync-unreal-data.sh` is retired (kept, not
+run), and the Unreal copy of the data will drift from `Assets/_Project/Data`, which stays the single source of truth.
+- **Why:** one engine, one build, one place to judge quality. Unity covers PC and mobile (iOS/Android) from one project
+  and its C# simulation already holds the tested rules.
+- **What carries over:** the C# simulation and data (already Unity-native); from the browser build, the procedural body
+  builder, look mapping, fight staging and grade ideas; from Unreal, the FFTSCore rule ports as a cross-check.
+- **Rejected:** keeping three builds in step (triples the work, and none reaches the visual bar).

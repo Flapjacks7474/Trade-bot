@@ -3,7 +3,14 @@
 > *Nobody owns the South. Until somebody earns it.*
 
 Open-world Southern hip-hop action RPG set in **Finess City**, combining street fighting, a music career,
-racing, business ownership, crew politics and a branching family story. Target engine: **Unity 6.3 LTS (URP)**, PC first.
+racing, business ownership, crew politics and a branching family story. **Engine: Unity 6.3 LTS (URP), PC and mobile.**
+You play **Xavier Omari Hayes, "XOmeezie"**.
+
+> **2026-11-28 — Unity is the one official project (TD-021).** `Unreal/` and `WebPrototype/` are reference-only: kept for
+> their code, assets and ideas, no longer kept in sync. The current goal is a polished Unity vertical slice — XOmeezie,
+> one neighborhood (Southside), one crew encounter, one complete story mission. The plan, audit, costs and the changes
+> awaiting approval are in the Master Plan doc; the repo copy of the decisions is in `Documentation/TECHNICAL_DECISIONS.md`
+> (TD-019 to TD-021) and `Documentation/LicensedContent.md`.
 
 **Current state:** foundation milestone. The gameplay rules ship in an engine-independent C# assembly with
 an automated test suite (134 tests, all passing — see `Documentation/TEST_RESULTS.md`). A Unity
@@ -13,6 +20,7 @@ editor**, so nothing here has been verified at runtime inside Unity. Read `Docum
 ## Play it now
 
 `WebPrototype/` builds a browser-playable version of Chapter 1 from the same content (see `WebPrototype/README.md`).
+It is a reference build now, not the product.
 
 ## Repository layout
 

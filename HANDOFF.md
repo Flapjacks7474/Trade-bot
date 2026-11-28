@@ -1,6 +1,14 @@
 # Handoff — FIGHT FOR THE SOUTH
 
-> **2026-11-17: Unreal 5.8 is now the main build** (`Unreal/FightForTheSouth`). Read `Documentation/UNREAL_COMPLETION_PLAN.md`
+> **2026-11-28: Unity is the one official project again (TD-021).** Omar's decisions: Unity primary; Unreal and the browser
+> build are reference-only (don't delete them, don't keep them in sync); hybrid character pipeline (custom XOmeezie and
+> major characters, modular NPCs with real variety); original crew leaders for the commercial game with the real-artist
+> version kept as an inactive licensed configuration (`Documentation/LicensedContent.md`); protagonist Xavier Omari Hayes
+> "XOmeezie" (TD-019). Priority: a polished Unity vertical slice (XOmeezie, Southside, one crew encounter, one story mission).
+> Before buying software, hiring artists, deleting files or making major architectural changes, present costs and
+> changes to Omar first. The plan with costs and pending approvals is in the Master Plan doc.
+>
+> *Superseded:* **2026-11-17: Unreal 5.8 is now the main build** (`Unreal/FightForTheSouth`). Read `Documentation/UNREAL_COMPLETION_PLAN.md`
 > first: it lists every requirement and recommendation with its status. The Unity notes below are kept as reference.
 > Core rules live in engine-free C++ (`Source/FFTSCore`) and are tested with `Unreal/FightForTheSouth/CoreTests/run.sh`
 > (combat + story/session, also `run.sh asan`). Pipeline scripts: `Unreal/README.md`.
@@ -65,7 +73,7 @@ and the per-system specs in `Documentation/`.
 - **M6 FINESS OS phone:** Map, Contacts, Messages, Bank, mission tracking, Settings (pause/slow on open). Back each app with
   existing systems (`FinessBank.Ledger`, `PlayerIdentity.Contacts`, `MissionManager`, `LivingWorldManager`). Replace IMGUI with uGUI or UI Toolkit.
 - **M7 living world:** rival recognition, dynamic encounters, temporary alliances, crew behaviour, world events (build on `SocialManager`).
-- **M8 music career · M9 businesses/property · M10 chapters 2–8 (`Documentation/StoryBible.md`) · M11 full city · M12 release prep.**
+- **M8 music career · M9 businesses/property · M10 Acts 2–5 (`Documentation/StoryBible.md`) · M11 full city · M12 release prep.**
 
 ## Where things are
 | Need | Look at |

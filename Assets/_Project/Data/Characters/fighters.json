@@ -2,7 +2,7 @@
   "Fighters": [
     {
       "Id": "fighter.player",
-      "DisplayName": "Player",
+      "DisplayName": "XOmeezie",
       "Archetype": "Scrapper",
       "Styles": [
         "style.street"
@@ -19,7 +19,7 @@
       },
       "AiStyle": "Aggressive",
       "AiDifficulty": "Normal",
-      "Bio": "Unknown kid from Southside. Basic hands, big heart.",
+      "Bio": "Xavier Omari Hayes. Came home to Southside with nothing but his grandmother's address. Basic hands, big heart.",
       "PlaceholderModel": "placeholder.capsule.player"
     },
     {
@@ -87,6 +87,120 @@
       "AiDifficulty": "Normal",
       "Bio": "Underground venue regular. Wants you against the wall.",
       "PlaceholderModel": "placeholder.capsule.brick"
+    },
+    {
+      "Id": "fighter.goldie",
+      "DisplayName": "Aurelius \"Goldie\" Crane",
+      "Archetype": "Technician",
+      "Styles": [
+        "style.boxing"
+      ],
+      "Stats": {
+        "Strength": 70,
+        "Speed": 72,
+        "Stamina": 75,
+        "Durability": 70,
+        "Technique": 92,
+        "Aggression": 40,
+        "Confidence": 90,
+        "Composure": 95
+      },
+      "AiStyle": "Technical",
+      "AiDifficulty": "Boss",
+      "Bio": "Crown Syndicate. Fought his way out of the old Crown Theater fight nights and never let anyone touch him since. Jab, check hook, counters; he lets you make the mistake.",
+      "PlaceholderModel": "placeholder.capsule.goldie"
+    },
+    {
+      "Id": "fighter.verde",
+      "DisplayName": "Jaylen \"Verde\" Moss",
+      "Archetype": "Showman",
+      "Styles": [
+        "style.kung_fu",
+        "style.judo"
+      ],
+      "Stats": {
+        "Strength": 60,
+        "Speed": 88,
+        "Stamina": 70,
+        "Durability": 60,
+        "Technique": 85,
+        "Aggression": 65,
+        "Confidence": 85,
+        "Composure": 60
+      },
+      "AiStyle": "Showman",
+      "AiDifficulty": "Boss",
+      "Bio": "Slime Circle. Learned kung fu in a church basement and judo from a cab driver. Flowing Water: switches stance mid-combo, never where you aim, always where you fall.",
+      "PlaceholderModel": "placeholder.capsule.verde"
+    },
+    {
+      "Id": "fighter.blade",
+      "DisplayName": "Silas \"Blade\" Mercer",
+      "Archetype": "Enforcer",
+      "Styles": [
+        "style.muay_thai",
+        "style.mma"
+      ],
+      "Stats": {
+        "Strength": 88,
+        "Speed": 74,
+        "Stamina": 85,
+        "Durability": 85,
+        "Technique": 80,
+        "Aggression": 90,
+        "Confidence": 85,
+        "Composure": 75
+      },
+      "AiStyle": "Aggressive",
+      "AiDifficulty": "Boss",
+      "Bio": "The Slaughterhouse. Former regional amateur champion who runs The Yard. Muay Thai and MMA: ties you up in the clinch, then knees and elbows until you fold.",
+      "PlaceholderModel": "placeholder.capsule.blade"
+    },
+    {
+      "Id": "fighter.blueprint",
+      "DisplayName": "Darius \"Blueprint\" Hale",
+      "Archetype": "Striker",
+      "Styles": [
+        "style.kickboxing",
+        "style.taekwondo"
+      ],
+      "Stats": {
+        "Strength": 68,
+        "Speed": 90,
+        "Stamina": 80,
+        "Durability": 65,
+        "Technique": 82,
+        "Aggression": 60,
+        "Confidence": 88,
+        "Composure": 85
+      },
+      "AiStyle": "Defensive",
+      "AiDifficulty": "Boss",
+      "Bio": "Westside. Youngest seat at the Table. Fights the way he does business: studies you for a round, then takes everything from range.",
+      "PlaceholderModel": "placeholder.capsule.blueprint"
+    },
+    {
+      "Id": "fighter.two_rings",
+      "DisplayName": "Cornelius \"Two Rings\" Bishop",
+      "Archetype": "Grappler",
+      "Styles": [
+        "style.wrestling",
+        "style.judo"
+      ],
+      "Stats": {
+        "Strength": 92,
+        "Speed": 50,
+        "Stamina": 70,
+        "Durability": 92,
+        "Technique": 85,
+        "Aggression": 55,
+        "Confidence": 90,
+        "Composure": 90
+      },
+      "AiStyle": "Wrestler",
+      "AiDifficulty": "Boss",
+      "Bio": "Old Town. Two state wrestling championship rings, forty years ago and still on his hand. Slow to start, impossible to move, ends it with a throw.",
+      "PlaceholderModel": "placeholder.capsule.two_rings"
     }
   ]
 }

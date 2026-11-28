@@ -18,11 +18,12 @@ namespace FFTS.Session
 {
     public sealed class PlayerIdentity
     {
-        public string Name = "Player";
-        public string StageName = "";
+        // Canonical protagonist (TD-019): Xavier Omari Hayes, known as XOmeezie. Fixed by the story, not player-chosen.
+        public string Name = "Xavier Omari Hayes";
+        public string StageName = "XOmeezie";
         public Dictionary<string, string> Appearance = new Dictionary<string, string>
         {
-            ["hair"] = "hair.low_taper_fade", ["facial_hair"] = "facial.clean", ["outfit"] = "outfit.southside_basic"
+            ["hair"] = "hair.short_dreads", ["facial_hair"] = "facial.clean", ["outfit"] = "outfit.southside_basic"
         };
         public List<string> Contacts = new List<string>();
         public Dictionary<string, int> Inventory = new Dictionary<string, int>();

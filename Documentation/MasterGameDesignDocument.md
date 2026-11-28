@@ -28,7 +28,7 @@ Unknown kid from Southside living with Grandma: no crew, no reputation, basic ha
 | Business | Small Operator → Established Owner → Local Leader → Regional Entrepreneur → Empire Builder | EconomySpecification.md |
 
 ## Story
-Eight chapters, branching, with a hidden-brother central mystery revealed in Chapter 7 (StoryBible.md, MissionDatabase.md).
+Five acts (Coming Home, The Five, Blood & Loyalty, The Reveal, The South Remembers), branching, about two brothers: Xavier "XOmeezie" Hayes and Marcus, who is secretly the Chairman, revealed in Act 4 (StoryBible.md, MissionDatabase.md).
 
 ## Systems map and status
 See PROJECT_STATUS.md for live status and TechnicalArchitecture.md for module ownership.

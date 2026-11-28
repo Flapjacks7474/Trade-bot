@@ -9,7 +9,7 @@
         {
           "Id": "start",
           "Speaker": "Grandma",
-          "Text": "Look at you. Taller than my doorframe now. Come here and let me see your face.",
+          "Text": "Look at you, Xavier. Taller than my doorframe now. Come here and let me see your face.",
           "Options": [
             {
               "Id": "respect",
@@ -218,7 +218,7 @@
         {
           "Id": "start",
           "Speaker": "Dre",
-          "Text": "AYY! Southside's own finally came home! Boy, you still got them noodle arms?",
+          "Text": "AYY! X finally came home! Boy, you still got them noodle arms?",
           "Options": [
             {
               "Id": "challenge",
@@ -378,7 +378,7 @@
         {
           "Id": "done",
           "Speaker": "Tone",
-          "Text": "That's a demo. Rough, but it's yours. Don't let it sit on your phone.",
+          "Text": "That's a demo. Rough, but it's yours. Put XOmeezie on it and don't let it sit on your phone.",
           "Options": [
             {
               "Id": "thanks",
@@ -440,7 +440,7 @@
         {
           "Id": "start",
           "Speaker": "Nia",
-          "Text": "Demo on Tuesday, Brick on the floor Thursday. You move fast. There's a showcase downtown at Crown Tower. All five crews send somebody. I want you on it.",
+          "Text": "Demo on Tuesday, Brick on the floor Thursday. You move fast. There's a showcase downtown at Crown Tower. All five crews send somebody. I want XOmeezie on it.",
           "Options": [
             {
               "Id": "yes",

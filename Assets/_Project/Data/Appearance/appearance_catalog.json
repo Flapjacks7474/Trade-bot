@@ -262,6 +262,16 @@
       "Id": "fab.tan",
       "DisplayName": "Wheat",
       "Hex": "#c79a5b"
+    },
+    {
+      "Id": "fab.lime",
+      "DisplayName": "Lime",
+      "Hex": "#8fcf3c"
+    },
+    {
+      "Id": "fab.emerald",
+      "DisplayName": "Emerald",
+      "Hex": "#1d6e4a"
     }
   ],
   "FaceSliders": [
@@ -913,7 +923,8 @@
       "Colorways": [
         "fab.navy",
         "fab.white",
-        "fab.mustard"
+        "fab.mustard",
+        "fab.emerald"
       ],
       "Tags": [
         "formal",
@@ -991,7 +1002,8 @@
       "Colorways": [
         "fab.black",
         "fab.orange",
-        "fab.olive"
+        "fab.olive",
+        "fab.purple"
       ],
       "Tags": [
         "streetwear"
@@ -1067,7 +1079,8 @@
       "Colorways": [
         "fab.purple",
         "fab.royal",
-        "fab.black"
+        "fab.black",
+        "fab.lime"
       ],
       "Tags": [
         "sport"
@@ -1265,7 +1278,8 @@
       "Colorways": [
         "fab.heather",
         "fab.black",
-        "fab.orange"
+        "fab.orange",
+        "fab.lime"
       ],
       "Tags": [
         "sport",
@@ -1996,6 +2010,222 @@
         "Shoes": {
           "ItemId": "cloth.skate_low",
           "Colorway": "fab.cream"
+        }
+      }
+    },
+    "look.goldie": {
+      "Body": {
+        "HeightCm": 187,
+        "Weight": 0.3,
+        "Muscle": 0.4,
+        "ShoulderWidth": 0.6,
+        "HipWidth": 0.45,
+        "ArmLength": 0.55,
+        "LegLength": 0.55
+      },
+      "SkinTone": "skin.03",
+      "FacePreset": "facepreset.long",
+      "Face": {},
+      "EyeColor": "eye.dark_brown",
+      "Hair": "hair.waves",
+      "HairColor": "haircol.grey",
+      "FacialHair": "facial.goatee",
+      "Outfit": {
+        "Top": {
+          "ItemId": "cloth.button_down",
+          "Colorway": "fab.white"
+        },
+        "Outerwear": {
+          "ItemId": "cloth.varsity",
+          "Colorway": "fab.black"
+        },
+        "Bottoms": {
+          "ItemId": "cloth.slacks",
+          "Colorway": "fab.black"
+        },
+        "Shoes": {
+          "ItemId": "cloth.dress_shoes",
+          "Colorway": "fab.black"
+        },
+        "Neck": {
+          "ItemId": "cloth.cuban_link",
+          "Colorway": "fab.gold"
+        },
+        "Wrist": {
+          "ItemId": "cloth.gold_watch",
+          "Colorway": "fab.gold"
+        },
+        "Eyewear": {
+          "ItemId": "cloth.square_shades",
+          "Colorway": "fab.black"
+        }
+      }
+    },
+    "look.verde": {
+      "Body": {
+        "HeightCm": 173,
+        "Weight": 0.15,
+        "Muscle": 0.35,
+        "ShoulderWidth": 0.4,
+        "HipWidth": 0.4,
+        "ArmLength": 0.6,
+        "LegLength": 0.55
+      },
+      "SkinTone": "skin.08",
+      "FacePreset": "facepreset.heart",
+      "Face": {},
+      "EyeColor": "eye.hazel",
+      "Hair": "hair.afro",
+      "HairColor": "haircol.platinum",
+      "FacialHair": "facial.stubble",
+      "Outfit": {
+        "Top": {
+          "ItemId": "cloth.graphic_tee",
+          "Colorway": "fab.black"
+        },
+        "Outerwear": {
+          "ItemId": "cloth.puffer",
+          "Colorway": "fab.purple"
+        },
+        "Bottoms": {
+          "ItemId": "cloth.cargo_pants",
+          "Colorway": "fab.camo"
+        },
+        "Shoes": {
+          "ItemId": "cloth.runner",
+          "Colorway": "fab.lime"
+        },
+        "Neck": {
+          "ItemId": "cloth.layered_chains",
+          "Colorway": "fab.silver"
+        },
+        "Eyewear": {
+          "ItemId": "cloth.clear_frames",
+          "Colorway": "fab.black"
+        }
+      }
+    },
+    "look.blade": {
+      "Body": {
+        "HeightCm": 185,
+        "Weight": 0.5,
+        "Muscle": 0.85,
+        "ShoulderWidth": 0.75,
+        "HipWidth": 0.55,
+        "ArmLength": 0.5,
+        "LegLength": 0.5
+      },
+      "SkinTone": "skin.02",
+      "FacePreset": "facepreset.square",
+      "Face": {},
+      "EyeColor": "eye.dark_brown",
+      "Hair": "hair.bald",
+      "HairColor": "haircol.black",
+      "FacialHair": "facial.chin_strap",
+      "Outfit": {
+        "Top": {
+          "ItemId": "cloth.rashguard",
+          "Colorway": "fab.red"
+        },
+        "Outerwear": {
+          "ItemId": "cloth.denim_jacket",
+          "Colorway": "fab.black"
+        },
+        "Bottoms": {
+          "ItemId": "cloth.carpenter",
+          "Colorway": "fab.black"
+        },
+        "Shoes": {
+          "ItemId": "cloth.work_boots",
+          "Colorway": "fab.black"
+        },
+        "Wrist": {
+          "ItemId": "cloth.hand_wraps",
+          "Colorway": "fab.red"
+        }
+      }
+    },
+    "look.blueprint": {
+      "Body": {
+        "HeightCm": 178,
+        "Weight": 0.25,
+        "Muscle": 0.55,
+        "ShoulderWidth": 0.55,
+        "HipWidth": 0.45,
+        "ArmLength": 0.5,
+        "LegLength": 0.55
+      },
+      "SkinTone": "skin.05",
+      "FacePreset": "facepreset.youthful",
+      "Face": {},
+      "EyeColor": "eye.brown",
+      "Hair": "hair.low_taper_fade",
+      "HairColor": "haircol.dark_brown",
+      "FacialHair": "facial.clean",
+      "Outfit": {
+        "Head": {
+          "ItemId": "cloth.fitted_cap",
+          "Colorway": "fab.royal"
+        },
+        "Top": {
+          "ItemId": "cloth.plain_tee",
+          "Colorway": "fab.white"
+        },
+        "Outerwear": {
+          "ItemId": "cloth.varsity",
+          "Colorway": "fab.navy"
+        },
+        "Bottoms": {
+          "ItemId": "cloth.slim_jeans",
+          "Colorway": "fab.denim"
+        },
+        "Shoes": {
+          "ItemId": "cloth.court_hightop",
+          "Colorway": "fab.white"
+        },
+        "Neck": {
+          "ItemId": "cloth.cuban_link",
+          "Colorway": "fab.silver"
+        }
+      }
+    },
+    "look.two_rings": {
+      "Body": {
+        "HeightCm": 184,
+        "Weight": 0.85,
+        "Muscle": 0.55,
+        "ShoulderWidth": 0.85,
+        "HipWidth": 0.75,
+        "ArmLength": 0.5,
+        "LegLength": 0.45
+      },
+      "SkinTone": "skin.01",
+      "FacePreset": "facepreset.broad",
+      "Face": {},
+      "EyeColor": "eye.brown",
+      "Hair": "hair.grey_short",
+      "HairColor": "haircol.grey",
+      "FacialHair": "facial.full_beard",
+      "Outfit": {
+        "Top": {
+          "ItemId": "cloth.polo",
+          "Colorway": "fab.emerald"
+        },
+        "Bottoms": {
+          "ItemId": "cloth.slacks",
+          "Colorway": "fab.khaki"
+        },
+        "Shoes": {
+          "ItemId": "cloth.dress_shoes",
+          "Colorway": "fab.tan"
+        },
+        "Wrist": {
+          "ItemId": "cloth.gold_watch",
+          "Colorway": "fab.gold"
+        },
+        "Eyewear": {
+          "ItemId": "cloth.round_shades",
+          "Colorway": "fab.gold"
         }
       }
     }
