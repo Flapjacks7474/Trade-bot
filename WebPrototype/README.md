@@ -3,7 +3,8 @@
 A browser-playable version of Chapter 1 in Southside, built from **the same JSON content** as the Unity project
 (`Assets/_Project/Data`). It runs on phones (touch controls) and desktops (keyboard and mouse) with no install.
 
-Published link: https://claude.ai/artifact/CV2ZgWjGkitz2gnQwXVdEj (private to the owner until shared).
+Published link: https://claude.ai/artifact/CV2ZgWjGkitz2gnQwXVdEj (private to the owner until shared). On iPhone open it in
+Safari, turn the phone sideways for fights and driving, and use Share > Add to Home Screen for a full-screen app icon.
 
 ## What's in it
 - 3D Southside built from `southside_layout.json`: roads, buildings, signs, street lights, day/night lighting from the game clock.
@@ -29,7 +30,8 @@ Published link: https://claude.ai/artifact/CV2ZgWjGkitz2gnQwXVdEj (private to th
 ```bash
 npm install            # three 0.160.0, esbuild 0.20.2
 npm test               # rule tests (node)
-npm run build          # writes dist/fight-for-the-south.html
+npm run build          # writes dist/fight-for-the-south.html (+ assets/) and dist/artifact/ (the copy published as the artifact:
+                       # models as base64 .txt files plus a fetch shim, because artifact hosting doesn't serve .glb/.fbx/.exr)
 PW_ROOT=$(npm root -g) node tests/smoke.mjs <screenshot-dir>   # needs Playwright + Chromium
 ```
 
