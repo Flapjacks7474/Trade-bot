@@ -55,5 +55,5 @@ settings persistence, Addressables streaming.
   `File.Replace` is handled with a fallback. See PlatformRequirements.md.
 
 ## Legal / licensing
-- Repo `LICENSE` is GPL-3.0 (inherited). Decision needed before release.
+- Repo `LICENSE` is all rights reserved since 2026-11-28 (was GPL-3.0, inherited). Copies taken while it was public keep GPL rights.
 - Real-artist casting is a proposal only. Names stay behind the rights gate.

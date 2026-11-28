@@ -68,9 +68,8 @@ approval by any real person is implied or has been obtained.** In-game data show
 unless `LikenessRightsCleared` is set, and that must only happen with a signed agreement on file.
 All music, art and audio must be original or properly licensed (`Documentation/ASSET_REGISTER.md`).
 
-The repository currently carries a **GPL-3.0 `LICENSE`** inherited from its initial commit. That is likely
-incompatible with commercial console/mobile distribution and with licensed third-party assets. The project
-owner should decide on the license before external contributions or release.
+**License: all rights reserved** (`LICENSE`, decided by the owner on 2026-11-28). The repository is private. It was
+public under an inherited GPL-3.0 license until that date; the new notice applies from then on.
 
 ---
 

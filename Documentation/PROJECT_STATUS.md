@@ -30,8 +30,8 @@ Xavier Omari Hayes "XOmeezie" (TD-019). Target: a polished Unity vertical slice 
 ### Risks found
 1. **The GitHub repo is public and GPL-3.0 licensed** (inherited from the original trading-bot template). The confidential
    story bible, the XOmeezie reference and the code are visible to anyone, and the published code is under GPL. Recommended:
-   make the repo private and replace `LICENSE` with an all-rights-reserved notice. Needs Omar's approval (account setting and
-   a licensing decision).
+   make the repo private and replace `LICENSE` with an all-rights-reserved notice. **Approved by Omar on 2026-11-28:** the
+   license is replaced; making the repo private waits on a GitHub sign-in in the browser (the git proxy cannot change settings).
 2. **Nothing has run in Unity.** First open will surface compile errors (Runtime was checked against 2021.3, Editor never
    compiled, newest Simulation code never compiled).
 3. **No art exists.** Characters, buildings, animation and audio are the critical path for the slice, not code.
