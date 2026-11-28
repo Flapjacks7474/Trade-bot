@@ -112,7 +112,7 @@ Approved by Omar on 2026-11-28 (reverses the 2026-11-17 move to Unreal). All new
 (Unity 6.3 LTS, URP). `Unreal/` and `WebPrototype/` are kept, unmodified except for fixes the owner asks for, as
 references for code, assets and ideas. They are no longer kept in sync: `Tools/sync-unreal-data.sh` is retired (kept, not
 run), and the Unreal copy of the data will drift from `Assets/_Project/Data`, which stays the single source of truth.
-- **Why:** one engine, one build, one place to judge quality. Unity covers PC and mobile (iOS/Android) from one project
+- **Why:** one engine, one build, one place to judge quality. Unity covers PC (and, if ever wanted, other platforms) from one project
   and its C# simulation already holds the tested rules.
 - **What carries over:** the C# simulation and data (already Unity-native); from the browser build, the procedural body
   builder, look mapping, fight staging and grade ideas; from Unreal, the FFTSCore rule ports as a cross-check.
@@ -126,3 +126,13 @@ free Apple ID for iPhone test installs. Dropped: Character Creator, Headshot, Ma
 paid mocap tiers and paid Unity cloud builds. Freelance artists must deliver Blender-openable files.
 Money that remains in the plan is people and store fees, not software: an optional freelance character artist, the Apple
 Developer Program ($99/yr) when publishing to iPhone, Google Play ($25 once) when publishing to Android.
+Update (same day): the owner chose no freelance artist; XOmeezie and the cast are built in Blender with these free tools.
+With PC only (TD-023) the Apple and Google fees no longer apply; Steam's $100 Steam Direct fee applies only if the game is
+sold on Steam (itch.io is free).
+
+## TD-023 — PC only: desktops and laptops
+Owner's decision (2026-11-28): the game ships for PC only, desktops and laptops. No iPhone (and no Android). Performance
+targets: 60+ fps on Omar's desktop, a steady 30+ fps on a typical laptop, with two quality tiers (Desktop High, Laptop
+Low). Mobile-specific work (touch controls, iOS builds, ASTC textures, Apple/Google accounts) leaves the plan. Existing
+mobile-friendly code (the browser build's touch controls, the input abstraction) is kept, not deleted. Unity 6.3 LTS was
+installed with Windows build support; the iOS and Android modules that were already queued are unused.

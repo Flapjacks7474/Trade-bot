@@ -37,8 +37,7 @@ Xavier Omari Hayes "XOmeezie" (TD-019). Target: a polished Unity vertical slice 
 3. **No art exists.** Characters, buildings, animation and audio are the critical path for the slice, not code.
 4. **Real-artist echoes in commercial data:** artist names sit in `crews.json` (hidden, but data-minable), and four crew names
    echo the artists' labels and slogans. Proposed fixes in `LicensedContent.md`, awaiting approval.
-5. **iPhone builds** need an Apple Developer account ($99/yr) and either a Mac or Unity Build Automation (whose free tier may
-   not cover iOS during a trial).
+5. ~~iPhone builds~~ dropped on 2026-11-28: the game is PC only (TD-023).
 6. Placeholder IMGUI UI (TD-011) and the runtime graybox world (TD-012) are not slice quality; both get replaced in the slice.
 7. The reveal guard still counts chapters (≥ 7); it moves to the five-act structure when Act 2 is built.
 

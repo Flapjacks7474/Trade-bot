@@ -3,7 +3,7 @@
 > *Nobody owns the South. Until somebody earns it.*
 
 Open-world Southern hip-hop action RPG set in **Finess City**, combining street fighting, a music career,
-racing, business ownership, crew politics and a branching family story. **Engine: Unity 6.3 LTS (URP), PC and mobile.**
+racing, business ownership, crew politics and a branching family story. **Engine: Unity 6.3 LTS (URP). Platform: PC only (desktops and laptops).**
 You play **Xavier Omari Hayes, "XOmeezie"**.
 
 > **2026-11-28 — Unity is the one official project (TD-021).** `Unreal/` and `WebPrototype/` are reference-only: kept for

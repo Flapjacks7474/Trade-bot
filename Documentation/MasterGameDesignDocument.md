@@ -3,7 +3,7 @@
 **Tagline:** Nobody owns the South. Until somebody earns it.
 **Genre:** Open-world action RPG: street fighting, music career, racing, business, relationships, crew politics.
 **Setting:** Finess City, a fictional Southern metro with eight districts (WorldMap.md).
-**Platform:** PC single-player first; architecture kept compatible with iOS/Android; browser feasibility to be assessed;
+**Platform:** PC only, desktops and laptops (TD-023, 2026-11-28); single-player;
 multiplayer is a future expansion only.
 
 ## Pillars

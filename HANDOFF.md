@@ -5,6 +5,9 @@
 > major characters, modular NPCs with real variety); original crew leaders for the commercial game with the real-artist
 > version kept as an inactive licensed configuration (`Documentation/LicensedContent.md`); protagonist Xavier Omari Hayes
 > "XOmeezie" (TD-019). Priority: a polished Unity vertical slice (XOmeezie, Southside, one crew encounter, one story mission).
+> Later the same day: free software only (TD-022), no freelance artist (characters built in Blender with free tools), PC only
+> (desktops and laptops, no iPhone; TD-023). Unity 6.3 LTS (6000.3.29f1) installing on Omar's PC; the Unity project copy lives in
+> `Documents\FightForTheSouth_Art\Unity\FightForTheSouth` on the PC (the repo stays the source of truth).
 > Before buying software, hiring artists, deleting files or making major architectural changes, present costs and
 > changes to Omar first. The plan with costs and pending approvals is in the Master Plan doc.
 >
