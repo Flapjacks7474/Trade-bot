@@ -5,6 +5,7 @@ import { createFight, C, S } from '../sim/combat.js';
 import { surfaceAt } from '../sim/world.js';
 import { RANKS } from '../sim/vehicles.js';
 import { Input } from './input.js';
+import { makeLooks } from './looks.js';
 import { buildWorld, makePerson, makeCarMesh, makeLabel, collide } from './world3d.js';
 import { createGraphics, QUALITY } from './graphics.js';
 import { loadCharacters, charactersReady, createCharacter, locomotion, fightAnimation, loadHeroModel } from './characters.js';
@@ -45,8 +46,10 @@ const LOOKS = {
   'npc.deuce': { shirt: '#8d99ae', pants: '#2b2d31', skin: '#7a5640', hat: '#30343a' }
 };
 const look = (id) => LOOKS[id] || { shirt: DATA.npcs.find((n) => n.NpcId === id)?.Color || '#888' };
+const catalogLooks = makeLooks(DATA.appearance);   // the character designs (appearance catalog)
+const designFor = (id) => catalogLooks.forNpc(id) || { ...catalogLooks.random(id.length * 7919 + id.charCodeAt(id.length - 1)), top: { type: 'plain_tee', color: look(id).shirt } };
 const makeActor = (id) => {
-  if (charactersReady()) { const c = createCharacter(look(id)); return { root: c.root, char: c }; }
+  if (charactersReady()) { const c = createCharacter(designFor(id)); return { root: c.root, char: c }; }
   const p = makePerson(look(id).shirt); return { root: p, char: null };
 };
 const actors = []; // everything with an animation mixer to tick
@@ -277,10 +280,66 @@ function startFight(fighterId, venue) {
   fight = { sim, ai, origin, axis: { x: ax, z: az }, opp, npcId, fighterId, venue: venue || venueAt(playerState.x, playerState.z), loc, acc: 0, latched: new Set(), endAt: 0,
     witnesses: game.world.near(playerState.x, playerState.z, 25).filter((id) => id !== npcId) };
   if (npcViews.get(npcId)) npcViews.get(npcId).hidden = true;
+  stageFight(fight);
   mode = 'fight'; setPads(); showBanner('FIGHT!', 1); toast(`${game.npcName(npcId)} · ${fight.venue === 'Underground' ? 'underground fight' : fight.venue === 'Sanctioned' ? 'sparring' : 'street fight'}`);
+}
+// Def Jam-style staging: the crowd closes in around the fight, a hard light hangs over it, the world drops into shadow.
+const crowd = [];
+const fightLight = new THREE.SpotLight(0xffc98a, 0, 18, 0.75, 0.45, 1.2); fightLight.castShadow = true; fightLight.shadow.mapSize.set(1024, 1024);
+const fightFill = new THREE.PointLight(0x7a9cff, 0, 14, 1.5);
+scene.add(fightLight, fightLight.target, fightFill);
+const sparks = [];
+const sparkMat = new THREE.SpriteMaterial({ color: 0xffe2a8, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
+function stageFight(f) {
+  if (!crowd.length && charactersReady()) for (let i = 0; i < 12; i++) {
+    const c = createCharacter(catalogLooks.random(1000 + i * 37)); c.root.visible = false; scene.add(c.root);
+    c.play(i % 3 ? 'Idle_B' : 'Idle_A'); c.mixer.update(Math.random() * 3); crowd.push(c);
+  }
+  const c0 = (f.sim.A.x + f.sim.B.x) / 2, mid = { x: f.origin.x + f.axis.x * c0, z: f.origin.z + f.axis.z * c0 }, under = f.venue === 'Underground';
+  crowd.forEach((c, i) => {
+    const a = (i / crowd.length) * Math.PI * 2 + 0.3, r = 3.9 + (i % 3) * 0.55;
+    // leave the camera side open
+    const side = Math.atan2(f.axis.x, -f.axis.z), gap = Math.abs(Math.atan2(Math.sin(a - side), Math.cos(a - side))) < 0.95;   // camera side
+    c.root.visible = !gap;
+    c.root.position.set(mid.x + Math.cos(a) * r, 0, mid.z + Math.sin(a) * r);
+    c.root.rotation.y = Math.atan2(mid.x - c.root.position.x, mid.z - c.root.position.z);
+    c.cheer = 0.6 + Math.random() * 1.6;
+  });
+  fightLight.position.set(mid.x, under ? 5.5 : 7, mid.z); fightLight.target.position.set(mid.x, 0, mid.z); fightLight.intensity = under ? 220 : 150;
+  fightFill.position.set(mid.x - f.axis.z * 4, 2.5, mid.z + f.axis.x * 4); fightFill.intensity = 6;
+  f.mood = under ? 1 : 0.8; f.shake = 0; f.hitStop = 0; f.hurt = 0;
+}
+function unstageFight() {
+  for (const c of crowd) c.root.visible = false;
+  fightLight.intensity = 0; fightFill.intensity = 0; gfx.grade.uniforms.hurt.value = 0;
+}
+function updateCrowd(dt, f) {
+  for (const c of crowd) {
+    if (!c.root.visible) continue;
+    c.cheer -= dt;
+    if (c.cheer < 0) { c.cheer = 1.2 + Math.random() * 2.5; c.play(Math.random() < 0.4 ? 'Interact' : Math.random() < 0.5 ? 'Idle_B' : 'Idle_A', { loop: true, fade: 0.25 }); }
+    c.update(dt);
+  }
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i]; s.life -= dt; s.position.addScaledVector(s.vel, dt); s.vel.y -= 9 * dt; s.material.opacity = Math.max(0, s.life * 4);
+    if (s.life <= 0) { scene.remove(s); s.material.dispose(); sparks.splice(i, 1); }
+  }
+  f.shake = Math.max(0, f.shake - dt * 3); f.hurt = Math.max(0, f.hurt - dt * 2.2);
+  gfx.grade.uniforms.hurt.value = f.hurt;
+}
+function impact(at, power) {
+  for (let i = 0; i < 6 + power * 10; i++) {
+    const s = new THREE.Sprite(sparkMat.clone()); s.scale.setScalar(0.06 + Math.random() * 0.08);
+    s.position.set(at.x, 1.35 + Math.random() * 0.25, at.z);
+    s.vel = new THREE.Vector3((Math.random() - 0.5) * 4, Math.random() * 3, (Math.random() - 0.5) * 4); s.life = 0.18 + Math.random() * 0.22;
+    scene.add(s); sparks.push(s);
+  }
+  fight.shake = Math.min(1, fight.shake + 0.35 + power * 0.4); fight.hitStop = Math.max(fight.hitStop, 0.035 + power * 0.06);
 }
 function updateFight(dt) {
   const f = fight, sim = f.sim;
+  updateCrowd(dt, f);
+  if (f.hitStop > 0) { f.hitStop -= dt; dt = 0; }
   for (const k of Object.keys(FIGHT_KEYS)) if (input.hit(k)) f.latched.add(FIGHT_KEYS[k]);
   if (sim.isOver) {
     if (!f.endAt) { f.endAt = performance.now() + 2600; const won = sim.result.winnerId === 'fighter.player'; showBanner(won ? 'YOU WIN' : sim.result.method === 'Draw' ? 'DRAW' : 'DEFEATED', 2.4); }
@@ -313,7 +372,12 @@ function fightEvent(e) {
   if (e.type === 'Blocked' && e.target === 'fighter.player') game.trigger('combat.tutorial.blocked');
   if (e.type === 'Hit' && me && e.detail && e.detail.startsWith('combo ') && +e.detail.slice(6) >= 3) game.trigger('combat.tutorial.combo');
   if (e.type === 'Thrown' && me) game.trigger('combat.tutorial.thrown');
-  if ((e.type === 'Hit' || e.type === 'Countered' || e.type === 'ClinchStrike') && e.target) { const m = e.target === 'fighter.player' ? playerActor.root : fight.opp; m.userData.flash = 0.12; }
+  if ((e.type === 'Hit' || e.type === 'Countered' || e.type === 'ClinchStrike' || e.type === 'Thrown') && e.target) {
+    const m = e.target === 'fighter.player' ? playerActor.root : fight.opp; m.userData.flash = 0.12;
+    const heavy = e.type === 'Thrown' || e.type === 'Countered' ? 1 : Math.min(1, (e.amount || 6) / 16);
+    impact(m.position, heavy);
+    if (e.target === 'fighter.player') fight.hurt = Math.min(1, fight.hurt + 0.5 + heavy * 0.3);
+  }
 }
 function poseFighter(m, char, f, at, toward, dt) {
   m.position.set(at.x, 0, at.z); m.rotation.set(0, Math.atan2(toward.x - at.x, toward.z - at.z), 0);
@@ -323,6 +387,7 @@ function poseFighter(m, char, f, at, toward, dt) {
   m.traverse((o) => { if (o.isMesh && o.material.emissive) o.material.emissive.setHex(flash ? 0x551010 : 0x000000); });
 }
 function endFight() {
+  unstageFight();
   const f = fight, won = game.onFight(f.sim.result, f.fighterId, f.venue, f.loc, f.witnesses);
   toast(won ? `You beat ${game.npcName(f.npcId)}.` : `${game.npcName(f.npcId)} got the better of you.`);
   scene.remove(f.opp); if (npcViews.get(f.npcId)) npcViews.get(f.npcId).hidden = false;
@@ -561,11 +626,17 @@ function updateCamera(dt) {
   if (mode === 'fight') {
     const f = fight, s = f.sim;
     const mid = { x: f.origin.x + f.axis.x * (s.A.x + s.B.x) / 2, z: f.origin.z + f.axis.z * (s.A.x + s.B.x) / 2 };
-    const side = { x: f.axis.z, z: -f.axis.x }, span = Math.abs(s.A.x - s.B.x), back = Math.min(10, 4.8 + span * 0.8);
+    const side = { x: f.axis.z, z: -f.axis.x }, span = Math.abs(s.A.x - s.B.x), back = Math.min(7, 3.4 + span * 0.65);
     const finisher = s.A.state === S.Finisher || s.B.state === S.Finisher;
-    const want = new THREE.Vector3(mid.x - side.x * (finisher ? 2.8 : back), finisher ? 1.0 : 2.2, mid.z - side.z * (finisher ? 2.8 : back));
-    camera.position.lerp(want, 1 - Math.exp(-8 * dt)); camera.lookAt(mid.x, 1.2, mid.z); return;
+    // Low, close and slightly off-axis like a fight game; the finisher pushes in tight.
+    const want = new THREE.Vector3(mid.x - side.x * (finisher ? 2.2 : back) - f.axis.x * 0.6, finisher ? 0.95 : 1.55, mid.z - side.z * (finisher ? 2.2 : back) - f.axis.z * 0.6);
+    camera.position.lerp(want, 1 - Math.exp(-8 * dt));
+    const sh = (f.shake || 0) * 0.08;
+    camera.lookAt(mid.x + (Math.random() - 0.5) * sh, 1.15 + (Math.random() - 0.5) * sh, mid.z + (Math.random() - 0.5) * sh);
+    gfx.fightMood += ((f.mood || 0.8) - gfx.fightMood) * Math.min(1, dt * 3);
+    return;
   }
+  gfx.fightMood += (0 - gfx.fightMood) * Math.min(1, dt * 2);
   if (mode === 'drive') {
     const car = drive.car, h = car.heading * Math.PI / 180, fx = Math.sin(h), fz = Math.cos(h);
     if (drive.view === 1) { camera.position.set(car.x + fx * 0.4, 1.3, car.z + fz * 0.4); camera.lookAt(car.x + fx * 10, 1.1, car.z + fz * 10); return; }
@@ -642,7 +713,7 @@ $('menu-close').onclick = closeMenu;
 $('menu-save').onclick = () => { closeMenu(); save(false); };
 $('menu-load').onclick = () => { if (fight || race) return toast('Finish what you\'re doing first.'); closeMenu(); if (drive) { scene.remove(drive.mesh); drive = null; } startGame(true); toast('Save loaded.'); };
 $('menu-new').onclick = () => ($('confirm-new').hidden = false);
-$('confirm-yes').onclick = () => { store.clear(); closeMenu(); if (drive) { scene.remove(drive.mesh); drive = null; } if (fight) { scene.remove(fight.opp); fight = null; } race = null; startGame(false); };
+$('confirm-yes').onclick = () => { store.clear(); closeMenu(); if (drive) { scene.remove(drive.mesh); drive = null; } if (fight) { scene.remove(fight.opp); unstageFight(); fight = null; } race = null; startGame(false); };
 $('confirm-no').onclick = () => ($('confirm-new').hidden = true);
 $('garage-close').onclick = closeGarage;
 $('dlg-leave').onclick = closeDialogue;
@@ -684,4 +755,4 @@ document.body.classList.add('on-title');
 requestAnimationFrame(frame);
 
 // Test/debug hook (used by the automated smoke test).
-window.__ffts = { heroLoad, get hero() { return hero; }, startFight, get game() { return game; }, get mode() { return mode; }, get overlay() { return overlay; }, playerState, startGame, talkTo, chooseOption, get runner() { return runner; }, get fight() { return fight; }, activate, get current() { return current; }, openGarage, enterCar, get drive() { return drive; }, startRace, get race() { return race; } };
+window.__ffts = { heroLoad, scene, camera, makeActor, gfx, get hero() { return hero; }, startFight, get game() { return game; }, get mode() { return mode; }, get overlay() { return overlay; }, playerState, startGame, talkTo, chooseOption, get runner() { return runner; }, get fight() { return fight; }, activate, get current() { return current; }, openGarage, enterCar, get drive() { return drive; }, startRace, get race() { return race; } };

@@ -13,18 +13,15 @@ cpSync('assets', 'dist/assets', { recursive: true });
 // Local test copy with the same skeleton the artifact host adds.
 writeFileSync('dist/local.html', `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>${page}</body></html>`);
 
-// Artifact copy (claude.ai artifact hosting serves text/web types only, not .glb/.fbx/.exr): each asset is published as
-// base64 text next to the page, and a small fetch shim turns it back into bytes, so the game code is unchanged.
+// Artifact copy. Artifact hosting serves only web file types (not .glb/.fbx/.exr), and a phone test showed separately
+// published files did not load there, so the artifact page carries its models inline as base64 and a small fetch shim
+// hands them to the loaders. The game code is unchanged; dist/fight-for-the-south.html + assets/ stays the plain build.
 const ASSETS = ['characters/Mannequin_Medium.glb', 'characters/player.fbx', 'env/city.exr', 'animations/Rig_Medium_General.glb',
   'animations/Rig_Medium_MovementBasic.glb', 'animations/Rig_Medium_MovementAdvanced.glb', 'animations/Rig_Medium_CombatMelee.glb'];
 rmSync('dist/artifact', { recursive: true, force: true });
-mkdirSync('dist/artifact/assets', { recursive: true });
-for (const a of ASSETS) {
-  const f = 'dist/artifact/assets/' + a + '.b64.txt';
-  mkdirSync(f.slice(0, f.lastIndexOf('/')), { recursive: true });
-  writeFileSync(f, readFileSync('assets/' + a).toString('base64'));
-}
-const shim = `<script>(()=>{const f=window.fetch.bind(window),re=/assets\\/[^?#]+\\.(glb|fbx|exr)(?=$|[?#])/;window.fetch=(i,o)=>{const u=typeof i==='string'?i:i&&i.url||'';const m=u.match(re);if(!m)return f(i,o);return f(m[0]+'.b64.txt').then(r=>{if(!r.ok)return r;return r.text().then(t=>{const b=atob(t.trim()),a=new Uint8Array(b.length);for(let k=0;k<b.length;k++)a[k]=b.charCodeAt(k);return new Response(a,{status:200,headers:{'Content-Type':'application/octet-stream'}});});});};})();</script>\n`;
-writeFileSync('dist/artifact/fight-for-the-south.html', shim + page);
-writeFileSync('dist/artifact/local.html', `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>${shim}${page}</body></html>`);
+mkdirSync('dist/artifact', { recursive: true });
+const inline = '<script>window.FFTS_ASSETS={' + ASSETS.map((a) => JSON.stringify('assets/' + a) + ':"' + readFileSync('assets/' + a).toString('base64') + '"').join(',') + '};</script>\n';
+const shim = `<script>(()=>{const f=window.fetch.bind(window),re=/assets\\/[^?#]+\\.(glb|fbx|exr)(?=$|[?#])/;window.fetch=(i,o)=>{const u=typeof i==='string'?i:i&&i.url||'';const m=u.match(re),d=m&&window.FFTS_ASSETS&&window.FFTS_ASSETS[m[0]];if(!d)return f(i,o);const b=atob(d),a=new Uint8Array(b.length);for(let k=0;k<b.length;k++)a[k]=b.charCodeAt(k);return Promise.resolve(new Response(a,{status:200,headers:{'Content-Type':'application/octet-stream'}}));};})();</script>\n`;
+writeFileSync('dist/artifact/fight-for-the-south.html', inline + shim + page);
+writeFileSync('dist/artifact/local.html', `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>${inline}${shim}${page}</body></html>`);
 console.log('built', (page.length / 1024).toFixed(0) + ' KB page + assets/');

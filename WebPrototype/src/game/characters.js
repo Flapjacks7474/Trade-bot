@@ -2,56 +2,102 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { buildBodyGeometry } from './bodybuilder.js';
 
 const FILES = {
   body: 'assets/characters/Mannequin_Medium.glb',
   anims: ['assets/animations/Rig_Medium_General.glb', 'assets/animations/Rig_Medium_MovementBasic.glb',
     'assets/animations/Rig_Medium_MovementAdvanced.glb', 'assets/animations/Rig_Medium_CombatMelee.glb']
 };
-const HEIGHT = 1.8, SOURCE_HEIGHT = 2.2;
+const HEIGHT = 1.8;
 let lib = null;
+
+// KayKit's mannequin is a chibi (head = half its height, legs a quarter). We re-proportion it once, at load, into an
+// adult build: legs stretched, torso narrowed, head shrunk. Vertices and bind pose move together, so the CC0 clips
+// still drive it. Then every character is dressed from the appearance catalog (src/game/looks.js).
+const LEG_STRETCH = 2.05, BODY_SLIM = 0.84, LEG_IN = 0.7;   // KayKit stands wide; bring the legs under the hips
+const LEG_BONES = new Set(['upperlegl', 'lowerlegl', 'footl', 'toesl', 'upperlegr', 'lowerlegr', 'footr', 'toesr']);
+
+function retarget(scene) {
+  scene.updateMatrixWorld(true);
+  const meshes = []; scene.traverse((o) => o.isSkinnedMesh && meshes.push(o));
+  const bones = meshes[0].skeleton.bones, B = Object.fromEntries(bones.map((b) => [b.name, b]));
+  const wp = (o) => new THREE.Vector3().setFromMatrixPosition(o.matrixWorld);
+  const hipY = wp(B['upperlegl']).y, ankleY = wp(B['footl']).y, d = (hipY - ankleY) * (LEG_STRETCH - 1);
+  const shoulderX = Math.abs(wp(B['upperarml']).x), armShift = shoulderX * (1 - BODY_SLIM);
+  const legY = (y) => (y <= ankleY ? y : y <= hipY ? ankleY + (y - ankleY) * LEG_STRETCH : y + d);
+  const move = (v, bone) => {
+    if (LEG_BONES.has(bone)) { v.y = legY(v.y); v.x *= LEG_IN; return; }
+    v.y += d;
+    if (/arm|wrist|hand/.test(bone)) v.x -= Math.sign(v.x) * armShift;
+    else if (bone === 'chest' || bone === 'spine' || bone === 'hips') { v.x *= BODY_SLIM; v.z *= 0.92; }
+  };
+  // Vertices (by the bone that moves them most), in world bind space.
+  const inv = new THREE.Matrix4(), v = new THREE.Vector3();
+  for (const m of meshes) {
+    const pos = m.geometry.attributes.position, si = m.geometry.attributes.skinIndex, sw = m.geometry.attributes.skinWeight;
+    inv.copy(m.bindMatrix).invert();
+    const dom = new Array(pos.count);
+    for (let i = 0; i < pos.count; i++) {
+      let best = -1, bi = 0; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > best) { best = w; bi = si.getComponent(i, k); } }
+      dom[i] = m.skeleton.bones[bi].name;
+      v.fromBufferAttribute(pos, i).applyMatrix4(m.bindMatrix); move(v, dom[i]); v.applyMatrix4(inv); pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    pos.needsUpdate = true; m.geometry.computeBoundingBox(); m.geometry.computeBoundingSphere();
+    m.geometry.userData.dom = dom;
+  }
+  // Bones: same move on their world position, then back to local transforms.
+  const worldNew = new Map();
+  for (const b of bones) { const M = b.matrixWorld.clone(), p = wp(b); if (b.name !== 'root') move(p, b.name); M.setPosition(p); worldNew.set(b, M); }
+  const tmp = new THREE.Matrix4();
+  for (const b of bones) {
+    const parentM = worldNew.get(b.parent) || b.parent.matrixWorld;
+    tmp.copy(parentM).invert().multiply(worldNew.get(b)); tmp.decompose(b.position, b.quaternion, b.scale);
+  }
+  scene.updateMatrixWorld(true);
+  for (const m of meshes) m.skeleton.calculateInverses();
+  const headY = wp(B.head).y;
+  const hipsRest = B.hips.position.y, arm = wp(B['upperarml']), leg = wp(B['upperlegl']);
+  return { d, hipsRest, hipsLow: hipsRest - d - 0.25, height: headY / (1 - 0.245 / 1.8),   // the built head reaches 0.245 m above the head bone ankleY, hipY: leg.y, legX: Math.abs(leg.x), legZ: leg.z,
+    armY: arm.y, armZ: arm.z, chestTop: headY };
+}
 
 export async function loadCharacters(onProgress) {
   const loader = new GLTFLoader();
   const all = [FILES.body, ...FILES.anims];
   let done = 0;
   const results = await Promise.all(all.map((u) => loader.loadAsync(u).then((r) => { done++; onProgress?.(done / all.length); return r; })));
+  const body = results[0].scene, info = retarget(body);
   const clips = new Map();
   for (const r of results.slice(1)) for (const c of r.animations) {
     if (c.name === 'T-Pose') continue;
-    c.tracks = c.tracks.filter((t) => !t.name.endsWith('.scale')); // keep our head proportion fix from being animated away
+    // Keep rotations; bone offsets come from the re-proportioned skeleton. The hips keep their motion, raised by the
+    // longer legs when standing and not when lying down.
+    c.tracks = c.tracks.filter((t) => !t.name.endsWith('.scale') && !t.name.startsWith('handslot') && (!t.name.endsWith('.position') || t.name === 'hips.position' || t.name === 'root.position'));
+    const hp = c.tracks.find((t) => t.name === 'hips.position');
+    if (hp) for (let i = 1; i < hp.values.length; i += 3) { const y = hp.values[i], k = THREE.MathUtils.clamp((y + info.d - info.hipsLow) / (info.hipsRest - info.hipsLow), 0, 1); hp.values[i] = y + info.d * k; }
     clips.set(c.name, c);
   }
-  lib = { body: results[0].scene, clips };
+  let src = null; body.traverse((o) => { if (o.isSkinnedMesh && !src) src = o; });
+  lib = { body, clips, info, skeleton: src.skeleton, bindInverse: src.bindMatrix.clone().invert() };
   return lib;
 }
 export const charactersReady = () => !!lib;
 
-/** Appearance: shirt/pants/skin colours, optional hat colour and build (height multiplier). */
-export function createCharacter({ shirt = '#c8102e', pants = '#1c1d22', skin = '#6b4a35', shoes = '#121212', hat = null, height = 1 } = {}) {
+/** A dressed, animated person. `design` comes from looks.js (catalog look → colours, build, hair, clothes). */
+export function createCharacter(design) {
+  const D = normalizeDesign(design);
   const root = new THREE.Group();
   const model = cloneSkinned(lib.body);
-  model.scale.setScalar(HEIGHT / SOURCE_HEIGHT * height);
-  const mats = {
-    skin: new THREE.MeshStandardMaterial({ color: skin, roughness: 0.6 }),
-    shirt: new THREE.MeshStandardMaterial({ color: shirt, roughness: 0.85 }),
-    pants: new THREE.MeshStandardMaterial({ color: pants, roughness: 0.9 })
-  };
-  model.traverse((o) => {
-    if (!o.isMesh) return;
-    o.castShadow = true; o.receiveShadow = false; o.frustumCulled = false;
-    const n = o.name.toLowerCase();
-    o.material = n.includes('head') ? mats.skin : n.includes('leg') ? mats.pants : n.includes('arm') ? mats.skin : mats.shirt;
-  });
-  // KayKit's mannequin is stylised with a large head; shrink it toward realistic proportions.
-  let headBone = null; model.traverse((o) => { if (o.isBone && o.name === 'head') headBone = o; });
-  if (headBone) headBone.scale.setScalar(0.74);
-  if (hat && headBone) {
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.46, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: hat, roughness: 0.85 }));
-    cap.position.set(0, 0.52, 0); cap.scale.set(1.0, 0.62, 1.06); headBone.add(cap);
-    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 16, 1, false, -Math.PI / 2, Math.PI), cap.material);
-    brim.position.set(0, 0.52, 0.32); brim.scale.set(1.2, 1, 0.9); headBone.add(brim);
-  }
+  model.scale.setScalar(HEIGHT / lib.info.height * D.height);
+  // Swap KayKit's segmented mannequin for a smooth body built from the design, bound to the same skeleton.
+  const old = []; model.traverse((o) => o.isSkinnedMesh && old.push(o));
+  const ref = old[0];
+  const geo = buildBodyGeometry(lib.skeleton, D, lib.info.height).applyMatrix4(lib.bindInverse);
+  const body = new THREE.SkinnedMesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, metalness: 0 }));
+  body.castShadow = true; body.frustumCulled = false;
+  ref.parent.add(body); body.bind(ref.skeleton, ref.bindMatrix);
+  for (const o of old) o.parent.remove(o);
   root.add(model);
   const mixer = new THREE.AnimationMixer(model);
   let current = null, currentName = '';
@@ -67,7 +113,13 @@ export function createCharacter({ shirt = '#c8102e', pants = '#1c1d22', skin = '
   };
   const duration = (name) => lib.clips.get(name)?.duration || 1;
   play('Idle_A');
-  return { root, model, mixer, mats, play, duration, get anim() { return currentName; }, update: (dt) => mixer.update(dt) };
+  return { root, model, mixer, mats: { body: body.material }, play, duration, get anim() { return currentName; }, update: (dt) => mixer.update(dt) };
+}
+
+function normalizeDesign(d = {}) {
+  return { height: 1, skin: '#6b4a35', eye: '#2a170e', hair: { style: 'buzz', color: '#121010' }, facial: null, top: { type: 'plain_tee', color: '#efefea' },
+    outer: null, bottoms: { type: 'slim_jeans', color: '#3c5679' }, shoes: { type: 'court_hightop', color: '#efefea' }, head: null, neck: null, watch: null,
+    eyewear: null, wraps: false, build: { muscle: 0.5, weight: 0.4, shoulder: 0.5 }, ...d };
 }
 
 /** Picks a locomotion clip for a ground speed in m/s. */
