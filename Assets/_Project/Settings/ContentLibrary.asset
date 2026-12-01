@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6c02a79ee2d1c4f96a86f3fa00f98e, type: 3}
+  m_Name: ContentLibrary
+  m_EditorClassIdentifier: FFTS.Runtime::FFTS.Runtime.ContentLibrary
+  Missions:
+  - {fileID: 4900000, guid: a9cf080e166dc2e469490e08e219a74d, type: 3}
+  Dialogues:
+  - {fileID: 4900000, guid: 9b69cd3f37a25e143950eb4434f4383f, type: 3}
+  Styles:
+  - {fileID: 4900000, guid: 93d221ceae31b634c816361aba4bdb51, type: 3}
+  - {fileID: 4900000, guid: 20fd5463789ec5240a9efe066eb49f81, type: 3}
+  - {fileID: 4900000, guid: 36208488e8ec005439a99b71e1519616, type: 3}
+  - {fileID: 4900000, guid: beba375f81c1b9441852943ff473df03, type: 3}
+  - {fileID: 4900000, guid: 5f44b7497bf2aa2489a5474dfca09d97, type: 3}
+  - {fileID: 4900000, guid: 8c7badbfd58ebf147a25627f8a07c5e6, type: 3}
+  - {fileID: 4900000, guid: b437682ceeed7524b81cce209b3176b0, type: 3}
+  - {fileID: 4900000, guid: 593c962f69e7e7c4a80bd35adc253c92, type: 3}
+  - {fileID: 4900000, guid: 49bf720a351005645952d28405768f6a, type: 3}
+  - {fileID: 4900000, guid: 2f4ed6f1d0bed3e4f8d79acc6c36653f, type: 3}
+  - {fileID: 4900000, guid: 3c8c93053d1b57c488499df5ca2b66cb, type: 3}
+  Fighters:
+  - {fileID: 4900000, guid: 2fe50b7352c34f94eab874310017e705, type: 3}
+  Layouts:
+  - {fileID: 4900000, guid: cc21748c5da58614c80f1ee2e725d6c7, type: 3}
+  Vehicles:
+  - {fileID: 4900000, guid: 31a7fd152870ddf47a7a8737e3ece3ed, type: 3}
+  Races:
+  - {fileID: 4900000, guid: acadcb1fb91a68242a6db9e123a17f91, type: 3}
+  NpcProfiles:
+  - {fileID: 4900000, guid: 49aeb91fb5cca574b8af3275c3709bfa, type: 3}
+  Appearance:
+  - {fileID: 4900000, guid: fa3e82ae9ae5e8240b4e3f87207d03c8, type: 3}
+  ConversationRules: {fileID: 4900000, guid: eb552d1822646674b852b598f1042e77, type: 3}
+  Districts: {fileID: 4900000, guid: 1ce44c5d4a85ed740b2132d5312896f3, type: 3}
+  Crews: {fileID: 4900000, guid: ff81296811f42b04594a994848633413, type: 3}
