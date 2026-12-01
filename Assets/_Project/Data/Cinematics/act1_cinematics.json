@@ -1,0 +1,7280 @@
+{
+  "Cinematics": [
+    {
+      "Id": "cs.act1.m01_opening",
+      "Title": "Home",
+      "Mission": "mission.act1.home_aint_home",
+      "Scene": "1.1-1.6",
+      "Origin": "location.southside.grandma_house",
+      "Trigger": {
+        "MissionActive": "mission.act1.home_aint_home",
+        "ObjectivesNotDone": [
+          "mission.act1.home_aint_home/come_home"
+        ]
+      },
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "grandma",
+          "Character": "npc.grandma"
+        },
+        {
+          "Id": "tate",
+          "Character": "npc.tate"
+        },
+        {
+          "Id": "sedan",
+          "Name": "Rideshare",
+          "Color": "#1b1b1f",
+          "Kind": "car",
+          "Size": [
+            4.6,
+            1.45,
+            1.9
+          ]
+        },
+        {
+          "Id": "kid1",
+          "Name": "Kid on a bike",
+          "Color": "#e76f51",
+          "Kind": "child"
+        },
+        {
+          "Id": "kid2",
+          "Name": "Kid on a bike",
+          "Color": "#2a9d8f",
+          "Kind": "child"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "1.1a",
+          "Duration": 3.5,
+          "Camera": {
+            "From": [
+              50,
+              40,
+              -18
+            ],
+            "LookAt": [
+              -30,
+              0,
+              -25
+            ],
+            "Fov": 45
+          },
+          "Black": true,
+          "Title": "FRANKLIN CITY, GEORGIA",
+          "Sounds": [
+            "amb.traffic_hiss",
+            "sfx.bus_brake",
+            "sfx.siren_distant",
+            "sfx.car_bass_passby",
+            "amb.cicadas"
+          ],
+          "Actions": [
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                10,
+                -16.2
+              ],
+              "Face": [
+                10,
+                -10
+              ]
+            },
+            {
+              "Actor": "xavier",
+              "Do": "hide"
+            },
+            {
+              "Actor": "grandma",
+              "Do": "place",
+              "To": [
+                -3,
+                -5.9
+              ],
+              "Face": [
+                -3,
+                -12
+              ]
+            },
+            {
+              "Actor": "grandma",
+              "Do": "sit"
+            },
+            {
+              "Actor": "tate",
+              "Do": "place",
+              "To": [
+                17,
+                -5.8
+              ],
+              "FaceActor": "xavier"
+            },
+            {
+              "Actor": "kid1",
+              "Do": "place",
+              "To": [
+                27,
+                -15
+              ],
+              "Face": [
+                20,
+                -15
+              ]
+            },
+            {
+              "Actor": "kid2",
+              "Do": "place",
+              "To": [
+                28.2,
+                -14.6
+              ],
+              "Face": [
+                20,
+                -15
+              ]
+            }
+          ],
+          "Lines": []
+        },
+        {
+          "Id": "1.1b",
+          "Duration": 3.0,
+          "Camera": {
+            "From": [
+              50,
+              40,
+              -18
+            ],
+            "LookAt": [
+              -30,
+              0,
+              -25
+            ],
+            "Fov": 45
+          },
+          "Black": true,
+          "Title": "SOUTHSIDE",
+          "Actions": [],
+          "Lines": []
+        },
+        {
+          "Id": "1.2",
+          "Duration": 7,
+          "Camera": {
+            "From": [
+              50,
+              40,
+              -18
+            ],
+            "To": [
+              30,
+              7,
+              -18
+            ],
+            "LookAt": [
+              -30,
+              0,
+              -25
+            ],
+            "LookAtEnd": [
+              -20,
+              3,
+              -22
+            ],
+            "Fov": 50,
+            "FovEnd": 40
+          },
+          "FadeIn": true,
+          "Music": "mus.southside_arrival",
+          "Actions": [
+            {
+              "At": 1.0,
+              "Actor": "grandma",
+              "Do": "gesture",
+              "Gesture": "snap_beans"
+            }
+          ],
+          "Lines": [],
+          "Note": "Golden hour, long shadows. The black SUV is already parked across from Grandma's: a sharp-eyed player can spot it."
+        },
+        {
+          "Id": "1.3a",
+          "Duration": 6,
+          "Camera": {
+            "From": [
+              49,
+              1.2,
+              -13.5
+            ],
+            "To": [
+              18,
+              1.2,
+              -13.5
+            ],
+            "LookAtActor": "sedan",
+            "Fov": 42
+          },
+          "Sounds": [
+            "sfx.car_engine_low",
+            "sfx.radio_sports_talk"
+          ],
+          "Actions": [
+            {
+              "Actor": "sedan",
+              "Do": "place",
+              "To": [
+                55,
+                -18
+              ],
+              "Face": [
+                0,
+                -18
+              ]
+            },
+            {
+              "Actor": "sedan",
+              "Do": "walk",
+              "To": [
+                16,
+                -18
+              ],
+              "Time": 6
+            }
+          ],
+          "Lines": [],
+          "Note": "Xavier in the back seat, face in profile, sunlight strobing through the trees. Still. One slow blink. Taking inventory."
+        },
+        {
+          "Id": "1.3b",
+          "Duration": 2.8,
+          "Camera": {
+            "From": [
+              14.5,
+              1.35,
+              -15.2
+            ],
+            "To": [
+              11.5,
+              1.35,
+              -15.6
+            ],
+            "LookAtActor": "sedan",
+            "Fov": 35
+          },
+          "Sounds": [
+            "sfx.brake_squeak"
+          ],
+          "Actions": [
+            {
+              "Actor": "sedan",
+              "Do": "walk",
+              "To": [
+                10,
+                -17.8
+              ],
+              "Time": 2.5
+            }
+          ],
+          "Lines": []
+        },
+        {
+          "Id": "1.4a",
+          "Duration": 2.5,
+          "Camera": {
+            "From": [
+              11.3,
+              0.4,
+              -15.0
+            ],
+            "LookAt": [
+              10,
+              0.6,
+              -16.2
+            ],
+            "Fov": 40
+          },
+          "Sounds": [
+            "sfx.car_door"
+          ],
+          "Actions": [
+            {
+              "Actor": "xavier",
+              "Do": "show"
+            },
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                10,
+                -16.2
+              ],
+              "Face": [
+                10,
+                -10
+              ]
+            }
+          ],
+          "Lines": [],
+          "Note": "Ground-level on the rear door: sneakers hit the curb."
+        },
+        {
+          "Id": "1.4b",
+          "Duration": 3.6,
+          "Camera": {
+            "From": [
+              10.5,
+              1.5,
+              -21.2
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "At": 0.2,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "shoulder_bag"
+            },
+            {
+              "At": 0.9,
+              "Actor": "sedan",
+              "Do": "walk",
+              "To": [
+                -35,
+                -18
+              ],
+              "Time": 4
+            },
+            {
+              "At": 3.5,
+              "Actor": "sedan",
+              "Do": "hide"
+            },
+            {
+              "At": 1.0,
+              "Actor": "xavier",
+              "Do": "walk",
+              "To": [
+                10,
+                -15.0
+              ],
+              "Time": 1.0
+            }
+          ],
+          "Lines": []
+        },
+        {
+          "Id": "1.4c",
+          "Duration": 4.5,
+          "Camera": {
+            "From": [
+              10,
+              1.65,
+              -15.0
+            ],
+            "LookAt": [
+              -30,
+              4,
+              -66
+            ],
+            "LookAtEnd": [
+              17,
+              1.6,
+              -5.8
+            ],
+            "Fov": 45
+          },
+          "Music": "mus.southside_arrival_bass",
+          "Sounds": [
+            "sfx.bike_chains"
+          ],
+          "Actions": [
+            {
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "look_around"
+            },
+            {
+              "At": 1.0,
+              "Actor": "kid1",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 1.2,
+              "Actor": "kid2",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 3.0,
+              "Actor": "tate",
+              "Do": "gesture",
+              "Gesture": "lean"
+            }
+          ],
+          "Lines": [],
+          "Note": "His point of view: the court lights down the street, a WE BUY HOUSES sign on a pole, Ms. Tate already looking at him."
+        },
+        {
+          "Id": "1.4d",
+          "Camera": {
+            "From": [
+              17.9,
+              1.95,
+              -5.0
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 38
+          },
+          "Actions": [
+            {
+              "Actor": "xavier",
+              "Do": "face",
+              "FaceActor": "tate"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "tate",
+              "Text": "Well, look who finally decided to come back.",
+              "Expression": "delighted and nosy, trying to look stern",
+              "Vo": "vo.act1.m01.tate.001"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "Ain't nothing changed around here.",
+              "Vo": "vo.act1.m01.xavier.001"
+            },
+            {
+              "Speaker": "tate",
+              "Text": "You'd be surprised.",
+              "Vo": "vo.act1.m01.tate.002"
+            },
+            {
+              "Speaker": "tate",
+              "Text": "Your grandmama been sweeping that porch three times a day. Like company was coming.",
+              "Vo": "vo.act1.m01.tate.003"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "Company's here, Ms. Tate.",
+              "Expression": "a half smile: the first crack in his face",
+              "Vo": "vo.act1.m01.xavier.002"
+            },
+            {
+              "Speaker": "tate",
+              "Text": "Mm-hm. Go on, before she sees me holding you up.",
+              "Vo": "vo.act1.m01.tate.004"
+            }
+          ]
+        },
+        {
+          "Id": "1.4e",
+          "Duration": 1.8,
+          "Camera": {
+            "From": [
+              8,
+              1.6,
+              -20
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "nod"
+            },
+            {
+              "At": 0.8,
+              "Actor": "xavier",
+              "Do": "face",
+              "Face": [
+                0,
+                -10.6
+              ]
+            }
+          ],
+          "Lines": []
+        },
+        {
+          "Id": "1.5a",
+          "Camera": {
+            "From": [
+              -0.4,
+              0.5,
+              -10.0
+            ],
+            "LookAtActor": "grandma",
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                0,
+                -10.8
+              ],
+              "Face": [
+                -3,
+                -5.9
+              ]
+            },
+            {
+              "Actor": "grandma",
+              "Do": "gesture",
+              "Gesture": "snap_beans"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "grandma",
+              "Text": "You planning on standing out there all day?",
+              "Direction": "not looking up",
+              "Expression": "dry",
+              "Vo": "vo.act1.m01.grandma.001"
+            }
+          ]
+        },
+        {
+          "Id": "1.5b",
+          "Camera": {
+            "From": [
+              -1.6,
+              1.7,
+              -6.4
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 38
+          },
+          "Actions": [],
+          "Lines": [
+            {
+              "Speaker": "xavier",
+              "Text": "You still watching everybody on this street?",
+              "Vo": "vo.act1.m01.xavier.003"
+            }
+          ]
+        },
+        {
+          "Id": "1.5c",
+          "Duration": 3.6,
+          "Camera": {
+            "From": [
+              4.5,
+              1.5,
+              -7.6
+            ],
+            "LookAt": [
+              -2,
+              1.2,
+              -6.4
+            ],
+            "Fov": 42
+          },
+          "Actions": [
+            {
+              "Actor": "xavier",
+              "Do": "walk",
+              "To": [
+                -2.0,
+                -6.6
+              ],
+              "Time": 3.2
+            },
+            {
+              "At": 1.2,
+              "Actor": "grandma",
+              "Do": "gesture",
+              "Gesture": "set_down"
+            },
+            {
+              "At": 2.0,
+              "Actor": "grandma",
+              "Do": "stand"
+            },
+            {
+              "At": 2.6,
+              "Actor": "grandma",
+              "Do": "face",
+              "FaceActor": "xavier"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "grandma",
+              "Text": "Somebody gotta make sure these people act right.",
+              "Vo": "vo.act1.m01.grandma.002"
+            }
+          ]
+        },
+        {
+          "Id": "1.5d",
+          "Camera": {
+            "From": [
+              -1.3,
+              1.8,
+              -7.1
+            ],
+            "LookAtActor": "grandma",
+            "Fov": 34
+          },
+          "Music": "mus.southside_arrival_swell",
+          "Actions": [
+            {
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "set_down"
+            },
+            {
+              "At": 0.1,
+              "Actor": "xavier",
+              "Do": "face",
+              "FaceActor": "grandma"
+            },
+            {
+              "At": 0.4,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "hug"
+            },
+            {
+              "At": 0.4,
+              "Actor": "grandma",
+              "Do": "gesture",
+              "Gesture": "hug"
+            },
+            {
+              "At": 4.38,
+              "Actor": "grandma",
+              "Do": "gesture",
+              "Gesture": "laugh"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "grandma",
+              "Text": "You got thin.",
+              "Direction": "into his shoulder",
+              "Expression": "her eyes go wet; she hides it",
+              "Vo": "vo.act1.m01.grandma.003"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "You got short.",
+              "Expression": "a real smile",
+              "Vo": "vo.act1.m01.xavier.004"
+            },
+            {
+              "Speaker": "grandma",
+              "Text": "Boy.",
+              "Direction": "she laughs, swats his arm, then holds him at arm's length",
+              "Vo": "vo.act1.m01.grandma.004"
+            }
+          ]
+        },
+        {
+          "Id": "1.5e",
+          "Camera": {
+            "From": [
+              0.2,
+              1.6,
+              -8.6
+            ],
+            "To": [
+              -0.6,
+              1.6,
+              -7.8
+            ],
+            "LookAt": [
+              -2.5,
+              1.45,
+              -6.2
+            ],
+            "Fov": 40
+          },
+          "Music": "silence",
+          "Sounds": [
+            "amb.cicadas"
+          ],
+          "Actions": [
+            {
+              "At": 7.43,
+              "Actor": "xavier",
+              "Do": "face",
+              "Face": [
+                -2,
+                -20
+              ]
+            },
+            {
+              "At": 7.53,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "look_away"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "grandma",
+              "Text": "Your brother been asking about you.",
+              "Expression": "watching his face closely",
+              "Vo": "vo.act1.m01.grandma.005"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "Marcus?",
+              "Expression": "surprise he tries to swallow",
+              "Vo": "vo.act1.m01.xavier.005"
+            },
+            {
+              "Speaker": "grandma",
+              "Text": "You only got one.",
+              "Vo": "vo.act1.m01.grandma.006"
+            },
+            {
+              "Speaker": "grandma",
+              "Text": "Mm. We'll talk. Sit down a minute before you go running off.",
+              "Direction": "as he looks away, toward the street",
+              "Vo": "vo.act1.m01.grandma.007"
+            }
+          ]
+        },
+        {
+          "Id": "1.5f",
+          "Duration": 2.5,
+          "Camera": {
+            "From": [
+              -1.6,
+              1.7,
+              -9.4
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 32
+          },
+          "Actions": [],
+          "Lines": [],
+          "Note": "Hold on Xavier's face looking out at the street. He doesn't want this conversation yet."
+        },
+        {
+          "Id": "1.6a",
+          "Duration": 3.2,
+          "Camera": {
+            "From": [
+              7,
+              1.8,
+              -9
+            ],
+            "LookAt": [
+              -6,
+              1,
+              -24.8
+            ],
+            "Fov": 45
+          },
+          "Sounds": [
+            "sfx.suv_idle"
+          ],
+          "Actions": [
+            {
+              "Actor": "grandma",
+              "Do": "place",
+              "To": [
+                -3,
+                -5.9
+              ],
+              "Face": [
+                -3,
+                -12
+              ]
+            },
+            {
+              "Actor": "grandma",
+              "Do": "sit"
+            },
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                -1.6,
+                -6.6
+              ],
+              "Face": [
+                -1.6,
+                -20
+              ]
+            }
+          ],
+          "Lines": [],
+          "Note": "The SUV across the street, Xavier and Grandma small on the porch in the foreground."
+        },
+        {
+          "Id": "1.6b",
+          "Duration": 4.2,
+          "Camera": {
+            "From": [
+              -5.0,
+              1.5,
+              -19.5
+            ],
+            "To": [
+              -5.4,
+              1.5,
+              -22.6
+            ],
+            "LookAt": [
+              -5.6,
+              1.4,
+              -23.8
+            ],
+            "Fov": 40
+          },
+          "FadeOut": true,
+          "Music": "stinger.low_piano",
+          "Sounds": [
+            "sfx.camera_shutter"
+          ],
+          "Actions": [],
+          "Lines": [],
+          "Note": "Slow push on the driver's window. Through the tint, a phone screen glows; the window rolls up the last inch."
+        }
+      ],
+      "Stage": [
+        {
+          "Npc": "npc.grandma",
+          "Location": "location.southside.grandma_house",
+          "At": [
+            -3,
+            -5.9
+          ]
+        },
+        {
+          "Npc": "npc.tate",
+          "Location": "location.southside.tate_house",
+          "At": [
+            -3,
+            -5.8
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "cs.act1.m01_phone",
+      "Title": "Missed Call",
+      "Mission": "mission.act1.home_aint_home",
+      "Scene": "1.7",
+      "Origin": "player",
+      "Trigger": {
+        "MissionActive": "mission.act1.home_aint_home",
+        "ObjectivesDone": [
+          "mission.act1.home_aint_home/come_home"
+        ],
+        "ObjectivesNotDone": [
+          "mission.act1.home_aint_home/walk_southside"
+        ],
+        "AtLocations": [
+          "location.southside.corner_store",
+          "location.southside.barbershop"
+        ]
+      },
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "1.7a",
+          "Duration": 2.2,
+          "Camera": {
+            "From": [
+              1.4,
+              1.6,
+              2.6
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 40
+          },
+          "Sounds": [
+            "sfx.ringtone_default"
+          ],
+          "Actions": [
+            {
+              "At": 0.4,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "phone"
+            }
+          ],
+          "Lines": [],
+          "Note": "Pulls the phone from his pocket mid-stride, stops, looks at it."
+        },
+        {
+          "Id": "1.7b",
+          "Duration": 2.6,
+          "Camera": {
+            "From": [
+              0.35,
+              1.45,
+              0.75
+            ],
+            "LookAt": [
+              0.1,
+              1.25,
+              0.3
+            ],
+            "Fov": 30
+          },
+          "Insert": "MARCUS\nincoming call",
+          "Actions": [],
+          "Lines": [],
+          "Note": "Insert: the screen reads MARCUS, with a photo of the two of them at a cookout, years ago. Default ringtone: he never set Marcus a custom ring."
+        },
+        {
+          "Id": "1.7c",
+          "Duration": 2.6,
+          "Camera": {
+            "From": [
+              0.6,
+              1.72,
+              1.1
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 30
+          },
+          "Sounds": [
+            "sfx.call_declined"
+          ],
+          "Actions": [
+            {
+              "At": 1.0,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "decline_call"
+            }
+          ],
+          "Lines": [],
+          "Note": "A flicker: he almost answers. Then his jaw sets. Phone face down in his pocket."
+        }
+      ],
+      "Toast": "Missed call: Marcus."
+    },
+    {
+      "Id": "cs.act1.m01_lous",
+      "Title": "Lou's",
+      "Mission": "mission.act1.home_aint_home",
+      "Scene": "1.8-1.9",
+      "Origin": "location.southside.barbershop",
+      "Trigger": {
+        "MissionActive": "mission.act1.home_aint_home",
+        "ObjectivesDone": [
+          "mission.act1.home_aint_home/visit_grandma",
+          "mission.act1.home_aint_home/walk_southside"
+        ],
+        "ObjectivesNotDone": [
+          "mission.act1.home_aint_home/visit_lou"
+        ],
+        "AtLocations": [
+          "location.southside.barbershop"
+        ]
+      },
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "lou",
+          "Character": "npc.lou"
+        },
+        {
+          "Id": "lilman",
+          "Name": "Lil Man",
+          "Color": "#f4a261",
+          "Kind": "child"
+        },
+        {
+          "Id": "malik",
+          "Character": "npc.malik"
+        },
+        {
+          "Id": "friend",
+          "Name": "Malik's friend",
+          "Color": "#4a4a4a"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "1.8a",
+          "Duration": 3.0,
+          "Camera": {
+            "From": [
+              -3.4,
+              1.6,
+              2.2
+            ],
+            "LookAt": [
+              0,
+              1.3,
+              4.2
+            ],
+            "Fov": 50
+          },
+          "Music": "radio.old_soul",
+          "Sounds": [
+            "sfx.door_bell"
+          ],
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "place",
+              "To": [
+                -2.5,
+                -1.25
+              ],
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "cut_hair"
+            },
+            {
+              "Actor": "lilman",
+              "Do": "place",
+              "To": [
+                -2.5,
+                -2.2
+              ],
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "Actor": "lilman",
+              "Do": "sit"
+            },
+            {
+              "Actor": "malik",
+              "Do": "place",
+              "To": [
+                0,
+                8.5
+              ]
+            },
+            {
+              "Actor": "malik",
+              "Do": "hide"
+            },
+            {
+              "Actor": "friend",
+              "Do": "place",
+              "To": [
+                0.6,
+                8.5
+              ]
+            },
+            {
+              "Actor": "friend",
+              "Do": "hide"
+            },
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                0,
+                6.0
+              ],
+              "Face": [
+                0,
+                0
+              ]
+            },
+            {
+              "At": 0.3,
+              "Actor": "xavier",
+              "Do": "walk",
+              "To": [
+                0,
+                2.8
+              ],
+              "Time": 2.0
+            }
+          ],
+          "Lines": [],
+          "Note": "From inside, through the window: Xavier pushes the door; the bell rings. Clippers buzzing."
+        },
+        {
+          "Id": "1.8b",
+          "Camera": {
+            "From": [
+              -2.9,
+              1.75,
+              -0.7
+            ],
+            "LookAt": [
+              -2.3,
+              1.5,
+              -3.75
+            ],
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "At": 0.4,
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "freeze"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "Hold up. Hold UP.",
+              "Direction": "to the mirror",
+              "Expression": "sees Xavier in the reflection and stops cutting",
+              "Vo": "vo.act1.m01.lou.001"
+            }
+          ]
+        },
+        {
+          "Id": "1.8c",
+          "Camera": {
+            "From": [
+              -1.0,
+              1.6,
+              0.9
+            ],
+            "LookAtActor": "lou",
+            "Fov": 42
+          },
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 0.3,
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "hands_up"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "Somebody check the calendar, 'cause it must be Judgment Day. Xavier Hayes. In my shop.",
+              "Direction": "turns slowly, both hands up like it's a robbery",
+              "Expression": "theatrical outrage that is pure joy underneath",
+              "Vo": "vo.act1.m01.lou.002"
+            }
+          ]
+        },
+        {
+          "Id": "1.8d",
+          "Camera": {
+            "From": [
+              2.6,
+              1.6,
+              0.4
+            ],
+            "LookAt": [
+              -1.3,
+              1.4,
+              0.9
+            ],
+            "Fov": 45
+          },
+          "Actions": [
+            {
+              "At": 0.5,
+              "Actor": "lou",
+              "Do": "walk",
+              "To": [
+                -0.7,
+                1.9
+              ],
+              "FaceActor": "xavier",
+              "Time": 1.8
+            },
+            {
+              "At": 3.0,
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "point"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "xavier",
+              "Text": "Lou.",
+              "Expression": "relaxed for the first time in the game",
+              "Vo": "vo.act1.m01.xavier.006"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "Don't \"Lou\" me. Six years. Six. I cut your hair for your eighth-grade graduation and you ain't send me so much as a postcard.",
+              "Vo": "vo.act1.m01.lou.003"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "They still make postcards?",
+              "Vo": "vo.act1.m01.xavier.007"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "See, that's that big-city mouth.",
+              "Vo": "vo.act1.m01.lou.004"
+            }
+          ]
+        },
+        {
+          "Id": "1.8e",
+          "Camera": {
+            "From": [
+              3.6,
+              2.1,
+              -2.6
+            ],
+            "LookAt": [
+              -0.6,
+              1.2,
+              1.6
+            ],
+            "Fov": 48
+          },
+          "Sounds": [
+            "sfx.clippers_off"
+          ],
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "hug"
+            },
+            {
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "hug"
+            },
+            {
+              "At": 0.5,
+              "Actor": "lilman",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 7.66,
+              "Actor": "lou",
+              "Do": "face",
+              "FaceActor": "lilman"
+            },
+            {
+              "At": 15.18,
+              "Actor": "lilman",
+              "Do": "gesture",
+              "Gesture": "look_around"
+            },
+            {
+              "At": 18.35,
+              "Actor": "lou",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 21.43,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "laugh"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "You seen your grandmother?",
+              "Vo": "vo.act1.m01.lou.005"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "First stop.",
+              "Vo": "vo.act1.m01.xavier.008"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "Good answer. Only answer.",
+              "Vo": "vo.act1.m01.lou.006"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "Lil Man, this is the one I told you about. Used to hit threes on Magnolia with his eyes closed.",
+              "Direction": "to the boy",
+              "Vo": "vo.act1.m01.lou.007"
+            },
+            {
+              "Speaker": "lilman",
+              "Text": "He don't look like he can hoop.",
+              "Vo": "vo.act1.m01.lilman.001"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "He can't no more. Look at him. He soft.",
+              "Vo": "vo.act1.m01.lou.008"
+            }
+          ],
+          "Note": "The hug: Lou one-armed so the clippers don't touch him. Lil Man looks between them."
+        },
+        {
+          "Id": "1.9a",
+          "LinesAt": 3.4,
+          "Camera": {
+            "From": [
+              4.3,
+              1.75,
+              -0.8
+            ],
+            "LookAt": [
+              0,
+              1.3,
+              3.6
+            ],
+            "Fov": 50
+          },
+          "Sounds": [
+            "sfx.door_bell"
+          ],
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "walk",
+              "To": [
+                -2.5,
+                -1.25
+              ],
+              "Time": 1.6
+            },
+            {
+              "At": 1.7,
+              "Actor": "lou",
+              "Do": "face",
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "At": 1.9,
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "cut_hair"
+            },
+            {
+              "At": 0.2,
+              "Actor": "xavier",
+              "Do": "walk",
+              "To": [
+                -1.7,
+                2.3
+              ],
+              "Time": 1.2
+            },
+            {
+              "At": 1.5,
+              "Actor": "xavier",
+              "Do": "face",
+              "Face": [
+                0.3,
+                0.5
+              ]
+            },
+            {
+              "At": 0.6,
+              "Actor": "malik",
+              "Do": "show"
+            },
+            {
+              "At": 0.6,
+              "Actor": "malik",
+              "Do": "place",
+              "To": [
+                0,
+                5.8
+              ]
+            },
+            {
+              "At": 0.8,
+              "Actor": "malik",
+              "Do": "walk",
+              "To": [
+                0.3,
+                0.5
+              ],
+              "Time": 2.4
+            },
+            {
+              "At": 3.3,
+              "Actor": "malik",
+              "Do": "face",
+              "FaceActor": "lou"
+            },
+            {
+              "At": 3.4,
+              "Actor": "malik",
+              "Do": "gesture",
+              "Gesture": "hand_out"
+            },
+            {
+              "At": 1.0,
+              "Actor": "friend",
+              "Do": "show"
+            },
+            {
+              "At": 1.0,
+              "Actor": "friend",
+              "Do": "place",
+              "To": [
+                0.6,
+                5.8
+              ]
+            },
+            {
+              "At": 1.2,
+              "Actor": "friend",
+              "Do": "walk",
+              "To": [
+                0.5,
+                3.7
+              ],
+              "Time": 1.6
+            },
+            {
+              "At": 2.9,
+              "Actor": "friend",
+              "Do": "face",
+              "Face": [
+                0,
+                0
+              ]
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "malik",
+              "Text": "Lou. It's the first.",
+              "Expression": "walks in like he owns the floor",
+              "Vo": "vo.act1.m01.malik.001"
+            }
+          ],
+          "Note": "From behind the counter. The friend holds the door and stays in it."
+        },
+        {
+          "Id": "1.9b",
+          "Camera": {
+            "From": [
+              0.9,
+              0.9,
+              -0.9
+            ],
+            "LookAtActor": "malik",
+            "Fov": 45
+          },
+          "Actions": [],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "First of what?",
+              "Direction": "cutting",
+              "Vo": "vo.act1.m01.lou.009"
+            },
+            {
+              "Speaker": "malik",
+              "Text": "Don't play. Envelope.",
+              "Vo": "vo.act1.m01.malik.002"
+            }
+          ],
+          "Note": "Low angle on Malik in the middle of the floor. Lil Man shrinks in the chair."
+        },
+        {
+          "Id": "1.9c",
+          "Camera": {
+            "From": [
+              -1.3,
+              1.5,
+              -0.4
+            ],
+            "LookAtActor": "lou",
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "cut_hair"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "I been paying rent on this building since you was in Pull-Ups. I don't pay nobody else.",
+              "Expression": "calm on the surface, a muscle working in his jaw",
+              "Vo": "vo.act1.m01.lou.010"
+            },
+            {
+              "Speaker": "malik",
+              "Text": "It ain't rent. It's dues. Southside dues. Goldie's.",
+              "Vo": "vo.act1.m01.malik.003"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "Goldie got my number. In twenty years Goldie never sent nobody in my shop for nothing.",
+              "Vo": "vo.act1.m01.lou.011"
+            },
+            {
+              "Speaker": "malik",
+              "Text": "Times changed, old man.",
+              "Vo": "vo.act1.m01.malik.004"
+            }
+          ]
+        },
+        {
+          "Id": "1.9d",
+          "Camera": {
+            "From": [
+              -1.1,
+              1.6,
+              2.0
+            ],
+            "To": [
+              -0.7,
+              1.6,
+              1.5
+            ],
+            "LookAtActor": "malik",
+            "Fov": 40
+          },
+          "Music": "drone.low_synth",
+          "Actions": [
+            {
+              "At": 0.1,
+              "Actor": "malik",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 10.98,
+              "Actor": "malik",
+              "Do": "face",
+              "FaceActor": "lou"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "malik",
+              "Text": "...Oh, word? Hollywood.",
+              "Expression": "bitterness under the toughness: 'Hollywood' is an old wound",
+              "Vo": "vo.act1.m01.malik.005"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "Malik.",
+              "Vo": "vo.act1.m01.xavier.009"
+            },
+            {
+              "Speaker": "malik",
+              "Text": "Look at you. Left without saying nothing to nobody, come back in them clean shoes.",
+              "Vo": "vo.act1.m01.malik.006"
+            },
+            {
+              "Speaker": "malik",
+              "Text": "Envelope, Lou.",
+              "Direction": "to Lou",
+              "Vo": "vo.act1.m01.malik.007"
+            }
+          ]
+        },
+        {
+          "Id": "1.9e",
+          "Camera": {
+            "From": [
+              3.4,
+              2.0,
+              2.6
+            ],
+            "LookAt": [
+              -0.9,
+              1.2,
+              0.1
+            ],
+            "Fov": 50
+          },
+          "Actions": [],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "Malik, I been cutting your hair since you was five. You gonna stand in my shop and say \"dues\"?",
+              "Vo": "vo.act1.m01.lou.012"
+            }
+          ],
+          "Note": "Three-shot: Lou, Xavier and Malik in a triangle, the boy small in the chair between them."
+        },
+        {
+          "Id": "1.9f",
+          "Duration": 1.6,
+          "Camera": {
+            "From": [
+              -0.9,
+              1.7,
+              1.2
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 32
+          },
+          "Actions": [],
+          "Lines": [],
+          "Note": "The camera settles on Xavier. The choice appears."
+        }
+      ],
+      "Then": {
+        "Dialogue": "dialogue.act1.m01_standoff",
+        "DialogueNpc": "npc.malik"
+      },
+      "Stage": [
+        {
+          "Npc": "npc.lou",
+          "Location": "location.southside.barbershop",
+          "At": [
+            -2.5,
+            -1.25
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "cs.act1.m01_resolve_stand",
+      "Title": "Not In My Shop",
+      "Mission": "mission.act1.home_aint_home",
+      "Scene": "1.10a",
+      "Origin": "location.southside.barbershop",
+      "Trigger": {
+        "MissionActive": "mission.act1.home_aint_home",
+        "Branch": "mission.act1.home_aint_home:stand"
+      },
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "lou",
+          "Character": "npc.lou"
+        },
+        {
+          "Id": "lilman",
+          "Name": "Lil Man",
+          "Color": "#f4a261",
+          "Kind": "child"
+        },
+        {
+          "Id": "malik",
+          "Character": "npc.malik"
+        },
+        {
+          "Id": "friend",
+          "Name": "Malik's friend",
+          "Color": "#4a4a4a"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "1.10a-1",
+          "LinesAt": 2.0,
+          "Camera": {
+            "From": [
+              -2.3,
+              1.65,
+              1.4
+            ],
+            "LookAt": [
+              -1.0,
+              1.6,
+              -0.15
+            ],
+            "Fov": 36
+          },
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "place",
+              "To": [
+                -2.5,
+                -1.25
+              ],
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "cut_hair"
+            },
+            {
+              "Actor": "lilman",
+              "Do": "place",
+              "To": [
+                -2.5,
+                -2.2
+              ],
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "Actor": "lilman",
+              "Do": "sit"
+            },
+            {
+              "Actor": "malik",
+              "Do": "place",
+              "To": [
+                0.3,
+                0.5
+              ],
+              "FaceActor": "lou"
+            },
+            {
+              "Actor": "friend",
+              "Do": "place",
+              "To": [
+                0.5,
+                3.7
+              ],
+              "Face": [
+                0,
+                0
+              ]
+            },
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                -1.7,
+                2.3
+              ],
+              "FaceActor": "malik"
+            },
+            {
+              "At": 0.1,
+              "Actor": "xavier",
+              "Do": "walk",
+              "To": [
+                -1.3,
+                -0.4
+              ],
+              "FaceActor": "malik",
+              "Time": 1.4
+            },
+            {
+              "At": 1.2,
+              "Actor": "malik",
+              "Do": "walk",
+              "To": [
+                -0.7,
+                0.1
+              ],
+              "FaceActor": "xavier",
+              "Time": 0.8
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "malik",
+              "Text": "This ain't got nothing to do with you.",
+              "Expression": "smiling with his mouth only",
+              "Vo": "vo.act1.m01.malik.008"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "I'm making it something to do with me.",
+              "Expression": "very still",
+              "Vo": "vo.act1.m01.xavier.010"
+            }
+          ],
+          "Note": "Xavier steps between Malik and Lou's chair. Chest to chest, profile."
+        },
+        {
+          "Id": "1.10a-2",
+          "Camera": {
+            "From": [
+              -3.6,
+              1.3,
+              -0.6
+            ],
+            "LookAtActor": "lou",
+            "Fov": 35
+          },
+          "Sounds": [
+            "sfx.clippers_rattle_glass"
+          ],
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "set_down"
+            },
+            {
+              "At": 1.0,
+              "Actor": "lou",
+              "Do": "face",
+              "FaceActor": "malik"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "Not in my shop, Malik.",
+              "Direction": "quietly",
+              "Vo": "vo.act1.m01.lou.013"
+            }
+          ],
+          "Note": "Insert: the clippers, still running, rattling on the glass."
+        },
+        {
+          "Id": "1.10a-3",
+          "Camera": {
+            "From": [
+              3.8,
+              2.3,
+              -2.4
+            ],
+            "LookAt": [
+              -0.5,
+              1.1,
+              1.5
+            ],
+            "Fov": 50
+          },
+          "Actions": [
+            {
+              "Actor": "malik",
+              "Do": "walk",
+              "To": [
+                0.2,
+                1.6
+              ],
+              "FaceActor": "xavier",
+              "Time": 1.2
+            },
+            {
+              "At": 0.4,
+              "Actor": "malik",
+              "Do": "gesture",
+              "Gesture": "palms_out"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "malik",
+              "Text": "Aight. Aight, Hollywood. Southside got a long memory.",
+              "Direction": "backing off, grinning",
+              "Vo": "vo.act1.m01.malik.009"
+            }
+          ]
+        },
+        {
+          "Id": "1.10a-4",
+          "LinesAt": 2.4,
+          "Camera": {
+            "From": [
+              3.8,
+              2.3,
+              -2.4
+            ],
+            "LookAt": [
+              -0.3,
+              1.1,
+              2.0
+            ],
+            "Fov": 50
+          },
+          "Music": "silence",
+          "Sounds": [
+            "sfx.door_slam",
+            "sfx.door_bell"
+          ],
+          "Actions": [
+            {
+              "Actor": "malik",
+              "Do": "walk",
+              "To": [
+                0,
+                6.5
+              ],
+              "Time": 1.6
+            },
+            {
+              "At": 1.7,
+              "Actor": "malik",
+              "Do": "hide"
+            },
+            {
+              "At": 0.4,
+              "Actor": "friend",
+              "Do": "walk",
+              "To": [
+                0.4,
+                6.5
+              ],
+              "Time": 1.4
+            },
+            {
+              "At": 1.9,
+              "Actor": "friend",
+              "Do": "hide"
+            },
+            {
+              "At": 2.2,
+              "Actor": "lou",
+              "Do": "face",
+              "FaceActor": "xavier"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "...Well. Welcome home.",
+              "Direction": "exhales",
+              "Expression": "relief he covers with a joke",
+              "Vo": "vo.act1.m01.lou.014"
+            }
+          ]
+        },
+        {
+          "Id": "1.10a-5",
+          "Camera": {
+            "From": [
+              1.6,
+              1.6,
+              1.4
+            ],
+            "LookAt": [
+              -1.9,
+              1.4,
+              -0.6
+            ],
+            "Fov": 42
+          },
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "walk",
+              "To": [
+                -2.5,
+                -1.25
+              ],
+              "Time": 1.4
+            },
+            {
+              "At": 1.5,
+              "Actor": "lou",
+              "Do": "face",
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "At": 1.7,
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "cut_hair"
+            },
+            {
+              "At": 0.4,
+              "Actor": "xavier",
+              "Do": "walk",
+              "To": [
+                -2.2,
+                2.95
+              ],
+              "Time": 1.0
+            },
+            {
+              "At": 1.5,
+              "Actor": "xavier",
+              "Do": "face",
+              "Face": [
+                -2.2,
+                0
+              ]
+            },
+            {
+              "At": 1.6,
+              "Actor": "xavier",
+              "Do": "sit"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "Sit down, let me finish this boy's head. Darius been asking about you all week. Somebody must have told him you was coming, 'cause he been by here three times today.",
+              "Expression": "back to the joke",
+              "Vo": "vo.act1.m01.lou.023"
+            }
+          ]
+        }
+      ],
+      "Stage": [
+        {
+          "Npc": "npc.lou",
+          "Location": "location.southside.barbershop",
+          "At": [
+            -2.5,
+            -1.25
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "cs.act1.m01_resolve_lou",
+      "Title": "Lou's Call",
+      "Mission": "mission.act1.home_aint_home",
+      "Scene": "1.10b",
+      "Origin": "location.southside.barbershop",
+      "Trigger": {
+        "MissionActive": "mission.act1.home_aint_home",
+        "Branch": "mission.act1.home_aint_home:lou"
+      },
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "lou",
+          "Character": "npc.lou"
+        },
+        {
+          "Id": "lilman",
+          "Name": "Lil Man",
+          "Color": "#f4a261",
+          "Kind": "child"
+        },
+        {
+          "Id": "malik",
+          "Character": "npc.malik"
+        },
+        {
+          "Id": "friend",
+          "Name": "Malik's friend",
+          "Color": "#4a4a4a"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "1.10b-1",
+          "Duration": 4.4,
+          "Camera": {
+            "From": [
+              2.4,
+              1.5,
+              -1.6
+            ],
+            "LookAtActor": "lou",
+            "Fov": 42
+          },
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "place",
+              "To": [
+                -2.5,
+                -1.25
+              ],
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "cut_hair"
+            },
+            {
+              "Actor": "lilman",
+              "Do": "place",
+              "To": [
+                -2.5,
+                -2.2
+              ],
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "Actor": "lilman",
+              "Do": "sit"
+            },
+            {
+              "Actor": "malik",
+              "Do": "place",
+              "To": [
+                0.3,
+                0.5
+              ],
+              "FaceActor": "lou"
+            },
+            {
+              "Actor": "friend",
+              "Do": "place",
+              "To": [
+                0.5,
+                3.7
+              ],
+              "Face": [
+                0,
+                0
+              ]
+            },
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                -1.7,
+                2.3
+              ],
+              "FaceActor": "malik"
+            },
+            {
+              "At": 0.6,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "cross_arms"
+            },
+            {
+              "At": 1.6,
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "towel"
+            },
+            {
+              "At": 2.6,
+              "Actor": "lou",
+              "Do": "walk",
+              "To": [
+                -0.3,
+                -0.1
+              ],
+              "FaceActor": "malik",
+              "Time": 1.6
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "xavier",
+              "Text": "It's Lou's shop. Lou's call.",
+              "Vo": "vo.act1.m01.xavier.011"
+            }
+          ],
+          "Note": "Lou switches the clippers off, wipes his hands, walks around the chair to Malik. Lou is shorter; he doesn't need to be taller."
+        },
+        {
+          "Id": "1.10b-2",
+          "Camera": {
+            "From": [
+              1.6,
+              1.5,
+              1.9
+            ],
+            "To": [
+              1.1,
+              1.5,
+              1.4
+            ],
+            "LookAt": [
+              0.0,
+              1.4,
+              0.25
+            ],
+            "Fov": 40
+          },
+          "Actions": [],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "Malik. Your mama still on the usher board at Greater Mount Zion?",
+              "Direction": "towel over his shoulder",
+              "Expression": "utterly unbothered",
+              "Vo": "vo.act1.m01.lou.016"
+            },
+            {
+              "Speaker": "malik",
+              "Text": "...What that got to do with—",
+              "Vo": "vo.act1.m01.malik.010"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "I'm gonna see her Sunday. You want me to tell her what you came in here for? Or you want to go home?",
+              "Vo": "vo.act1.m01.lou.017"
+            },
+            {
+              "Speaker": "malik",
+              "Text": "Goldie gonna hear about this.",
+              "Direction": "after a beat",
+              "Expression": "embarrassed in front of Xavier, which is worse than a fight",
+              "Vo": "vo.act1.m01.malik.011"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "Tell him I said hey.",
+              "Vo": "vo.act1.m01.lou.018"
+            }
+          ],
+          "Note": "Malik shrinking in frame as Lou gets closer; Xavier in the background, arms folded."
+        },
+        {
+          "Id": "1.10b-3",
+          "Duration": 2.6,
+          "Camera": {
+            "From": [
+              3.8,
+              2.3,
+              -2.4
+            ],
+            "LookAt": [
+              -0.3,
+              1.1,
+              1.8
+            ],
+            "Fov": 50
+          },
+          "Sounds": [
+            "sfx.door_bell"
+          ],
+          "Actions": [
+            {
+              "Actor": "malik",
+              "Do": "walk",
+              "To": [
+                0,
+                6.5
+              ],
+              "Time": 1.8
+            },
+            {
+              "At": 1.9,
+              "Actor": "malik",
+              "Do": "hide"
+            },
+            {
+              "At": 0.5,
+              "Actor": "friend",
+              "Do": "walk",
+              "To": [
+                0.4,
+                6.5
+              ],
+              "Time": 1.4
+            },
+            {
+              "At": 2.0,
+              "Actor": "friend",
+              "Do": "hide"
+            }
+          ],
+          "Lines": []
+        },
+        {
+          "Id": "1.10b-4",
+          "Camera": {
+            "From": [
+              1.2,
+              1.6,
+              2.6
+            ],
+            "LookAt": [
+              -1.0,
+              1.5,
+              0.9
+            ],
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 1.6,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "nod"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "You always did know when to let a grown man work.",
+              "Direction": "to Xavier",
+              "Vo": "vo.act1.m01.lou.019"
+            }
+          ],
+          "Note": "Xavier allows himself a small smile."
+        },
+        {
+          "Id": "1.10b-5",
+          "Camera": {
+            "From": [
+              1.6,
+              1.6,
+              1.4
+            ],
+            "LookAt": [
+              -1.9,
+              1.4,
+              -0.6
+            ],
+            "Fov": 42
+          },
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "walk",
+              "To": [
+                -2.5,
+                -1.25
+              ],
+              "Time": 1.4
+            },
+            {
+              "At": 1.5,
+              "Actor": "lou",
+              "Do": "face",
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "At": 1.7,
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "cut_hair"
+            },
+            {
+              "At": 0.4,
+              "Actor": "xavier",
+              "Do": "walk",
+              "To": [
+                -2.2,
+                2.95
+              ],
+              "Time": 1.0
+            },
+            {
+              "At": 1.5,
+              "Actor": "xavier",
+              "Do": "face",
+              "Face": [
+                -2.2,
+                0
+              ]
+            },
+            {
+              "At": 1.6,
+              "Actor": "xavier",
+              "Do": "sit"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "Sit down, let me finish this boy's head. Darius been asking about you all week. Somebody must have told him you was coming, 'cause he been by here three times today.",
+              "Expression": "back to the joke",
+              "Vo": "vo.act1.m01.lou.023"
+            }
+          ]
+        }
+      ],
+      "Stage": [
+        {
+          "Npc": "npc.lou",
+          "Location": "location.southside.barbershop",
+          "At": [
+            -2.5,
+            -1.25
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "cs.act1.m01_resolve_pay",
+      "Title": "Hollywood Money",
+      "Mission": "mission.act1.home_aint_home",
+      "Scene": "1.10c",
+      "Origin": "location.southside.barbershop",
+      "Trigger": {
+        "MissionActive": "mission.act1.home_aint_home",
+        "Branch": "mission.act1.home_aint_home:pay"
+      },
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "lou",
+          "Character": "npc.lou"
+        },
+        {
+          "Id": "lilman",
+          "Name": "Lil Man",
+          "Color": "#f4a261",
+          "Kind": "child"
+        },
+        {
+          "Id": "malik",
+          "Character": "npc.malik"
+        },
+        {
+          "Id": "friend",
+          "Name": "Malik's friend",
+          "Color": "#4a4a4a"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "1.10c-1",
+          "Duration": 2.8,
+          "Camera": {
+            "From": [
+              0.6,
+              1.1,
+              1.7
+            ],
+            "LookAt": [
+              0.0,
+              1.0,
+              0.75
+            ],
+            "Fov": 30
+          },
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "place",
+              "To": [
+                -2.5,
+                -1.25
+              ],
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "cut_hair"
+            },
+            {
+              "Actor": "lilman",
+              "Do": "place",
+              "To": [
+                -2.5,
+                -2.2
+              ],
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "Actor": "lilman",
+              "Do": "sit"
+            },
+            {
+              "Actor": "malik",
+              "Do": "place",
+              "To": [
+                0.3,
+                0.5
+              ],
+              "FaceActor": "lou"
+            },
+            {
+              "Actor": "friend",
+              "Do": "place",
+              "To": [
+                0.5,
+                3.7
+              ],
+              "Face": [
+                0,
+                0
+              ]
+            },
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                -1.7,
+                2.3
+              ],
+              "FaceActor": "malik"
+            },
+            {
+              "At": 0.1,
+              "Actor": "xavier",
+              "Do": "walk",
+              "To": [
+                -0.3,
+                1.1
+              ],
+              "FaceActor": "malik",
+              "Time": 1.0
+            },
+            {
+              "At": 1.2,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "hand_over"
+            },
+            {
+              "At": 1.4,
+              "Actor": "malik",
+              "Do": "gesture",
+              "Gesture": "hand_out"
+            }
+          ],
+          "Lines": [],
+          "Note": "Insert: two twenties going from Xavier's hand to Malik's. Xavier doesn't look at him."
+        },
+        {
+          "Id": "1.10c-2",
+          "Camera": {
+            "From": [
+              1.4,
+              1.6,
+              -0.6
+            ],
+            "LookAtActor": "malik",
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "At": 2.0,
+              "Actor": "malik",
+              "Do": "gesture",
+              "Gesture": "salute"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "malik",
+              "Text": "Look at that. Hollywood got Hollywood money.",
+              "Vo": "vo.act1.m01.malik.012"
+            }
+          ]
+        },
+        {
+          "Id": "1.10c-3",
+          "Duration": 2.4,
+          "Camera": {
+            "From": [
+              3.8,
+              2.3,
+              -2.4
+            ],
+            "LookAt": [
+              -0.3,
+              1.1,
+              1.8
+            ],
+            "Fov": 50
+          },
+          "Sounds": [
+            "sfx.door_bell"
+          ],
+          "Actions": [
+            {
+              "Actor": "malik",
+              "Do": "walk",
+              "To": [
+                0,
+                6.5
+              ],
+              "Time": 1.7
+            },
+            {
+              "At": 1.8,
+              "Actor": "malik",
+              "Do": "hide"
+            },
+            {
+              "At": 0.4,
+              "Actor": "friend",
+              "Do": "walk",
+              "To": [
+                0.4,
+                6.5
+              ],
+              "Time": 1.4
+            },
+            {
+              "At": 1.9,
+              "Actor": "friend",
+              "Do": "hide"
+            }
+          ],
+          "Lines": []
+        },
+        {
+          "Id": "1.10c-4",
+          "Camera": {
+            "From": [
+              -2.8,
+              1.75,
+              -0.3
+            ],
+            "LookAt": [
+              -2.4,
+              1.55,
+              -3.75
+            ],
+            "Fov": 30
+          },
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "place",
+              "To": [
+                -2.5,
+                -1.25
+              ],
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "freeze"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "You know what you just did?",
+              "Direction": "still looking in the mirror",
+              "Expression": "disappointed, which on Lou looks like tired",
+              "Vo": "vo.act1.m01.lou.021"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "Got him out your shop.",
+              "Vo": "vo.act1.m01.xavier.012"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "You told him where the money at. He'll be back. And he'll bring a bigger envelope.",
+              "Vo": "vo.act1.m01.lou.022"
+            }
+          ],
+          "Note": "Close on Lou's face in the mirror, staring at Xavier."
+        },
+        {
+          "Id": "1.10c-5",
+          "Camera": {
+            "From": [
+              1.6,
+              1.6,
+              1.4
+            ],
+            "LookAt": [
+              -1.9,
+              1.4,
+              -0.6
+            ],
+            "Fov": 42
+          },
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "walk",
+              "To": [
+                -2.5,
+                -1.25
+              ],
+              "Time": 1.4
+            },
+            {
+              "At": 1.5,
+              "Actor": "lou",
+              "Do": "face",
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "At": 1.7,
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "cut_hair"
+            },
+            {
+              "At": 0.4,
+              "Actor": "xavier",
+              "Do": "walk",
+              "To": [
+                -2.2,
+                2.95
+              ],
+              "Time": 1.0
+            },
+            {
+              "At": 1.5,
+              "Actor": "xavier",
+              "Do": "face",
+              "Face": [
+                -2.2,
+                0
+              ]
+            },
+            {
+              "At": 1.6,
+              "Actor": "xavier",
+              "Do": "sit"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "Sit down, let me finish this boy's head. Darius been asking about you all week. Somebody must have told him you was coming, 'cause he been by here three times today.",
+              "Expression": "back to the joke",
+              "Vo": "vo.act1.m01.lou.023"
+            }
+          ]
+        }
+      ],
+      "Stage": [
+        {
+          "Npc": "npc.lou",
+          "Location": "location.southside.barbershop",
+          "At": [
+            -2.5,
+            -1.25
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "cs.act1.m02_reunion",
+      "Title": "Old Friends",
+      "Mission": "mission.act1.old_friends",
+      "Scene": "2.1",
+      "Origin": "location.southside.barbershop",
+      "Trigger": {
+        "MissionActive": "mission.act1.old_friends",
+        "ObjectivesNotDone": [
+          "mission.act1.old_friends/meet_darius"
+        ],
+        "AtLocations": [
+          "location.southside.barbershop"
+        ]
+      },
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "lou",
+          "Character": "npc.lou"
+        },
+        {
+          "Id": "lilman",
+          "Name": "Lil Man",
+          "Color": "#f4a261",
+          "Kind": "child"
+        },
+        {
+          "Id": "darius",
+          "Character": "npc.darius"
+        },
+        {
+          "Id": "nia",
+          "Character": "npc.nia"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "2.1-0",
+          "Camera": {
+            "From": [
+              2.6,
+              1.6,
+              -0.2
+            ],
+            "LookAt": [
+              -2.0,
+              1.2,
+              0.6
+            ],
+            "Fov": 48
+          },
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "place",
+              "To": [
+                -2.5,
+                -1.25
+              ],
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "Actor": "lilman",
+              "Do": "place",
+              "To": [
+                -2.5,
+                -2.2
+              ],
+              "Face": [
+                -2.5,
+                -4
+              ]
+            },
+            {
+              "Actor": "lilman",
+              "Do": "sit"
+            },
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                -2.2,
+                2.95
+              ],
+              "Face": [
+                -2.2,
+                0
+              ]
+            },
+            {
+              "Actor": "xavier",
+              "Do": "sit"
+            },
+            {
+              "Actor": "darius",
+              "Do": "place",
+              "To": [
+                0,
+                7.5
+              ]
+            },
+            {
+              "Actor": "darius",
+              "Do": "hide"
+            },
+            {
+              "Actor": "nia",
+              "Do": "place",
+              "To": [
+                0.6,
+                8.0
+              ]
+            },
+            {
+              "Actor": "nia",
+              "Do": "hide"
+            },
+            {
+              "At": 0.3,
+              "Actor": "lilman",
+              "Do": "stand"
+            },
+            {
+              "At": 0.8,
+              "Actor": "lilman",
+              "Do": "walk",
+              "To": [
+                0,
+                2.6
+              ],
+              "Time": 1.8
+            },
+            {
+              "At": 1.0,
+              "Actor": "lou",
+              "Do": "face",
+              "FaceActor": "lilman"
+            },
+            {
+              "At": 2.0,
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "point"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lilman",
+              "Text": "Thanks, Mr. Lou.",
+              "Direction": "hopping down",
+              "Vo": "vo.act1.m02.lilman.001"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "Tell your mama it's twelve dollars, not ten.",
+              "Vo": "vo.act1.m02.lou.001"
+            }
+          ]
+        },
+        {
+          "Id": "2.1a",
+          "LinesAt": 0.6,
+          "Camera": {
+            "From": [
+              0.4,
+              2.2,
+              -3.3
+            ],
+            "LookAt": [
+              0,
+              1.3,
+              3.0
+            ],
+            "Fov": 55
+          },
+          "Music": "radio.upbeat_oldschool",
+          "Sounds": [
+            "sfx.door_burst",
+            "sfx.door_bell"
+          ],
+          "Actions": [
+            {
+              "Actor": "darius",
+              "Do": "show"
+            },
+            {
+              "Actor": "darius",
+              "Do": "place",
+              "To": [
+                0,
+                5.6
+              ],
+              "Face": [
+                0,
+                0
+              ]
+            },
+            {
+              "At": 0.1,
+              "Actor": "darius",
+              "Do": "run",
+              "To": [
+                0.2,
+                1.6
+              ],
+              "Time": 1.0
+            },
+            {
+              "Actor": "lilman",
+              "Do": "walk",
+              "To": [
+                0.9,
+                2.9
+              ],
+              "Time": 0.4
+            },
+            {
+              "At": 1.2,
+              "Actor": "lilman",
+              "Do": "walk",
+              "To": [
+                0,
+                6.5
+              ],
+              "Time": 1.6
+            },
+            {
+              "At": 2.9,
+              "Actor": "lilman",
+              "Do": "hide"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "darius",
+              "Text": "Where he at? WHERE HE—",
+              "Expression": "joy, full volume",
+              "Vo": "vo.act1.m02.darius.001"
+            }
+          ],
+          "Note": "The door flies open, the bell nearly comes off. Lil Man and Darius nearly collide."
+        },
+        {
+          "Id": "2.1b",
+          "LinesAt": 1.0,
+          "Camera": {
+            "From": [
+              1.4,
+              1.6,
+              0.0
+            ],
+            "LookAtActor": "darius",
+            "Fov": 42
+          },
+          "Actions": [
+            {
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "look_around"
+            },
+            {
+              "At": 0.9,
+              "Actor": "darius",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 1.2,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "point"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "darius",
+              "Text": "Nah. NAH. Somebody pinch me.",
+              "Direction": "sees Xavier",
+              "Vo": "vo.act1.m02.darius.002"
+            }
+          ]
+        },
+        {
+          "Id": "2.1c",
+          "Camera": {
+            "From": [
+              -0.6,
+              1.4,
+              1.2
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 38,
+            "Blend": true
+          },
+          "Actions": [
+            {
+              "At": 0.2,
+              "Actor": "xavier",
+              "Do": "stand"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "xavier",
+              "Text": "D.",
+              "Expression": "delighted",
+              "Vo": "vo.act1.m02.xavier.001"
+            }
+          ]
+        },
+        {
+          "Id": "2.1d",
+          "Camera": {
+            "From": [
+              1.2,
+              1.6,
+              0.6
+            ],
+            "LookAt": [
+              -1.9,
+              1.3,
+              2.6
+            ],
+            "Fov": 46
+          },
+          "Actions": [
+            {
+              "Actor": "darius",
+              "Do": "walk",
+              "To": [
+                -1.5,
+                2.3
+              ],
+              "FaceActor": "xavier",
+              "Time": 0.8
+            },
+            {
+              "Actor": "xavier",
+              "Do": "face",
+              "FaceActor": "darius"
+            },
+            {
+              "At": 1.0,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "dap"
+            },
+            {
+              "At": 1.0,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "dap"
+            },
+            {
+              "At": 3.2,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "hug_lift"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "darius",
+              "Text": "\"D.\" He said \"D\" like he saw me yesterday.",
+              "Vo": "vo.act1.m02.darius.003"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "X! Look at you! You look rich. You rich? Tell me you rich.",
+              "Vo": "vo.act1.m02.darius.004"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "I'm not rich.",
+              "Vo": "vo.act1.m02.xavier.002"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "You smell rich.",
+              "Vo": "vo.act1.m02.darius.005"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "That's my aftershave. He been in here ten minutes.",
+              "Expression": "amused by everybody",
+              "Vo": "vo.act1.m02.lou.002"
+            }
+          ],
+          "Note": "Two-hand dap that turns into a bear hug that lifts Xavier off the floor."
+        },
+        {
+          "Id": "2.1e",
+          "LinesAt": 1.4,
+          "Camera": {
+            "From": [
+              -2.9,
+              1.75,
+              -1.7
+            ],
+            "LookAt": [
+              0.1,
+              1.5,
+              3.4
+            ],
+            "Fov": 42
+          },
+          "Music": "radio.dip",
+          "Sounds": [
+            "sfx.door_bell"
+          ],
+          "Actions": [
+            {
+              "Actor": "nia",
+              "Do": "show"
+            },
+            {
+              "Actor": "nia",
+              "Do": "place",
+              "To": [
+                0,
+                5.4
+              ],
+              "Face": [
+                0,
+                0
+              ]
+            },
+            {
+              "Actor": "nia",
+              "Do": "walk",
+              "To": [
+                0.1,
+                3.4
+              ],
+              "Time": 1.2
+            },
+            {
+              "At": 1.3,
+              "Actor": "nia",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 1.9,
+              "Actor": "nia",
+              "Do": "gesture",
+              "Gesture": "set_down"
+            },
+            {
+              "At": 2.6,
+              "Actor": "nia",
+              "Do": "gesture",
+              "Gesture": "cross_arms"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "nia",
+              "Text": "So it's true.",
+              "Expression": "controlled anger that is mostly hurt",
+              "Vo": "vo.act1.m02.nia.001"
+            }
+          ],
+          "Note": "Over Lou's shoulder: Nia in the doorway with a box of flyers. She stops dead, sets the box on the bench, arms folded."
+        },
+        {
+          "Id": "2.1f",
+          "Camera": {
+            "From": [
+              -0.4,
+              1.6,
+              1.8
+            ],
+            "LookAtActor": "nia",
+            "Fov": 38
+          },
+          "Actions": [
+            {
+              "At": 6.5,
+              "Actor": "nia",
+              "Do": "face",
+              "FaceActor": "lou"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "xavier",
+              "Text": "Nia.",
+              "Vo": "vo.act1.m02.xavier.003"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "Six years, Xavier. Not a call. Not a text. Not a \"hey, I'm alive.\"",
+              "Vo": "vo.act1.m02.nia.002"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "I—",
+              "Vo": "vo.act1.m02.xavier.004"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "Don't. I'm working.",
+              "Vo": "vo.act1.m02.nia.003"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "Can I leave these? Back-to-School Jam tomorrow at Magnolia Courts. Free cuts, free backpacks, food, a 3-on-3. And nobody acting stupid.",
+              "Direction": "to Lou",
+              "Vo": "vo.act1.m02.nia.004"
+            }
+          ]
+        },
+        {
+          "Id": "2.1g",
+          "Duration": 2.0,
+          "Camera": {
+            "From": [
+              -1.0,
+              1.4,
+              1.6
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 35
+          },
+          "Actions": [
+            {
+              "At": 0.3,
+              "Actor": "xavier",
+              "Do": "sit"
+            }
+          ],
+          "Lines": [],
+          "Note": "Single on Xavier, caught. He sits back down slowly: ashamed in front of Nia."
+        },
+        {
+          "Id": "2.1h",
+          "Camera": {
+            "From": [
+              0.6,
+              2.4,
+              -3.0
+            ],
+            "To": [
+              0.4,
+              2.1,
+              -2.2
+            ],
+            "LookAt": [
+              0,
+              1.2,
+              1.8
+            ],
+            "Fov": 50
+          },
+          "Actions": [
+            {
+              "Actor": "darius",
+              "Do": "walk",
+              "To": [
+                3.5,
+                0.6
+              ],
+              "Time": 1.2
+            },
+            {
+              "At": 1.3,
+              "Actor": "darius",
+              "Do": "face",
+              "Face": [
+                0,
+                0.6
+              ]
+            },
+            {
+              "At": 1.4,
+              "Actor": "darius",
+              "Do": "sit"
+            },
+            {
+              "At": 0.5,
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "sweep"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "Nobody acting stupid on Southside? Baby, you gonna need more than flyers.",
+              "Vo": "vo.act1.m02.lou.003"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "Malik came in here asking for envelopes tonight. I sent him home to his mama.",
+              "RequireFlags": [
+                "act1.m01.let_lou_handle_it"
+              ],
+              "Vo": "vo.act1.m02.lou.004"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "To his MAMA?",
+              "Direction": "cackling",
+              "RequireFlags": [
+                "act1.m01.let_lou_handle_it"
+              ],
+              "Vo": "vo.act1.m02.darius.006"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "Wait. Malik was just in here? And you... X, you been back an hour!",
+              "RequireFlags": [
+                "act1.m01.stood_up_to_malik"
+              ],
+              "Vo": "vo.act1.m02.darius.007"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "And this one paid him.",
+              "RequireFlags": [
+                "act1.m01.paid_malik"
+              ],
+              "Vo": "vo.act1.m02.lou.005"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "You PAID Malik?",
+              "RequireFlags": [
+                "act1.m01.paid_malik"
+              ],
+              "Vo": "vo.act1.m02.darius.008"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "Forty dollars.",
+              "RequireFlags": [
+                "act1.m01.paid_malik"
+              ],
+              "Vo": "vo.act1.m02.xavier.005"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "That's worse!",
+              "RequireFlags": [
+                "act1.m01.paid_malik"
+              ],
+              "Vo": "vo.act1.m02.darius.009"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "You picked a hell of a time to come back.",
+              "Direction": "to Xavier",
+              "Vo": "vo.act1.m02.darius.010"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "What happened?",
+              "Vo": "vo.act1.m02.xavier.006"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "Same old stuff. Everybody trying to run something.",
+              "Vo": "vo.act1.m02.darius.011"
+            },
+            {
+              "Speaker": "lou",
+              "Text": "Everybody ain't running nothing. Half these boys don't even own the shoes they standing in.",
+              "Vo": "vo.act1.m02.lou.006"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "Lou, tell him about Goldie.",
+              "Vo": "vo.act1.m02.darius.012"
+            }
+          ],
+          "Note": "Four-shot: Lou at his chair, Darius perched on the counter (Lou slaps his leg; he stays), Nia by the door, Xavier on the bench."
+        },
+        {
+          "Id": "2.1h2",
+          "Camera": {
+            "From": [
+              -0.4,
+              1.7,
+              0.8
+            ],
+            "To": [
+              -1.3,
+              1.65,
+              0.1
+            ],
+            "LookAtActor": "lou",
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "lean"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "Goldie been running Southside long as I can remember. Car wash, the detail shop on Industrial, couple of the corner stores. Mostly he keep folks in line so the police don't have to.",
+              "Direction": "leaning on the broom",
+              "Vo": "vo.act1.m02.lou.007"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "And now everybody want to be under Goldie. Malik walking around saying \"dues\" like he got a badge.",
+              "Vo": "vo.act1.m02.darius.013"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "Malik doesn't work for Goldie.",
+              "Vo": "vo.act1.m02.nia.005"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "That's what I'm saying! Nobody know who work for who no more.",
+              "Vo": "vo.act1.m02.darius.014"
+            }
+          ],
+          "Note": "Slow push in as Lou talks about Goldie."
+        },
+        {
+          "Id": "2.1i",
+          "Camera": {
+            "From": [
+              -1.6,
+              1.7,
+              0.6
+            ],
+            "LookAtActor": "nia",
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "Actor": "nia",
+              "Do": "gesture",
+              "Gesture": "phone"
+            },
+            {
+              "At": 1.4,
+              "Actor": "nia",
+              "Do": "walk",
+              "To": [
+                0,
+                4.3
+              ],
+              "Time": 1.0
+            },
+            {
+              "At": 2.81,
+              "Actor": "nia",
+              "Do": "face",
+              "Face": [
+                0,
+                7
+              ]
+            },
+            {
+              "At": 4.11,
+              "Actor": "nia",
+              "Do": "walk",
+              "To": [
+                1.3,
+                6.3
+              ],
+              "Time": 1.2
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "nia",
+              "Text": "Lou, thank you.",
+              "Direction": "picking up her phone, already leaving",
+              "Vo": "vo.act1.m02.nia.006"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "Welcome back, Xavier.",
+              "Direction": "at the door, without turning",
+              "Expression": "the first thing she says softly",
+              "Vo": "vo.act1.m02.nia.007"
+            }
+          ]
+        },
+        {
+          "Id": "2.1j",
+          "LinesAt": 0.4,
+          "Camera": {
+            "From": [
+              2.4,
+              1.6,
+              1.8
+            ],
+            "LookAtActor": "darius",
+            "Fov": 42
+          },
+          "Actions": [
+            {
+              "Actor": "darius",
+              "Do": "stand"
+            },
+            {
+              "At": 0.2,
+              "Actor": "darius",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 3.4,
+              "Actor": "darius",
+              "Do": "walk",
+              "To": [
+                0.2,
+                4.6
+              ],
+              "Time": 1.2
+            },
+            {
+              "At": 4.7,
+              "Actor": "darius",
+              "Do": "hide"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "darius",
+              "Text": "Courts, X. I'll meet you there. I got the ball in the car.",
+              "Direction": "hopping off the counter",
+              "Vo": "vo.act1.m02.darius.015"
+            }
+          ]
+        }
+      ],
+      "Stage": [
+        {
+          "Npc": "npc.nia",
+          "Location": "location.southside.barbershop",
+          "At": [
+            1.3,
+            6.3
+          ]
+        },
+        {
+          "Npc": "npc.darius",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            -7.6,
+            0.4
+          ]
+        },
+        {
+          "Npc": "npc.lou",
+          "Location": "location.southside.barbershop",
+          "At": [
+            -2.5,
+            -1.25
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "cs.act1.m02_courts",
+      "Title": "For Magnolia",
+      "Mission": "mission.act1.old_friends",
+      "Scene": "2.2",
+      "Origin": "location.southside.basketball_courts",
+      "Trigger": {
+        "MissionActive": "mission.act1.old_friends",
+        "ObjectivesDone": [
+          "mission.act1.old_friends/meet_darius"
+        ],
+        "ObjectivesNotDone": [
+          "mission.act1.old_friends/visit_courts"
+        ],
+        "AtLocations": [
+          "location.southside.basketball_courts"
+        ]
+      },
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "darius",
+          "Character": "npc.darius"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "2.2a",
+          "Duration": 4.4,
+          "Camera": {
+            "From": [
+              -14.8,
+              2.6,
+              -3.0
+            ],
+            "LookAt": [
+              -6,
+              1.2,
+              3
+            ],
+            "Fov": 50
+          },
+          "Sounds": [
+            "sfx.ball_bounce",
+            "sfx.chain_net"
+          ],
+          "Actions": [
+            {
+              "Actor": "darius",
+              "Do": "place",
+              "To": [
+                -7.6,
+                0.4
+              ],
+              "Face": [
+                -12.2,
+                0
+              ]
+            },
+            {
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "dribble"
+            },
+            {
+              "At": 2.2,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "shoot"
+            },
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                -3.0,
+                9.6
+              ],
+              "Face": [
+                -6.3,
+                1.8
+              ]
+            },
+            {
+              "At": 0.3,
+              "Actor": "xavier",
+              "Do": "walk",
+              "To": [
+                -6.0,
+                2.2
+              ],
+              "Time": 4.0
+            }
+          ],
+          "Lines": [],
+          "Note": "Dusk. Darius shooting alone; Xavier walks in from the sideline."
+        },
+        {
+          "Id": "2.2b",
+          "Camera": {
+            "From": [
+              -9.6,
+              1.55,
+              3.2
+            ],
+            "LookAtActor": "darius",
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "shoot"
+            },
+            {
+              "At": 1.6,
+              "Actor": "darius",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 4.4,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "pass"
+            },
+            {
+              "At": 4.7,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "catch"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "darius",
+              "Text": "That's the wind.",
+              "Direction": "missing",
+              "Vo": "vo.act1.m02.darius.016"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "It's August. There's no wind.",
+              "Vo": "vo.act1.m02.xavier.007"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "It's Southside wind. You been gone, you forgot.",
+              "Vo": "vo.act1.m02.darius.017"
+            }
+          ]
+        },
+        {
+          "Id": "2.2c",
+          "Camera": {
+            "From": [
+              -6.6,
+              2.7,
+              9.6
+            ],
+            "LookAt": [
+              -6.8,
+              1.2,
+              1.1
+            ],
+            "Fov": 45
+          },
+          "Actions": [
+            {
+              "At": 1.0,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "spin_ball"
+            },
+            {
+              "At": 14.0,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "point"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "darius",
+              "Text": "So what you doing back for real? Don't give me the grandma speech. I already know she called you. She called me too.",
+              "Vo": "vo.act1.m02.darius.018"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "She called you?",
+              "Vo": "vo.act1.m02.xavier.008"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "Asked if you was eating. I said how would I know, he don't call nobody.",
+              "Vo": "vo.act1.m02.darius.019"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "She was worried, X.",
+              "Expression": "a real flash of worry",
+              "Vo": "vo.act1.m02.darius.020"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "About me?",
+              "Vo": "vo.act1.m02.xavier.009"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "About everybody. Malik's brother got locked up last year. Since then Malik been... I don't know. Loud. Mad at everybody who got something.",
+              "Direction": "he gestures at the block",
+              "Vo": "vo.act1.m02.darius.021"
+            }
+          ],
+          "Note": "Two-shot from the bleachers, passing the ball while they talk."
+        },
+        {
+          "Id": "2.2c2",
+          "Camera": {
+            "From": [
+              -3.5,
+              1.6,
+              -1.5
+            ],
+            "LookAt": [
+              -7.2,
+              1.3,
+              1.3
+            ],
+            "Fov": 42
+          },
+          "Actions": [
+            {
+              "At": 6.0,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "laugh"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "xavier",
+              "Text": "And you?",
+              "Vo": "vo.act1.m02.xavier.010"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "Me? I'm GOOD. I'm in sneakers now. Resale. Legit. Mostly legit. I got a guy.",
+              "Expression": "jokes as armor",
+              "Vo": "vo.act1.m02.darius.022"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "You always got a guy.",
+              "Vo": "vo.act1.m02.xavier.011"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "And I'm always right about the guy! ...Sometimes.",
+              "Vo": "vo.act1.m02.darius.023"
+            }
+          ]
+        },
+        {
+          "Id": "2.2d",
+          "Duration": 5.5,
+          "LinesAt": 2.6,
+          "Camera": {
+            "From": [
+              -9.5,
+              1.4,
+              4.6
+            ],
+            "LookAt": [
+              -13.5,
+              2.5,
+              8.5
+            ],
+            "LookAtEnd": [
+              -13.5,
+              7.6,
+              8.5
+            ],
+            "Fov": 42
+          },
+          "Music": "mus.southside_theme_low",
+          "Sounds": [
+            "sfx.light_hum"
+          ],
+          "Actions": [
+            {
+              "At": 0.5,
+              "Actor": "xavier",
+              "Do": "walk",
+              "To": [
+                -12.4,
+                7.0
+              ],
+              "Time": 3.0
+            },
+            {
+              "At": 3.6,
+              "Actor": "xavier",
+              "Do": "face",
+              "Face": [
+                -13.5,
+                8.5
+              ]
+            },
+            {
+              "At": 0.8,
+              "Actor": "darius",
+              "Do": "walk",
+              "To": [
+                -11.0,
+                6.0
+              ],
+              "Time": 3.0
+            },
+            {
+              "At": 3.9,
+              "Actor": "darius",
+              "Do": "face",
+              "FaceActor": "xavier"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "darius",
+              "Text": "Your brother did that. Paid for all of it. Didn't even come to the ribbon thing.",
+              "Vo": "vo.act1.m02.darius.024"
+            }
+          ],
+          "Note": "The lights flicker on, pole by pole (lighting not in the graybox); the camera tilts up the last pole to the plaque."
+        },
+        {
+          "Id": "2.2d2",
+          "Duration": 2.6,
+          "Camera": {
+            "From": [
+              -13.0,
+              2.0,
+              7.6
+            ],
+            "LookAt": [
+              -13.5,
+              2.0,
+              8.5
+            ],
+            "Fov": 30
+          },
+          "Insert": "LIGHTS DONATED BY MARCUS HAYES\nFOR MAGNOLIA",
+          "Actions": [],
+          "Lines": []
+        },
+        {
+          "Id": "2.2e",
+          "Camera": {
+            "From": [
+              -11.7,
+              1.75,
+              6.0
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 32
+          },
+          "Actions": [],
+          "Lines": [
+            {
+              "Speaker": "xavier",
+              "Text": "\"For Magnolia.\"",
+              "Direction": "reading the plaque",
+              "Expression": "pride, and a little resentment that Marcus is everywhere without being anywhere",
+              "Vo": "vo.act1.m02.xavier.012"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "He'll do anything for this block. Except come to it.",
+              "Vo": "vo.act1.m02.darius.025"
+            }
+          ]
+        }
+      ],
+      "Stage": [
+        {
+          "Npc": "npc.darius",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            -11.0,
+            6.0
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "cs.act1.m02_goodnight",
+      "Title": "Tomorrow",
+      "Mission": "mission.act1.old_friends",
+      "Scene": "2.3",
+      "Origin": "location.southside.basketball_courts",
+      "Trigger": {
+        "MissionActive": "mission.act1.old_friends",
+        "ObjectivesDone": [
+          "mission.act1.old_friends/meet_darius",
+          "mission.act1.old_friends/talk_lou",
+          "mission.act1.old_friends/learn_neighborhood",
+          "mission.act1.old_friends/meet_nia",
+          "mission.act1.old_friends/visit_courts"
+        ],
+        "ObjectivesNotDone": [
+          "mission.act1.old_friends/goodnight"
+        ],
+        "AtLocations": [
+          "location.southside.basketball_courts"
+        ],
+        "FreeSeconds": 25
+      },
+      "TimeAtLeast": [
+        20,
+        0
+      ],
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "darius",
+          "Character": "npc.darius"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "2.3a",
+          "Camera": {
+            "From": [
+              2.2,
+              3.4,
+              -5.5
+            ],
+            "LookAt": [
+              -5.6,
+              1.2,
+              1.8
+            ],
+            "Fov": 45
+          },
+          "Actions": [
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                -5.0,
+                1.0
+              ],
+              "FaceActor": "darius"
+            },
+            {
+              "Actor": "darius",
+              "Do": "place",
+              "To": [
+                -6.5,
+                2.5
+              ],
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 0.4,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "spin_ball"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "darius",
+              "Text": "Tomorrow. Nia's thing. 3-on-3, two o'clock. I need you, my last teammate pulled a hamstring getting out of his car.",
+              "Vo": "vo.act1.m02.darius.026"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "Getting out of his car.",
+              "Vo": "vo.act1.m02.xavier.013"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "He's forty.",
+              "Vo": "vo.act1.m02.darius.027"
+            }
+          ],
+          "Note": "Both small under the lights. The ball falls off his finger; he picks it up."
+        },
+        {
+          "Id": "2.3b",
+          "Duration": 6.4,
+          "LinesAt": 0.8,
+          "Camera": {
+            "From": [
+              -5.2,
+              1.6,
+              0.2
+            ],
+            "LookAtActor": "darius",
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "At": 0.3,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "point"
+            },
+            {
+              "At": 0.6,
+              "Actor": "darius",
+              "Do": "walk",
+              "To": [
+                -7.5,
+                10.5
+              ],
+              "FaceActor": "xavier",
+              "Time": 5.4
+            },
+            {
+              "At": 6.2,
+              "Actor": "darius",
+              "Do": "hide"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "darius",
+              "Text": "And X? Wear something that ain't from 2019.",
+              "Vo": "vo.act1.m02.darius.028"
+            }
+          ],
+          "Note": "Darius walking backwards toward his car, still talking."
+        },
+        {
+          "Id": "2.3c",
+          "Duration": 4.2,
+          "Camera": {
+            "From": [
+              -2,
+              8.5,
+              -9
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 40
+          },
+          "FadeOut": true,
+          "Music": "mus.southside_theme_resolve",
+          "Sounds": [
+            "sfx.swish"
+          ],
+          "Actions": [
+            {
+              "At": 1.0,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "shoot"
+            }
+          ],
+          "Lines": [],
+          "Note": "Xavier alone under the lights. He shoots. Swish. Nobody sees. The first unguarded smile of the game."
+        }
+      ],
+      "Stage": [
+        {
+          "Npc": "npc.darius",
+          "Location": "location.southside.restaurant"
+        }
+      ]
+    },
+    {
+      "Id": "cs.act1.m03_morning",
+      "Title": "The Next Day",
+      "Mission": "mission.act1.first_impressions",
+      "Scene": "3.1",
+      "Origin": "location.southside.grandma_house",
+      "Trigger": {
+        "MissionActive": "mission.act1.first_impressions",
+        "ObjectivesDone": [
+          "mission.act1.first_impressions/rest"
+        ],
+        "ObjectivesNotDone": [
+          "mission.act1.first_impressions/go_jam"
+        ]
+      },
+      "TimeAtLeast": [
+        13,
+        40
+      ],
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "grandma",
+          "Character": "npc.grandma"
+        },
+        {
+          "Id": "cooler",
+          "Name": "Cooler",
+          "Color": "#2a6fdb",
+          "Kind": "prop",
+          "Size": [
+            0.7,
+            0.5,
+            0.45
+          ]
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "3.1a",
+          "Duration": 2.6,
+          "Camera": {
+            "From": [
+              0,
+              1.7,
+              -14
+            ],
+            "LookAt": [
+              0,
+              1.6,
+              -6.4
+            ],
+            "Fov": 40
+          },
+          "Black": true,
+          "Title": "THE NEXT DAY",
+          "Sounds": [
+            "amb.morning_birds",
+            "sfx.lawnmower_far",
+            "sfx.dj_soundcheck_far"
+          ],
+          "Actions": [],
+          "Lines": []
+        },
+        {
+          "Id": "3.1b",
+          "Duration": 3.6,
+          "Camera": {
+            "From": [
+              0,
+              1.7,
+              -14
+            ],
+            "LookAt": [
+              0,
+              1.6,
+              -6.4
+            ],
+            "Fov": 40
+          },
+          "FadeIn": true,
+          "Actions": [
+            {
+              "Actor": "grandma",
+              "Do": "place",
+              "To": [
+                0.9,
+                -7.5
+              ],
+              "Face": [
+                0,
+                -12
+              ]
+            },
+            {
+              "Actor": "cooler",
+              "Do": "place",
+              "To": [
+                1.6,
+                -7.5
+              ]
+            },
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                0,
+                -5.1
+              ],
+              "Face": [
+                0,
+                -10
+              ]
+            },
+            {
+              "At": 0.5,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "stretch"
+            },
+            {
+              "At": 1.8,
+              "Actor": "xavier",
+              "Do": "walk",
+              "To": [
+                0.2,
+                -6.7
+              ],
+              "Time": 1.0
+            },
+            {
+              "At": 2.6,
+              "Actor": "grandma",
+              "Do": "face",
+              "FaceActor": "xavier"
+            }
+          ],
+          "Lines": [],
+          "Note": "Grandma on the top step with a big cooler; Xavier in the doorway, rested, in a fresh shirt."
+        },
+        {
+          "Id": "3.1c",
+          "Camera": {
+            "From": [
+              3.4,
+              1.6,
+              -9.2
+            ],
+            "LookAt": [
+              0.6,
+              1.3,
+              -7.0
+            ],
+            "Fov": 42
+          },
+          "Actions": [
+            {
+              "At": 1.0,
+              "Actor": "grandma",
+              "Do": "gesture",
+              "Gesture": "point"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "grandma",
+              "Text": "Nia came by this morning. Said you promised her.",
+              "Expression": "teasing, sure of herself",
+              "RequireFlags": [
+                "act1.nia.promised_jam"
+              ],
+              "Vo": "vo.act1.m03.grandma.001"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "I did.",
+              "RequireFlags": [
+                "act1.nia.promised_jam"
+              ],
+              "Vo": "vo.act1.m03.xavier.001"
+            },
+            {
+              "Speaker": "grandma",
+              "Text": "Mm-hm. I told her I'd believe it when I see it.",
+              "RequireFlags": [
+                "act1.nia.promised_jam"
+              ],
+              "Vo": "vo.act1.m03.grandma.002"
+            },
+            {
+              "Speaker": "grandma",
+              "Text": "Nia came by this morning. Asked if you was coming. I said he'll be there.",
+              "Expression": "teasing, sure of herself",
+              "ForbidFlags": [
+                "act1.nia.promised_jam"
+              ],
+              "Vo": "vo.act1.m03.grandma.003"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "I said \"we'll see.\"",
+              "Expression": "caught, amused",
+              "ForbidFlags": [
+                "act1.nia.promised_jam"
+              ],
+              "Vo": "vo.act1.m03.xavier.002"
+            },
+            {
+              "Speaker": "grandma",
+              "Text": "You said yes. You just said it the coward way.",
+              "ForbidFlags": [
+                "act1.nia.promised_jam"
+              ],
+              "Vo": "vo.act1.m03.grandma.004"
+            },
+            {
+              "Speaker": "grandma",
+              "Text": "Sweet tea. For her tent. Don't drink it all walking down there.",
+              "Direction": "pats the cooler lid twice",
+              "Vo": "vo.act1.m03.grandma.005"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "You coming?",
+              "Vo": "vo.act1.m03.xavier.003"
+            }
+          ]
+        },
+        {
+          "Id": "3.1d",
+          "Camera": {
+            "From": [
+              1.6,
+              1.62,
+              -9.0
+            ],
+            "LookAtActor": "grandma",
+            "Fov": 32
+          },
+          "Actions": [
+            {
+              "At": 2.6,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "lift"
+            },
+            {
+              "At": 2.9,
+              "Actor": "xavier",
+              "Do": "carry",
+              "FaceActor": "cooler"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "grandma",
+              "Text": "Bernice and me going to sit in the shade and judge everybody. Go on.",
+              "Vo": "vo.act1.m03.grandma.006"
+            }
+          ],
+          "Note": "Xavier lifts the cooler: it's heavy, a small stagger."
+        }
+      ],
+      "Stage": [
+        {
+          "Npc": "npc.grandma",
+          "Location": "location.southside.grandma_house",
+          "At": [
+            0.9,
+            -7.5
+          ]
+        }
+      ],
+      "PlayerHolds": "cooler"
+    },
+    {
+      "Id": "cs.act1.m03_jam",
+      "Title": "The Jam",
+      "Mission": "mission.act1.first_impressions",
+      "Scene": "3.2",
+      "Origin": "location.southside.basketball_courts",
+      "Trigger": {
+        "MissionActive": "mission.act1.first_impressions",
+        "ObjectivesDone": [
+          "mission.act1.first_impressions/rest"
+        ],
+        "ObjectivesNotDone": [
+          "mission.act1.first_impressions/go_jam"
+        ],
+        "RequireFlags": [
+          "cutscene.cs.act1.m03_morning.seen"
+        ],
+        "AtLocations": [
+          "location.southside.basketball_courts"
+        ]
+      },
+      "TimeAtLeast": [
+        14,
+        5
+      ],
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "nia",
+          "Character": "npc.nia"
+        },
+        {
+          "Id": "darius",
+          "Character": "npc.darius"
+        },
+        {
+          "Id": "lou",
+          "Character": "npc.lou"
+        },
+        {
+          "Id": "grandma",
+          "Character": "npc.grandma"
+        },
+        {
+          "Id": "tate",
+          "Character": "npc.tate"
+        },
+        {
+          "Id": "teen",
+          "Name": "Teammate",
+          "Color": "#90be6d"
+        },
+        {
+          "Id": "kid",
+          "Name": "Kid in Lou's chair",
+          "Color": "#f4a261",
+          "Kind": "child"
+        },
+        {
+          "Id": "cooler",
+          "Name": "Cooler",
+          "Color": "#2a6fdb",
+          "Kind": "prop",
+          "Size": [
+            0.7,
+            0.5,
+            0.45
+          ]
+        },
+        {
+          "Id": "crowd1",
+          "Name": "Neighbor",
+          "Color": "#8d99ae"
+        },
+        {
+          "Id": "crowd2",
+          "Name": "Neighbor",
+          "Color": "#bc6c25"
+        },
+        {
+          "Id": "crowd3",
+          "Name": "Neighbor",
+          "Color": "#588157"
+        },
+        {
+          "Id": "crowd4",
+          "Name": "Neighbor",
+          "Color": "#6d597a"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "3.2a",
+          "Duration": 5.0,
+          "Camera": {
+            "From": [
+              16,
+              7.5,
+              2.5
+            ],
+            "To": [
+              12,
+              3.4,
+              4.5
+            ],
+            "LookAt": [
+              0,
+              1,
+              6
+            ],
+            "Fov": 50
+          },
+          "Music": "mus.jam_crowdpleaser",
+          "Sounds": [
+            "sfx.grill_sizzle",
+            "amb.kids_playing"
+          ],
+          "Actions": [
+            {
+              "Actor": "nia",
+              "Do": "place",
+              "To": [
+                -8,
+                10.3
+              ],
+              "Face": [
+                -8,
+                0
+              ]
+            },
+            {
+              "Actor": "lou",
+              "Do": "place",
+              "To": [
+                8,
+                10.6
+              ],
+              "Face": [
+                8,
+                0
+              ]
+            },
+            {
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "cut_hair"
+            },
+            {
+              "Actor": "kid",
+              "Do": "place",
+              "To": [
+                8,
+                9.9
+              ],
+              "Face": [
+                8,
+                0
+              ]
+            },
+            {
+              "Actor": "kid",
+              "Do": "sit"
+            },
+            {
+              "Actor": "grandma",
+              "Do": "place",
+              "To": [
+                -15,
+                6
+              ],
+              "Face": [
+                -5,
+                0
+              ]
+            },
+            {
+              "Actor": "grandma",
+              "Do": "sit"
+            },
+            {
+              "Actor": "tate",
+              "Do": "place",
+              "To": [
+                -13.8,
+                6.2
+              ],
+              "Face": [
+                -5,
+                0
+              ]
+            },
+            {
+              "Actor": "tate",
+              "Do": "sit"
+            },
+            {
+              "Actor": "darius",
+              "Do": "place",
+              "To": [
+                0.2,
+                0
+              ],
+              "Face": [
+                0,
+                6
+              ]
+            },
+            {
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "dribble"
+            },
+            {
+              "Actor": "teen",
+              "Do": "place",
+              "To": [
+                1.4,
+                -0.8
+              ],
+              "FaceActor": "darius"
+            },
+            {
+              "Actor": "crowd1",
+              "Do": "place",
+              "To": [
+                -4,
+                7.2
+              ],
+              "Face": [
+                0,
+                0
+              ]
+            },
+            {
+              "Actor": "crowd2",
+              "Do": "place",
+              "To": [
+                3,
+                7.6
+              ],
+              "Face": [
+                0,
+                0
+              ]
+            },
+            {
+              "Actor": "crowd3",
+              "Do": "place",
+              "To": [
+                11.8,
+                4.2
+              ],
+              "Face": [
+                0,
+                0
+              ]
+            },
+            {
+              "Actor": "crowd4",
+              "Do": "place",
+              "To": [
+                -10.8,
+                -6.5
+              ],
+              "Face": [
+                0,
+                0
+              ]
+            },
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                6,
+                -11
+              ],
+              "Face": [
+                0,
+                10
+              ]
+            },
+            {
+              "Actor": "cooler",
+              "Do": "place",
+              "To": [
+                6,
+                -11
+              ]
+            },
+            {
+              "Actor": "xavier",
+              "Do": "carry",
+              "FaceActor": "cooler"
+            }
+          ],
+          "Lines": [],
+          "Note": "A crane down from the DJ's speaker stack onto the crowd. Tents for backpacks, food and Lou's free cuts; two hundred people (a handful in the graybox)."
+        },
+        {
+          "Id": "3.2b",
+          "Duration": 6.8,
+          "Camera": {
+            "From": [
+              6.5,
+              1.75,
+              -13
+            ],
+            "To": [
+              -5.5,
+              1.75,
+              5.2
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 45,
+            "Handheld": true
+          },
+          "Actions": [
+            {
+              "Actor": "xavier",
+              "Do": "walk",
+              "To": [
+                -6.4,
+                8.0
+              ],
+              "Time": 6.5
+            },
+            {
+              "At": 2.0,
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "wave"
+            },
+            {
+              "At": 1.0,
+              "Actor": "grandma",
+              "Do": "gesture",
+              "Gesture": "fan"
+            },
+            {
+              "At": 1.2,
+              "Actor": "tate",
+              "Do": "gesture",
+              "Gesture": "fan"
+            },
+            {
+              "At": 4.6,
+              "Actor": "grandma",
+              "Do": "gesture",
+              "Gesture": "wave"
+            },
+            {
+              "At": 4.8,
+              "Actor": "tate",
+              "Do": "gesture",
+              "Gesture": "wave"
+            },
+            {
+              "At": 1.0,
+              "Actor": "crowd4",
+              "Do": "run",
+              "To": [
+                4,
+                -4
+              ],
+              "Time": 3.0
+            }
+          ],
+          "Lines": [],
+          "Note": "Steadicam at shoulder height through the crowd: Lou waves a comb, Grandma and Ms. Tate pointedly don't wave (then do)."
+        },
+        {
+          "Id": "3.2c",
+          "Camera": {
+            "From": [
+              -7.0,
+              1.6,
+              7.4
+            ],
+            "LookAtActor": "nia",
+            "Fov": 38
+          },
+          "Actions": [
+            {
+              "Actor": "nia",
+              "Do": "gesture",
+              "Gesture": "phone"
+            },
+            {
+              "At": 3.4,
+              "Actor": "nia",
+              "Do": "face",
+              "FaceActor": "xavier"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "nia",
+              "Text": "—I need another case of water at the food tent, please—",
+              "Direction": "into the headset",
+              "Expression": "busy",
+              "Vo": "vo.act1.m03.nia.001"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "Is that Ruth's sweet tea?",
+              "Direction": "sees the cooler before she sees him",
+              "Vo": "vo.act1.m03.nia.002"
+            }
+          ]
+        },
+        {
+          "Id": "3.2d",
+          "Camera": {
+            "From": [
+              -8.6,
+              1.75,
+              11.3
+            ],
+            "LookAt": [
+              -6.6,
+              1.4,
+              8.1
+            ],
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "At": 6.3,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "hand_over"
+            },
+            {
+              "At": 6.6,
+              "Actor": "xavier",
+              "Do": "drop"
+            },
+            {
+              "At": 6.7,
+              "Actor": "cooler",
+              "Do": "place",
+              "To": [
+                -8.4,
+                9.7
+              ]
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "xavier",
+              "Text": "She said don't drink it walking down here.",
+              "Vo": "vo.act1.m03.xavier.004"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "Did you?",
+              "Vo": "vo.act1.m03.nia.003"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "A little.",
+              "Vo": "vo.act1.m03.xavier.005"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "You came.",
+              "Direction": "taking it; the corner of her mouth moves",
+              "Expression": "a little warmer than last night",
+              "ForbidFlags": [
+                "act1.nia.promised_jam"
+              ],
+              "Vo": "vo.act1.m03.nia.004"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "You came. Grab that box: backpacks for the second graders, blue ones.",
+              "Direction": "taking it",
+              "Expression": "a little warmer than last night",
+              "RequireFlags": [
+                "act1.nia.promised_jam"
+              ],
+              "Vo": "vo.act1.m03.nia.005"
+            }
+          ]
+        },
+        {
+          "Id": "3.2e",
+          "Camera": {
+            "From": [
+              -3.4,
+              1.6,
+              4.0
+            ],
+            "LookAtActor": "darius",
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "wave_arms"
+            },
+            {
+              "At": 0.8,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "jump"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "darius",
+              "Text": "X! X! We need a third! Nia, release him!",
+              "Direction": "from the court",
+              "Vo": "vo.act1.m03.darius.001"
+            }
+          ]
+        },
+        {
+          "Id": "3.2f",
+          "Camera": {
+            "From": [
+              -5.0,
+              1.6,
+              6.2
+            ],
+            "LookAt": [
+              -7.4,
+              1.45,
+              9.0
+            ],
+            "Fov": 42
+          },
+          "Actions": [],
+          "Lines": [
+            {
+              "Speaker": "nia",
+              "Text": "He's not mine to release.",
+              "Vo": "vo.act1.m03.nia.006"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "Go. Don't break anything.",
+              "Direction": "to Xavier",
+              "Vo": "vo.act1.m03.nia.007"
+            }
+          ]
+        }
+      ],
+      "Stage": [
+        {
+          "Npc": "npc.nia",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            -8,
+            10.3
+          ]
+        },
+        {
+          "Npc": "npc.lou",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            8,
+            10.6
+          ]
+        },
+        {
+          "Npc": "npc.grandma",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            -15,
+            6
+          ]
+        },
+        {
+          "Npc": "npc.tate",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            -13.8,
+            6.2
+          ]
+        },
+        {
+          "Npc": "npc.darius",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            0.2,
+            0
+          ]
+        }
+      ],
+      "PlayerHolds": ""
+    },
+    {
+      "Id": "cs.act1.m03_confrontation",
+      "Title": "The 3-on-3",
+      "Mission": "mission.act1.first_impressions",
+      "Scene": "3.3",
+      "Origin": "location.southside.basketball_courts",
+      "Trigger": {
+        "MissionActive": "mission.act1.first_impressions",
+        "ObjectivesDone": [
+          "mission.act1.first_impressions/join_game"
+        ],
+        "ObjectivesNotDone": [
+          "mission.act1.first_impressions/win_fight"
+        ]
+      },
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "darius",
+          "Character": "npc.darius"
+        },
+        {
+          "Id": "teen",
+          "Name": "Teammate",
+          "Color": "#90be6d"
+        },
+        {
+          "Id": "malik",
+          "Character": "npc.malik"
+        },
+        {
+          "Id": "friend",
+          "Name": "Malik's friend",
+          "Color": "#4a4a4a"
+        },
+        {
+          "Id": "opp1",
+          "Name": "Opponent",
+          "Color": "#577590"
+        },
+        {
+          "Id": "opp2",
+          "Name": "Opponent",
+          "Color": "#277da1"
+        },
+        {
+          "Id": "crowd1",
+          "Name": "Neighbor",
+          "Color": "#8d99ae"
+        },
+        {
+          "Id": "crowd2",
+          "Name": "Neighbor",
+          "Color": "#bc6c25"
+        },
+        {
+          "Id": "crowd3",
+          "Name": "Neighbor",
+          "Color": "#588157"
+        },
+        {
+          "Id": "crowd4",
+          "Name": "Neighbor",
+          "Color": "#6d597a"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "3.3a1",
+          "Duration": 1.5,
+          "Camera": {
+            "From": [
+              9.6,
+              0.7,
+              -2.6
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 40
+          },
+          "Sounds": [
+            "amb.crowd_cheer",
+            "sfx.ball_bounce"
+          ],
+          "Actions": [
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                7.2,
+                0.5
+              ],
+              "Face": [
+                12,
+                0
+              ]
+            },
+            {
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "dribble"
+            },
+            {
+              "At": 0.3,
+              "Actor": "xavier",
+              "Do": "run",
+              "To": [
+                9.6,
+                -0.2
+              ],
+              "Time": 0.9
+            },
+            {
+              "Actor": "darius",
+              "Do": "place",
+              "To": [
+                6.0,
+                -1.8
+              ],
+              "Face": [
+                12,
+                0
+              ]
+            },
+            {
+              "Actor": "teen",
+              "Do": "place",
+              "To": [
+                8.4,
+                2.2
+              ],
+              "Face": [
+                12,
+                0
+              ]
+            },
+            {
+              "Actor": "opp1",
+              "Do": "place",
+              "To": [
+                9.0,
+                -0.4
+              ],
+              "FaceActor": "xavier"
+            },
+            {
+              "Actor": "opp2",
+              "Do": "place",
+              "To": [
+                5.6,
+                1.8
+              ],
+              "FaceActor": "darius"
+            },
+            {
+              "Actor": "crowd1",
+              "Do": "place",
+              "To": [
+                3,
+                -8.5
+              ],
+              "Face": [
+                5,
+                0
+              ]
+            },
+            {
+              "Actor": "crowd2",
+              "Do": "place",
+              "To": [
+                6,
+                -8.8
+              ],
+              "Face": [
+                6,
+                0
+              ]
+            },
+            {
+              "Actor": "crowd3",
+              "Do": "place",
+              "To": [
+                9.5,
+                -8.6
+              ],
+              "Face": [
+                7,
+                0
+              ]
+            },
+            {
+              "Actor": "crowd4",
+              "Do": "place",
+              "To": [
+                12.5,
+                6.5
+              ],
+              "Face": [
+                7,
+                0
+              ]
+            },
+            {
+              "Actor": "malik",
+              "Do": "place",
+              "To": [
+                -1.5,
+                -12.5
+              ],
+              "Face": [
+                6,
+                0
+              ]
+            },
+            {
+              "Actor": "malik",
+              "Do": "hide"
+            },
+            {
+              "Actor": "friend",
+              "Do": "place",
+              "To": [
+                -2.3,
+                -13
+              ],
+              "Face": [
+                6,
+                0
+              ]
+            },
+            {
+              "Actor": "friend",
+              "Do": "hide"
+            }
+          ],
+          "Lines": [],
+          "Note": "Fast cuts of the game: Xavier's crossover."
+        },
+        {
+          "Id": "3.3a2",
+          "Duration": 1.7,
+          "Camera": {
+            "From": [
+              8.8,
+              1.2,
+              3.6
+            ],
+            "LookAtActor": "darius",
+            "Fov": 42
+          },
+          "Actions": [
+            {
+              "Actor": "darius",
+              "Do": "run",
+              "To": [
+                11.4,
+                0.3
+              ],
+              "Time": 0.9
+            },
+            {
+              "At": 0.9,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "shoot"
+            }
+          ],
+          "Lines": [],
+          "Note": "Darius's layup."
+        },
+        {
+          "Id": "3.3a3",
+          "Duration": 1.4,
+          "Camera": {
+            "From": [
+              5.5,
+              1.7,
+              -4.5
+            ],
+            "LookAt": [
+              6.5,
+              1.5,
+              -8.7
+            ],
+            "Fov": 45
+          },
+          "Actions": [
+            {
+              "Actor": "crowd1",
+              "Do": "gesture",
+              "Gesture": "jump"
+            },
+            {
+              "Actor": "crowd2",
+              "Do": "gesture",
+              "Gesture": "wave_arms"
+            },
+            {
+              "At": 0.3,
+              "Actor": "crowd3",
+              "Do": "gesture",
+              "Gesture": "jump"
+            }
+          ],
+          "Lines": [],
+          "Note": "The crowd cheering."
+        },
+        {
+          "Id": "3.3b",
+          "Duration": 4.6,
+          "Camera": {
+            "From": [
+              14.5,
+              2.6,
+              -9.6
+            ],
+            "LookAt": [
+              6,
+              1,
+              -2
+            ],
+            "Fov": 50
+          },
+          "Actions": [
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                7.6,
+                0.4
+              ],
+              "Face": [
+                6.6,
+                -0.6
+              ]
+            },
+            {
+              "Actor": "darius",
+              "Do": "place",
+              "To": [
+                8.6,
+                1.4
+              ],
+              "Face": [
+                6.6,
+                -0.6
+              ]
+            },
+            {
+              "Actor": "teen",
+              "Do": "place",
+              "To": [
+                6.6,
+                -0.6
+              ],
+              "Face": [
+                7.6,
+                0.4
+              ]
+            },
+            {
+              "Actor": "opp1",
+              "Do": "place",
+              "To": [
+                9.4,
+                -1.4
+              ],
+              "Face": [
+                6.6,
+                -0.6
+              ]
+            },
+            {
+              "Actor": "opp2",
+              "Do": "place",
+              "To": [
+                5.2,
+                1.5
+              ],
+              "Face": [
+                6.6,
+                -0.6
+              ]
+            },
+            {
+              "Actor": "teen",
+              "Do": "gesture",
+              "Gesture": "dribble"
+            },
+            {
+              "At": 0.2,
+              "Actor": "malik",
+              "Do": "show"
+            },
+            {
+              "At": 0.4,
+              "Actor": "malik",
+              "Do": "walk",
+              "To": [
+                6.2,
+                -1.6
+              ],
+              "Time": 4.0
+            },
+            {
+              "At": 0.4,
+              "Actor": "friend",
+              "Do": "show"
+            },
+            {
+              "At": 0.6,
+              "Actor": "friend",
+              "Do": "walk",
+              "To": [
+                4.6,
+                -3.2
+              ],
+              "Time": 3.8
+            }
+          ],
+          "Lines": [],
+          "Note": "Wide from the fence: Malik and his friend walk onto the court mid-play."
+        },
+        {
+          "Id": "3.3c",
+          "Camera": {
+            "From": [
+              4.0,
+              1.5,
+              -3.6
+            ],
+            "LookAtActor": "malik",
+            "Fov": 42
+          },
+          "Music": "silence",
+          "Sounds": [
+            "sfx.record_scratch",
+            "amb.crowd_murmur"
+          ],
+          "Actions": [
+            {
+              "At": 0.2,
+              "Actor": "malik",
+              "Do": "gesture",
+              "Gesture": "take_ball"
+            },
+            {
+              "At": 0.9,
+              "Actor": "teen",
+              "Do": "gesture",
+              "Gesture": "stagger"
+            },
+            {
+              "At": 9.22,
+              "Actor": "malik",
+              "Do": "walk",
+              "To": [
+                6.9,
+                -0.2
+              ],
+              "Time": 1.0
+            },
+            {
+              "At": 10.32,
+              "Actor": "malik",
+              "Do": "face",
+              "FaceActor": "xavier"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "malik",
+              "Text": "Y'all playing on my court?",
+              "Direction": "walking on",
+              "Expression": "performing for the crowd",
+              "Vo": "vo.act1.m03.malik.001"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "It's the city's court, Malik. Nia got a permit.",
+              "Vo": "vo.act1.m03.darius.002"
+            },
+            {
+              "Speaker": "malik",
+              "Text": "Nia got a permit.",
+              "Direction": "laughs",
+              "Vo": "vo.act1.m03.malik.002"
+            },
+            {
+              "Speaker": "malik",
+              "Text": "Hollywood back for one day and he already at the kiddie park playing hero.",
+              "Direction": "to Xavier",
+              "Vo": "vo.act1.m03.malik.003"
+            }
+          ],
+          "Note": "Malik palms the ball and bounces it off the teammate's chest. The DJ's record scratches to a stop."
+        },
+        {
+          "Id": "3.3d",
+          "Camera": {
+            "From": [
+              8.3,
+              1.75,
+              1.0
+            ],
+            "LookAtActor": "malik",
+            "Fov": 38
+          },
+          "Actions": [
+            {
+              "At": 6.59,
+              "Actor": "malik",
+              "Do": "face",
+              "Face": [
+                6,
+                -9
+              ]
+            },
+            {
+              "At": 7.19,
+              "Actor": "malik",
+              "Do": "gesture",
+              "Gesture": "point"
+            },
+            {
+              "At": 12.09,
+              "Actor": "malik",
+              "Do": "face",
+              "FaceActor": "xavier"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "xavier",
+              "Text": "It's a back-to-school jam, Malik. Go home.",
+              "Expression": "cold",
+              "Vo": "vo.act1.m03.xavier.006"
+            },
+            {
+              "Speaker": "malik",
+              "Text": "I am home. I never left.",
+              "Expression": "ugly and wounded at once",
+              "Vo": "vo.act1.m03.malik.004"
+            },
+            {
+              "Speaker": "malik",
+              "Text": "Y'all know who this is? This Marcus Hayes' little brother. Left this block like it was on fire, now he back to collect.",
+              "Direction": "louder, to the crowd",
+              "Vo": "vo.act1.m03.malik.005"
+            }
+          ]
+        },
+        {
+          "Id": "3.3e",
+          "Duration": 4.83,
+          "Camera": {
+            "From": [
+              6.0,
+              0.35,
+              2.4
+            ],
+            "LookAtActor": "darius",
+            "Fov": 42
+          },
+          "Sounds": [
+            "sfx.shove",
+            "sfx.body_hits_concrete"
+          ],
+          "Actions": [
+            {
+              "Actor": "darius",
+              "Do": "walk",
+              "To": [
+                7.25,
+                0.1
+              ],
+              "FaceActor": "malik",
+              "Time": 0.8
+            },
+            {
+              "At": 3.13,
+              "Actor": "malik",
+              "Do": "gesture",
+              "Gesture": "shove"
+            },
+            {
+              "At": 3.23,
+              "Actor": "darius",
+              "Do": "run",
+              "To": [
+                7.7,
+                1.2
+              ],
+              "Time": 0.35
+            },
+            {
+              "At": 3.53,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "fall"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "darius",
+              "Text": "Malik, chill, there's kids—",
+              "Direction": "stepping between",
+              "Vo": "vo.act1.m03.darius.003"
+            }
+          ],
+          "Note": "The shove: Darius hits the concrete, low angle."
+        },
+        {
+          "Id": "3.3f",
+          "Duration": 2.4,
+          "Camera": {
+            "From": [
+              6.4,
+              1.7,
+              -3.0
+            ],
+            "LookAt": [
+              6.0,
+              1.6,
+              -8.6
+            ],
+            "Fov": 50
+          },
+          "Actions": [
+            {
+              "Actor": "crowd1",
+              "Do": "gesture",
+              "Gesture": "phone_up"
+            },
+            {
+              "Actor": "crowd2",
+              "Do": "gesture",
+              "Gesture": "phone_up"
+            },
+            {
+              "Actor": "crowd4",
+              "Do": "gesture",
+              "Gesture": "phone_up"
+            },
+            {
+              "At": 0.4,
+              "Actor": "crowd3",
+              "Do": "walk",
+              "To": [
+                13,
+                -10
+              ],
+              "Time": 2.0
+            }
+          ],
+          "Lines": [],
+          "Note": "The crowd: a ring of phones held up; a few people backing away with their kids."
+        },
+        {
+          "Id": "3.3g",
+          "Duration": 2.4,
+          "Camera": {
+            "From": [
+              7.1,
+              1.75,
+              -0.3
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 32
+          },
+          "Music": "drone.tension",
+          "Actions": [
+            {
+              "At": 0.3,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "get_up"
+            }
+          ],
+          "Lines": [],
+          "Note": "Close on Xavier deciding. Darius gets up holding his elbow."
+        }
+      ],
+      "Then": {
+        "Dialogue": "dialogue.act1.m03_fight_start",
+        "DialogueNpc": "npc.malik"
+      },
+      "Stage": [
+        {
+          "Npc": "npc.malik",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            6.9,
+            -0.2
+          ]
+        },
+        {
+          "Npc": "npc.darius",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            7.7,
+            1.6
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "cs.act1.m03_rematch",
+      "Title": "Run It Back",
+      "Mission": "mission.act1.first_impressions",
+      "Scene": "3.3 (after a loss)",
+      "Origin": "location.southside.basketball_courts",
+      "Trigger": {
+        "MissionActive": "mission.act1.first_impressions",
+        "ObjectivesDone": [
+          "mission.act1.first_impressions/join_game"
+        ],
+        "ObjectivesNotDone": [
+          "mission.act1.first_impressions/win_fight"
+        ]
+      },
+      "Repeat": "PerAttempt",
+      "MinAttempt": 2,
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "darius",
+          "Character": "npc.darius"
+        },
+        {
+          "Id": "malik",
+          "Character": "npc.malik"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "R-1",
+          "LinesAt": 0.3,
+          "Camera": {
+            "From": [
+              9.4,
+              1.4,
+              1.8
+            ],
+            "LookAtActor": "xavier",
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                7.4,
+                0.4
+              ],
+              "Face": [
+                6.4,
+                -0.4
+              ]
+            },
+            {
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "lie"
+            },
+            {
+              "At": 1.4,
+              "Actor": "xavier",
+              "Do": "gesture",
+              "Gesture": "get_up"
+            },
+            {
+              "Actor": "darius",
+              "Do": "place",
+              "To": [
+                8.6,
+                1.8
+              ],
+              "FaceActor": "xavier"
+            },
+            {
+              "Actor": "malik",
+              "Do": "place",
+              "To": [
+                6.4,
+                -0.4
+              ],
+              "FaceActor": "xavier"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "darius",
+              "Text": "Get up. Run it back.",
+              "Direction": "from the fence",
+              "Vo": "vo.act1.m03.darius.004"
+            }
+          ]
+        },
+        {
+          "Id": "R-2",
+          "Duration": 1.6,
+          "Camera": {
+            "From": [
+              8.1,
+              1.7,
+              1.2
+            ],
+            "LookAtActor": "malik",
+            "Fov": 38
+          },
+          "Actions": [
+            {
+              "Actor": "malik",
+              "Do": "gesture",
+              "Gesture": "hands_up"
+            }
+          ],
+          "Lines": [],
+          "Note": "Malik squares up."
+        }
+      ],
+      "Then": {
+        "Fight": "fighter.malik",
+        "Venue": "Street"
+      }
+    },
+    {
+      "Id": "cs.act1.m03_post_fight",
+      "Title": "Phones Up",
+      "Mission": "mission.act1.first_impressions",
+      "Scene": "3.3 (after the win)",
+      "Origin": "player",
+      "Trigger": {
+        "MissionActive": "mission.act1.first_impressions",
+        "ObjectivesDone": [
+          "mission.act1.first_impressions/win_fight"
+        ],
+        "ObjectivesNotDone": [
+          "mission.act1.first_impressions/aftermath"
+        ]
+      },
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "malik",
+          "Character": "npc.malik"
+        },
+        {
+          "Id": "crowd1",
+          "Name": "Neighbor",
+          "Color": "#8d99ae"
+        },
+        {
+          "Id": "crowd2",
+          "Name": "Neighbor",
+          "Color": "#bc6c25"
+        },
+        {
+          "Id": "crowd3",
+          "Name": "Neighbor",
+          "Color": "#588157"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "W-1",
+          "Duration": 3.2,
+          "Camera": {
+            "From": [
+              -3.0,
+              2.2,
+              -3.0
+            ],
+            "LookAt": [
+              0.1,
+              0.6,
+              1.2
+            ],
+            "Fov": 50
+          },
+          "Music": "silence",
+          "Actions": [
+            {
+              "Actor": "malik",
+              "Do": "place",
+              "To": [
+                0.2,
+                1.7
+              ],
+              "FaceActor": "xavier"
+            },
+            {
+              "Actor": "malik",
+              "Do": "gesture",
+              "Gesture": "lie"
+            },
+            {
+              "Actor": "crowd1",
+              "Do": "place",
+              "To": [
+                -3.5,
+                4.5
+              ],
+              "FaceActor": "malik"
+            },
+            {
+              "Actor": "crowd2",
+              "Do": "place",
+              "To": [
+                2.8,
+                5.0
+              ],
+              "FaceActor": "malik"
+            },
+            {
+              "Actor": "crowd3",
+              "Do": "place",
+              "To": [
+                4.2,
+                1.0
+              ],
+              "FaceActor": "malik"
+            },
+            {
+              "Actor": "crowd1",
+              "Do": "gesture",
+              "Gesture": "phone_up"
+            },
+            {
+              "Actor": "crowd2",
+              "Do": "gesture",
+              "Gesture": "phone_up"
+            },
+            {
+              "Actor": "crowd3",
+              "Do": "gesture",
+              "Gesture": "phone_up"
+            }
+          ],
+          "Lines": [],
+          "Note": "Malik on the ground, the crowd silent, phones still up."
+        }
+      ],
+      "Then": {
+        "Dialogue": "dialogue.act1.m03_aftermath",
+        "DialogueNpc": "npc.malik"
+      }
+    },
+    {
+      "Id": "cs.act1.m03_aftermath",
+      "Title": "Show's Over",
+      "Mission": "mission.act1.first_impressions",
+      "Scene": "3.4",
+      "Origin": "location.southside.basketball_courts",
+      "Trigger": {
+        "MissionActive": "mission.act1.first_impressions",
+        "ObjectivesDone": [
+          "mission.act1.first_impressions/aftermath"
+        ],
+        "ObjectivesNotDone": [
+          "mission.act1.first_impressions/head_home"
+        ]
+      },
+      "Actors": [
+        {
+          "Id": "xavier",
+          "Character": "player",
+          "Name": "XOmeezie"
+        },
+        {
+          "Id": "darius",
+          "Character": "npc.darius"
+        },
+        {
+          "Id": "nia",
+          "Character": "npc.nia"
+        },
+        {
+          "Id": "lou",
+          "Character": "npc.lou"
+        },
+        {
+          "Id": "grandma",
+          "Character": "npc.grandma"
+        },
+        {
+          "Id": "tate",
+          "Character": "npc.tate"
+        },
+        {
+          "Id": "malik",
+          "Character": "npc.malik"
+        },
+        {
+          "Id": "friend",
+          "Name": "Malik's friend",
+          "Color": "#4a4a4a"
+        },
+        {
+          "Id": "kid",
+          "Name": "Kid in Lou's chair",
+          "Color": "#f4a261",
+          "Kind": "child"
+        },
+        {
+          "Id": "crowd1",
+          "Name": "Neighbor",
+          "Color": "#8d99ae"
+        },
+        {
+          "Id": "crowd2",
+          "Name": "Neighbor",
+          "Color": "#bc6c25"
+        },
+        {
+          "Id": "crowd3",
+          "Name": "Neighbor",
+          "Color": "#588157"
+        },
+        {
+          "Id": "crowd4",
+          "Name": "Neighbor",
+          "Color": "#6d597a"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "3.4a",
+          "Duration": 5.0,
+          "Camera": {
+            "From": [
+              14.0,
+              3.0,
+              -8.5
+            ],
+            "LookAt": [
+              4.5,
+              1.0,
+              -4.5
+            ],
+            "Fov": 52
+          },
+          "Actions": [
+            {
+              "Actor": "nia",
+              "Do": "place",
+              "To": [
+                -8,
+                10.3
+              ],
+              "Face": [
+                -8,
+                0
+              ]
+            },
+            {
+              "Actor": "lou",
+              "Do": "place",
+              "To": [
+                8,
+                10.6
+              ],
+              "Face": [
+                8,
+                0
+              ]
+            },
+            {
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "cut_hair"
+            },
+            {
+              "Actor": "kid",
+              "Do": "place",
+              "To": [
+                8,
+                9.9
+              ],
+              "Face": [
+                8,
+                0
+              ]
+            },
+            {
+              "Actor": "kid",
+              "Do": "sit"
+            },
+            {
+              "Actor": "grandma",
+              "Do": "place",
+              "To": [
+                -15,
+                6
+              ],
+              "Face": [
+                -5,
+                0
+              ]
+            },
+            {
+              "Actor": "grandma",
+              "Do": "sit"
+            },
+            {
+              "Actor": "tate",
+              "Do": "place",
+              "To": [
+                -13.8,
+                6.2
+              ],
+              "Face": [
+                -5,
+                0
+              ]
+            },
+            {
+              "Actor": "tate",
+              "Do": "sit"
+            },
+            {
+              "Actor": "xavier",
+              "Do": "place",
+              "To": [
+                7.4,
+                0.4
+              ],
+              "Face": [
+                6.5,
+                -0.4
+              ]
+            },
+            {
+              "Actor": "darius",
+              "Do": "place",
+              "To": [
+                8.4,
+                1.3
+              ],
+              "FaceActor": "xavier"
+            },
+            {
+              "Actor": "malik",
+              "Do": "place",
+              "To": [
+                6.5,
+                -0.4
+              ],
+              "Face": [
+                -1.5,
+                -12
+              ]
+            },
+            {
+              "Actor": "friend",
+              "Do": "place",
+              "To": [
+                5.0,
+                -3.0
+              ],
+              "Face": [
+                -1.5,
+                -12
+              ]
+            },
+            {
+              "Actor": "crowd1",
+              "Do": "place",
+              "To": [
+                3,
+                -7.5
+              ],
+              "FaceActor": "malik"
+            },
+            {
+              "Actor": "crowd2",
+              "Do": "place",
+              "To": [
+                5.5,
+                -7.8
+              ],
+              "FaceActor": "malik"
+            },
+            {
+              "Actor": "crowd3",
+              "Do": "place",
+              "To": [
+                9.5,
+                -7.4
+              ],
+              "FaceActor": "malik"
+            },
+            {
+              "Actor": "crowd4",
+              "Do": "place",
+              "To": [
+                12,
+                5.5
+              ],
+              "FaceActor": "malik"
+            },
+            {
+              "Actor": "crowd1",
+              "Do": "gesture",
+              "Gesture": "phone_up"
+            },
+            {
+              "Actor": "crowd2",
+              "Do": "gesture",
+              "Gesture": "phone_up"
+            },
+            {
+              "Actor": "crowd3",
+              "Do": "gesture",
+              "Gesture": "phone_up"
+            },
+            {
+              "At": 0.3,
+              "Actor": "malik",
+              "Do": "walk",
+              "To": [
+                -1.5,
+                -12
+              ],
+              "Time": 4.4
+            },
+            {
+              "At": 4.8,
+              "Actor": "malik",
+              "Do": "hide"
+            },
+            {
+              "At": 0.6,
+              "Actor": "friend",
+              "Do": "walk",
+              "To": [
+                -2.3,
+                -12.4
+              ],
+              "Time": 4.0
+            },
+            {
+              "At": 4.7,
+              "Actor": "friend",
+              "Do": "hide"
+            },
+            {
+              "At": 3.5,
+              "Actor": "crowd1",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 3.6,
+              "Actor": "crowd2",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "At": 3.7,
+              "Actor": "crowd3",
+              "Do": "face",
+              "FaceActor": "xavier"
+            }
+          ],
+          "Lines": [],
+          "Note": "Malik and his friend push out through the crowd; phones follow them, then swing back to Xavier."
+        },
+        {
+          "Id": "3.4b",
+          "Camera": {
+            "From": [
+              9.6,
+              1.6,
+              -0.6
+            ],
+            "LookAtActor": "darius",
+            "Fov": 38
+          },
+          "Actions": [
+            {
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "stretch"
+            },
+            {
+              "At": 4.0,
+              "Actor": "darius",
+              "Do": "walk",
+              "To": [
+                7.9,
+                0.9
+              ],
+              "Time": 0.6
+            },
+            {
+              "At": 4.7,
+              "Actor": "darius",
+              "Do": "gesture",
+              "Gesture": "hug"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "darius",
+              "Text": "X! Okay that hurt. That hurt me. You good?",
+              "Direction": "winces at his elbow",
+              "Expression": "thrilled and hurting",
+              "Vo": "vo.act1.m03.darius.005"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "I'm good. You?",
+              "Vo": "vo.act1.m03.xavier.007"
+            },
+            {
+              "Speaker": "darius",
+              "Text": "I'm great. I'm gonna be on the internet.",
+              "Vo": "vo.act1.m03.darius.006"
+            }
+          ],
+          "Note": "Darius shakes out his scraped elbow, throws an arm around Xavier."
+        },
+        {
+          "Id": "3.4c",
+          "Duration": 3.4,
+          "Camera": {
+            "From": [
+              3.0,
+              1.7,
+              -2.0
+            ],
+            "LookAtActor": "nia",
+            "Fov": 42
+          },
+          "Actions": [
+            {
+              "Actor": "nia",
+              "Do": "place",
+              "To": [
+                -1.0,
+                6.0
+              ],
+              "Face": [
+                5.8,
+                1.9
+              ]
+            },
+            {
+              "At": 0.1,
+              "Actor": "nia",
+              "Do": "walk",
+              "To": [
+                5.8,
+                1.9
+              ],
+              "Time": 3.2
+            },
+            {
+              "Actor": "crowd4",
+              "Do": "gesture",
+              "Gesture": "phone_up"
+            }
+          ],
+          "Lines": [],
+          "Note": "Nia pushing through the crowd, headset around her neck."
+        },
+        {
+          "Id": "3.4d",
+          "Camera": {
+            "From": [
+              6.0,
+              1.6,
+              -1.6
+            ],
+            "LookAt": [
+              6.6,
+              1.5,
+              1.2
+            ],
+            "Fov": 40
+          },
+          "Actions": [
+            {
+              "Actor": "nia",
+              "Do": "face",
+              "FaceActor": "xavier"
+            },
+            {
+              "Actor": "xavier",
+              "Do": "face",
+              "FaceActor": "nia"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "nia",
+              "Text": "My event, Xavier.",
+              "Direction": "arriving",
+              "Expression": "tired, disappointed, embarrassed in front of her sponsor",
+              "ForbidFlags": [
+                "act1.m03.swung_first",
+                "act1.m03.tried_to_talk"
+              ],
+              "Vo": "vo.act1.m03.nia.008"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "You hit him first. In front of two hundred kids. At my event.",
+              "Direction": "arriving",
+              "Expression": "tired, disappointed",
+              "RequireFlags": [
+                "act1.m03.swung_first"
+              ],
+              "Vo": "vo.act1.m03.nia.009"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "I saw. You tried.",
+              "Direction": "arriving",
+              "RequireFlags": [
+                "act1.m03.tried_to_talk"
+              ],
+              "Vo": "vo.act1.m03.nia.010"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "It doesn't matter. Look at them.",
+              "Direction": "she nods at the phones",
+              "RequireFlags": [
+                "act1.m03.tried_to_talk"
+              ],
+              "Vo": "vo.act1.m03.nia.011"
+            },
+            {
+              "Speaker": "xavier",
+              "Text": "Nia—",
+              "Vo": "vo.act1.m03.xavier.008"
+            },
+            {
+              "Speaker": "nia",
+              "Text": "I have a sponsor here. I have to go apologize to a man from a bank.",
+              "Vo": "vo.act1.m03.nia.012"
+            }
+          ],
+          "Note": "Nia stops a step short; looks at the crowd, at the phones, at him."
+        },
+        {
+          "Id": "3.4e",
+          "Duration": 3.6,
+          "Camera": {
+            "From": [
+              6.4,
+              1.6,
+              8.4
+            ],
+            "LookAtActor": "lou",
+            "Fov": 38
+          },
+          "Actions": [
+            {
+              "Actor": "nia",
+              "Do": "walk",
+              "To": [
+                -8,
+                10.3
+              ],
+              "Time": 5.0
+            },
+            {
+              "Actor": "lou",
+              "Do": "gesture",
+              "Gesture": "cut_hair"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "lou",
+              "Text": "Somebody turn the music back on. Show's over.",
+              "Direction": "from his tent, not looking up from the head he's cutting",
+              "Vo": "vo.act1.m03.lou.001"
+            }
+          ]
+        },
+        {
+          "Id": "3.4f",
+          "Duration": 6.2,
+          "LinesAt": 2.8,
+          "Camera": {
+            "From": [
+              -6.2,
+              1.5,
+              2.4
+            ],
+            "To": [
+              -11.6,
+              1.3,
+              4.6
+            ],
+            "LookAtActor": "grandma",
+            "Fov": 35
+          },
+          "FadeOut": true,
+          "Music": "mus.jam_crowdpleaser",
+          "Actions": [
+            {
+              "Actor": "crowd1",
+              "Do": "walk",
+              "To": [
+                -2,
+                -11
+              ],
+              "Time": 3.5
+            },
+            {
+              "Actor": "crowd2",
+              "Do": "walk",
+              "To": [
+                16,
+                -6
+              ],
+              "Time": 3.5
+            },
+            {
+              "At": 1.8,
+              "Actor": "tate",
+              "Do": "gesture",
+              "Gesture": "whisper"
+            },
+            {
+              "At": 4.6,
+              "Actor": "grandma",
+              "Do": "gesture",
+              "Gesture": "fan"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "grandma",
+              "Text": "I didn't raise him to throw the first one.",
+              "Direction": "to Ms. Tate, heard faintly",
+              "Expression": "close up, worried",
+              "RequireFlags": [
+                "act1.m03.swung_first"
+              ],
+              "Vo": "vo.act1.m03.grandma.007"
+            },
+            {
+              "Speaker": "grandma",
+              "Text": "Go put some ice on that hand.",
+              "Direction": "calling across the court",
+              "Expression": "unreadable from far away; close up, worried",
+              "ForbidFlags": [
+                "act1.m03.swung_first"
+              ],
+              "Vo": "vo.act1.m03.grandma.008"
+            }
+          ],
+          "Note": "Across the court: Grandma in her lawn chair, 20 m away. She doesn't come to him. She looks at him for a long moment."
+        }
+      ],
+      "Stage": [
+        {
+          "Npc": "npc.malik",
+          "Location": "location.southside.goldies_detail"
+        },
+        {
+          "Npc": "npc.nia",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            -8,
+            10.3
+          ]
+        },
+        {
+          "Npc": "npc.lou",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            8,
+            10.6
+          ]
+        },
+        {
+          "Npc": "npc.grandma",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            -15,
+            6
+          ]
+        },
+        {
+          "Npc": "npc.tate",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            -13.8,
+            6.2
+          ]
+        },
+        {
+          "Npc": "npc.darius",
+          "Location": "location.southside.basketball_courts",
+          "At": [
+            8.4,
+            1.3
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "cs.act1.m03_goldie",
+      "Title": "Goldie",
+      "Mission": "mission.act1.first_impressions",
+      "Scene": "3.5",
+      "Origin": "location.southside.goldies_detail",
+      "Trigger": {
+        "MissionActive": "mission.act1.first_impressions",
+        "ObjectivesDone": [
+          "mission.act1.first_impressions/head_home"
+        ],
+        "ObjectivesNotDone": [
+          "mission.act1.first_impressions/goldie"
+        ]
+      },
+      "TimeAtLeast": [
+        21,
+        0
+      ],
+      "Actors": [
+        {
+          "Id": "goldie",
+          "Character": "npc.goldie"
+        },
+        {
+          "Id": "malik",
+          "Character": "npc.malik"
+        },
+        {
+          "Id": "friend",
+          "Name": "Malik's friend",
+          "Color": "#4a4a4a"
+        },
+        {
+          "Id": "video",
+          "Name": "XOmeezie (on the video)"
+        }
+      ],
+      "Shots": [
+        {
+          "Id": "3.5a",
+          "Duration": 4.0,
+          "Camera": {
+            "From": [
+              19,
+              4.2,
+              9
+            ],
+            "LookAt": [
+              8.5,
+              2.0,
+              0
+            ],
+            "Fov": 50
+          },
+          "FadeIn": true,
+          "Music": "radio.slow_rnb",
+          "Actions": [
+            {
+              "Actor": "goldie",
+              "Do": "place",
+              "To": [
+                -0.25,
+                1.7
+              ],
+              "Face": [
+                -1.0,
+                1.7
+              ]
+            },
+            {
+              "Actor": "goldie",
+              "Do": "gesture",
+              "Gesture": "crouch"
+            },
+            {
+              "At": 0.5,
+              "Actor": "goldie",
+              "Do": "gesture",
+              "Gesture": "polish"
+            },
+            {
+              "Actor": "friend",
+              "Do": "place",
+              "To": [
+                12.5,
+                3.8
+              ],
+              "Face": [
+                9,
+                0
+              ]
+            },
+            {
+              "Actor": "malik",
+              "Do": "place",
+              "To": [
+                14,
+                6.5
+              ]
+            },
+            {
+              "Actor": "malik",
+              "Do": "hide"
+            }
+          ],
+          "Lines": [],
+          "Note": "Exterior, night: the shop's sign, light spilling from the open bay."
+        },
+        {
+          "Id": "3.5b",
+          "Duration": 5.0,
+          "Camera": {
+            "From": [
+              1.2,
+              0.45,
+              3.2
+            ],
+            "To": [
+              1.3,
+              1.45,
+              3.4
+            ],
+            "LookAt": [
+              -0.8,
+              0.55,
+              1.7
+            ],
+            "LookAtEnd": [
+              -0.3,
+              1.05,
+              1.7
+            ],
+            "Fov": 40
+          },
+          "Sounds": [
+            "sfx.polish_cloth"
+          ],
+          "Actions": [
+            {
+              "Actor": "goldie",
+              "Do": "gesture",
+              "Gesture": "polish"
+            }
+          ],
+          "Lines": [],
+          "Note": "Low and slow: a hand polishing a gold rim, rising to reveal Goldie. Late forties, grey waves, neat grey goatee, gold Cuban link, reading glasses pushed up on his head."
+        },
+        {
+          "Id": "3.5c",
+          "LinesAt": 4.2,
+          "Camera": {
+            "From": [
+              -2.0,
+              1.4,
+              0.9
+            ],
+            "LookAtActor": "malik",
+            "Fov": 45
+          },
+          "Actions": [
+            {
+              "Actor": "malik",
+              "Do": "show"
+            },
+            {
+              "Actor": "malik",
+              "Do": "place",
+              "To": [
+                11.5,
+                1.5
+              ],
+              "Face": [
+                1,
+                2.6
+              ]
+            },
+            {
+              "At": 0.1,
+              "Actor": "malik",
+              "Do": "walk",
+              "To": [
+                1.0,
+                2.6
+              ],
+              "Time": 4.0
+            },
+            {
+              "At": 4.2,
+              "Actor": "malik",
+              "Do": "face",
+              "FaceActor": "goldie"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "malik",
+              "Text": "Goldie. You need to see this.",
+              "Expression": "one eye swelling; shifting his weight",
+              "Vo": "vo.act1.m03.malik.006"
+            },
+            {
+              "Speaker": "goldie",
+              "Text": "I need to see a lot of things, young'n. Most of 'em I don't want to.",
+              "Direction": "polishing, not turning around",
+              "Expression": "amused",
+              "Vo": "vo.act1.m03.goldie.001"
+            }
+          ]
+        },
+        {
+          "Id": "3.5d",
+          "Duration": 3.0,
+          "Camera": {
+            "From": [
+              -0.2,
+              1.35,
+              2.4
+            ],
+            "LookAt": [
+              -0.25,
+              1.1,
+              1.75
+            ],
+            "Fov": 30
+          },
+          "Insert": "VIDEO  ·  Magnolia Courts\n(the crowd roars)",
+          "Sounds": [
+            "sfx.phone_video_crowd"
+          ],
+          "Actions": [
+            {
+              "Actor": "malik",
+              "Do": "gesture",
+              "Gesture": "hand_over"
+            },
+            {
+              "At": 0.6,
+              "Actor": "goldie",
+              "Do": "gesture",
+              "Gesture": "phone"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "video",
+              "Text": "Tell Goldie I said hi.",
+              "RequireFlags": [
+                "act1.m03.message_for_goldie"
+              ],
+              "Vo": "vo.act1.m03.video.001"
+            },
+            {
+              "Speaker": "goldie",
+              "Text": "He said hi.",
+              "Direction": "laughs out loud",
+              "RequireFlags": [
+                "act1.m03.message_for_goldie"
+              ],
+              "Vo": "vo.act1.m03.goldie.002"
+            }
+          ],
+          "Note": "Insert: the phone screen playing the fight video, Xavier's last move, the crowd's roar."
+        },
+        {
+          "Id": "3.5e",
+          "Camera": {
+            "From": [
+              2.8,
+              1.5,
+              0.2
+            ],
+            "LookAt": [
+              0.3,
+              1.1,
+              2.2
+            ],
+            "Fov": 42
+          },
+          "Actions": [],
+          "Lines": [
+            {
+              "Speaker": "goldie",
+              "Text": "Who's this?",
+              "Vo": "vo.act1.m03.goldie.003"
+            },
+            {
+              "Speaker": "malik",
+              "Text": "Xavier Hayes. Ruth Hayes' grandson. Been gone six years. Came back two days ago acting like he own Magnolia.",
+              "Vo": "vo.act1.m03.malik.007"
+            }
+          ]
+        },
+        {
+          "Id": "3.5f",
+          "Duration": 2.6,
+          "Camera": {
+            "From": [
+              -0.1,
+              1.15,
+              0.8
+            ],
+            "LookAtActor": "goldie",
+            "Fov": 30
+          },
+          "Actions": [],
+          "Lines": [
+            {
+              "Speaker": "goldie",
+              "Text": "Hayes.",
+              "Direction": "still watching",
+              "Expression": "amused, then interested",
+              "Vo": "vo.act1.m03.goldie.004"
+            }
+          ]
+        },
+        {
+          "Id": "3.5e2",
+          "Camera": {
+            "From": [
+              3.0,
+              1.6,
+              0.0
+            ],
+            "LookAt": [
+              0.5,
+              1.4,
+              2.2
+            ],
+            "Fov": 42
+          },
+          "Sounds": [
+            "sfx.knees_crack"
+          ],
+          "Actions": [
+            {
+              "At": 2.6,
+              "Actor": "goldie",
+              "Do": "gesture",
+              "Gesture": "hand_over"
+            },
+            {
+              "At": 3.2,
+              "Actor": "goldie",
+              "Do": "gesture",
+              "Gesture": "stand_stiff"
+            },
+            {
+              "At": 4.4,
+              "Actor": "goldie",
+              "Do": "face",
+              "FaceActor": "malik"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "malik",
+              "Text": "He got lucky. I want him handled.",
+              "Vo": "vo.act1.m03.malik.008"
+            },
+            {
+              "Speaker": "goldie",
+              "Text": "Handled.",
+              "Direction": "hands the phone back; stands slowly, knees crack, glasses off",
+              "Vo": "vo.act1.m03.goldie.005"
+            },
+            {
+              "Speaker": "goldie",
+              "Text": "Malik, who told you to go in Lou's shop asking for envelopes?",
+              "Vo": "vo.act1.m03.goldie.006"
+            }
+          ]
+        },
+        {
+          "Id": "3.5g",
+          "Duration": 8.06,
+          "Camera": {
+            "From": [
+              0.1,
+              1.7,
+              1.9
+            ],
+            "LookAtActor": "malik",
+            "Fov": 30
+          },
+          "Actions": [],
+          "Lines": [
+            {
+              "Speaker": "malik",
+              "Text": "...Everybody paying, Goldie. I'm just—",
+              "Direction": "a pause too long",
+              "Expression": "humiliated twice in one day",
+              "Vo": "vo.act1.m03.malik.009"
+            },
+            {
+              "Speaker": "goldie",
+              "Text": "Everybody paying who?",
+              "Expression": "very still",
+              "Vo": "vo.act1.m03.goldie.007"
+            }
+          ],
+          "Note": "Close on Malik when Goldie asks who sent him. Then silence."
+        },
+        {
+          "Id": "3.5g2",
+          "Duration": 6.2,
+          "Camera": {
+            "From": [
+              1.1,
+              1.6,
+              2.4
+            ],
+            "LookAtActor": "goldie",
+            "Fov": 34
+          },
+          "Actions": [
+            {
+              "At": 2.4,
+              "Actor": "malik",
+              "Do": "walk",
+              "To": [
+                11.5,
+                1.5
+              ],
+              "Time": 3.4
+            },
+            {
+              "At": 5.9,
+              "Actor": "malik",
+              "Do": "hide"
+            },
+            {
+              "At": 4.6,
+              "Actor": "friend",
+              "Do": "walk",
+              "To": [
+                16,
+                6.5
+              ],
+              "Time": 1.4
+            },
+            {
+              "At": 6.0,
+              "Actor": "friend",
+              "Do": "hide"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "goldie",
+              "Text": "Go put some ice on that eye.",
+              "Vo": "vo.act1.m03.goldie.008"
+            }
+          ],
+          "Note": "Goldie watches the bay door until Malik is gone. Whatever he knows about the envelopes, he doesn't show it."
+        },
+        {
+          "Id": "3.5h",
+          "LinesAt": 3.8,
+          "Camera": {
+            "From": [
+              2.0,
+              1.8,
+              0.8
+            ],
+            "LookAtActor": "goldie",
+            "Fov": 40
+          },
+          "FadeOut": true,
+          "Music": "theme.goldie_bass",
+          "Actions": [
+            {
+              "At": 0.5,
+              "Actor": "goldie",
+              "Do": "walk",
+              "To": [
+                -6.4,
+                -3.7
+              ],
+              "Time": 2.6
+            },
+            {
+              "At": 3.2,
+              "Actor": "goldie",
+              "Do": "face",
+              "Face": [
+                -7,
+                -4.5
+              ]
+            },
+            {
+              "At": 3.4,
+              "Actor": "goldie",
+              "Do": "gesture",
+              "Gesture": "phone"
+            }
+          ],
+          "Lines": [
+            {
+              "Speaker": "goldie",
+              "Text": "Find out where Ruth Hayes' grandson laying his head.",
+              "Direction": "into the phone",
+              "Vo": "vo.act1.m03.goldie.009"
+            },
+            {
+              "Speaker": "goldie",
+              "Text": "I want to meet him.",
+              "Direction": "beat",
+              "Vo": "vo.act1.m03.goldie.010"
+            },
+            {
+              "Speaker": "goldie",
+              "Text": "Politely.",
+              "Direction": "beat",
+              "Vo": "vo.act1.m03.goldie.011"
+            }
+          ]
+        }
+      ],
+      "Stage": [
+        {
+          "Npc": "npc.grandma",
+          "Location": "location.southside.grandma_house",
+          "At": [
+            -3,
+            -5.9
+          ]
+        }
+      ]
+    }
+  ]
+}

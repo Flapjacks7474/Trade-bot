@@ -49,6 +49,8 @@ namespace FFTS.Runtime
         public DrivingDirector Driving { get; private set; }
         public RaceDirector Races { get; private set; }
         public GaragePanel Garages { get; private set; }
+        /// <summary>Plays story scenes (TD-025); <see cref="CinematicPlayer.Playing"/> pauses the clock, saving and the HUD.</summary>
+        public CinematicPlayer Cinematics { get; private set; }
 
         private T Ensure<T>() where T : Component
         {
@@ -92,6 +94,7 @@ namespace FFTS.Runtime
             Driving = Ensure<DrivingDirector>();
             Races = Ensure<RaceDirector>();
             Garages = Ensure<GaragePanel>();
+            Cinematics = Ensure<CinematicPlayer>();
         }
 
         private void OnDestroy()
@@ -111,7 +114,7 @@ namespace FFTS.Runtime
         {
             Frame = _input.Sample();
 
-            if (!Fights.InFight && !Dialogue.IsOpen && !Garages.IsOpen && !Races.Active)
+            if (!Fights.InFight && !Dialogue.IsOpen && !Garages.IsOpen && !Races.Active && !Cinematics.Playing)
             {
                 _clockAccumulator += Time.deltaTime;
                 int minutes = (int)(_clockAccumulator / Mathf.Max(0.01f, realSecondsPerGameMinute));
@@ -131,7 +134,7 @@ namespace FFTS.Runtime
         private void LateUpdate()
         {
             LateUpdateWorld();
-            if (_autosavePending && !Fights.InFight && !Dialogue.IsOpen && !Races.Active)
+            if (_autosavePending && !Fights.InFight && !Dialogue.IsOpen && !Races.Active && !Cinematics.Playing)
             {
                 _autosavePending = false;
                 Driving.Flush();
@@ -193,6 +196,7 @@ namespace FFTS.Runtime
         {
             if (Fights.InFight) { Notify("Can't save during a fight."); return; }
             if (Races.Active) { Notify("Can't save during a race."); return; }
+            if (Cinematics.Playing) { Notify("Can't save during a scene."); return; }
             Driving.Flush();
             CapturePlayerPosition();
             try { Saves.Save(slot, Session.Capture()); Notify("Saved (" + slot + ")"); }
@@ -201,7 +205,7 @@ namespace FFTS.Runtime
 
         public void LoadFrom(string slot)
         {
-            if (Races.Active || Fights.InFight) { Notify("Finish what you're doing first."); return; }
+            if (Races.Active || Fights.InFight || Cinematics.Playing) { Notify("Finish what you're doing first."); return; }
             var r = Saves.Load(slot);
             if (!r.Succeeded) { Notify("Load failed: " + r.Outcome + " " + r.Message); return; }
             Session.Restore(r.Data);

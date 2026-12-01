@@ -91,10 +91,13 @@ namespace FFTS.Session
             return p.Status == MissionStatus.Completed || p.CompletedObjectives.Contains(parts[1]);
         }
 
-        public static bool IsVisible(GameSession s, NpcPlacement n)
+        public static bool IsVisible(GameSession s, NpcPlacement n) => IsVisible(s, n.ShowAfterObjective, n.HideAfterObjective);
+
+        /// <summary>Shown once <paramref name="showAfter"/> is done (if set) and until <paramref name="hideAfter"/> is done (if set).</summary>
+        public static bool IsVisible(GameSession s, string showAfter, string hideAfter)
         {
-            if (n.ShowAfterObjective != null && !ObjectiveDone(s, n.ShowAfterObjective)) return false;
-            if (n.HideAfterObjective != null && ObjectiveDone(s, n.HideAfterObjective)) return false;
+            if (showAfter != null && !ObjectiveDone(s, showAfter)) return false;
+            if (hideAfter != null && ObjectiveDone(s, hideAfter)) return false;
             return true;
         }
     }

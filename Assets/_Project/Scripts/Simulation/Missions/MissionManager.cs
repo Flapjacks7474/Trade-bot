@@ -11,7 +11,7 @@ namespace FFTS.Missions
         void Grant(string key, RewardDefinition reward);
     }
 
-    public enum MissionActionResult { Ok, UnknownMission, NotAvailable, NotActive, AlreadyChosen, UnknownBranch, UnknownObjective, WrongBranch, NotReplayable }
+    public enum MissionActionResult { Ok, UnknownMission, NotAvailable, NotActive, AlreadyChosen, UnknownBranch, UnknownObjective, WrongBranch, NotReplayable, Blocked }
 
     /// <summary>
     /// Owns mission definitions and progress. Guarantees:
@@ -74,6 +74,9 @@ namespace FFTS.Missions
                     if (string.IsNullOrEmpty(o.Trigger)) report.Error($"{d.Id}/{o.Id}: objective has no trigger.");
                     if (o.Branch != null && !branchIds.Contains(o.Branch)) report.Error($"{d.Id}/{o.Id}: unknown branch {o.Branch}.");
                 }
+                foreach (var o in d.Objectives)
+                    foreach (var req in o.Requires)
+                        if (req == o.Id || !objIds.Contains(req)) report.Error($"{d.Id}/{o.Id}: requires unknown objective {req}.");
                 if (d.BranchRequired && d.Branches.Count == 0) report.Error($"{d.Id}: branch required but none defined.");
                 foreach (var p in d.Prerequisites.MissionsCompleted) if (!_defs.ContainsKey(p)) report.Error($"{d.Id}: unknown prerequisite {p}.");
                 foreach (var u in d.Unlocks) if (!_defs.ContainsKey(u)) report.Error($"{d.Id}: unlocks unknown mission {u}.");
@@ -87,6 +90,7 @@ namespace FFTS.Missions
         {
             foreach (var r in d.Rewards) yield return r;
             foreach (var b in d.Branches) foreach (var r in b.Effects) yield return r;
+            foreach (var o in d.Objectives) foreach (var r in o.Rewards) yield return r;
         }
 
         private static bool MentionsReveal(MissionDefinition d)
@@ -185,9 +189,29 @@ namespace FFTS.Missions
                 var p = _progress[d.Id];
                 if (!IsLive(p)) continue;
                 foreach (var o in d.Objectives)
-                    if (o.Trigger == trigger && !p.CompletedObjectives.Contains(o.Id) && (o.Branch == null || o.Branch == p.ChosenBranch)) return true;
+                    if (o.Trigger == trigger && !p.CompletedObjectives.Contains(o.Id) && (o.Branch == null || o.Branch == p.ChosenBranch)
+                        && RequirementsMet(o, p.CompletedObjectives)) return true;
             }
             return false;
+        }
+
+        private static bool RequirementsMet(ObjectiveDefinition o, List<string> done)
+        {
+            foreach (var r in o.Requires) if (!done.Contains(r)) return false;
+            return true;
+        }
+
+        /// <summary>
+        /// True when the objective can be worked on now: its mission is live, it is not done, its branch matches and the
+        /// objectives it requires are done. The HUD lists only open objectives.
+        /// </summary>
+        public bool IsObjectiveOpen(string missionId, string objectiveId)
+        {
+            if (!_progress.TryGetValue(missionId, out var p) || !IsLive(p)) return false;
+            var o = _defs[missionId].Objectives.Find(x => x.Id == objectiveId);
+            if (o == null || p.CompletedObjectives.Contains(o.Id)) return false;
+            if (o.Branch != null && o.Branch != p.ChosenBranch) return false;
+            return RequirementsMet(o, p.CompletedObjectives);
         }
 
         public MissionActionResult CompleteObjective(string missionId, string objectiveId)
@@ -201,8 +225,13 @@ namespace FFTS.Missions
             if (o.Branch != null && o.Branch != branch) return MissionActionResult.WrongBranch;
             var done = p.IsReplay ? p.ReplayObjectives : p.CompletedObjectives;
             if (done.Contains(objectiveId)) return MissionActionResult.NotActive;
+            if (!RequirementsMet(o, done)) return MissionActionResult.Blocked; // story order: earlier objectives first
             done.Add(objectiveId);
-            if (!p.IsReplay) _bus?.Publish(new ObjectiveCompleted(missionId, objectiveId));
+            if (!p.IsReplay)
+            {
+                for (int i = 0; i < o.Rewards.Count; i++) Grant($"objective.{d.Id}.{o.Id}.{i}", o.Rewards[i]);
+                _bus?.Publish(new ObjectiveCompleted(missionId, objectiveId));
+            }
             TryComplete(d, p);
             return MissionActionResult.Ok;
         }

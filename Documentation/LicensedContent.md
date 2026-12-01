@@ -41,5 +41,6 @@ optional **licensed configuration** that stays off unless permission is signed. 
 - **Keep artist names out of the commercial build entirely.** Today the artist names sit in `crews.json`, which ships
   inside the game data even though they never appear on screen; data-miners would find them. Proposal: move
   `CastingReference` into `Assets/_Project/Data/Licensed/crew_casting.json`, which only a licensed build includes.
-- **Original crew names for the commercial build.** "Slime Circle", "Slaughterhouse", "4PF Empire" and "Tru Alliance"
-  echo the inspiration artists' labels and slogans. Proposed replacements are in the Master Plan for Omar to pick.
+- ~~**Original crew names for the commercial build.**~~ Settled 2026-11-30 by Omar's own story, South Side Stories v1.0:
+  the Southside Syndicate, the East Ridge Collective, the West End Reapers, the Downtown Circle and the Heights
+  Organization (CHG-002 in StoryBible.md). The old names that echoed the artists' labels are gone from the data.

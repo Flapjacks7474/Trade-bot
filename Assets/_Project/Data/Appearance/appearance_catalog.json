@@ -2312,6 +2312,94 @@
           "Colorway": "fab.silver"
         }
       }
+    },
+    "look.darius": {
+      "Body": {
+        "HeightCm": 183,
+        "Weight": 0.35,
+        "Muscle": 0.4,
+        "ShoulderWidth": 0.5,
+        "HipWidth": 0.5,
+        "ArmLength": 0.6,
+        "LegLength": 0.6
+      },
+      "SkinTone": "skin.05",
+      "FacePreset": "facepreset.round",
+      "Face": {},
+      "EyeColor": "eye.brown",
+      "Hair": "hair.high_top",
+      "HairColor": "haircol.black",
+      "FacialHair": "facial.short_beard",
+      "Outfit": {
+        "Head": {
+          "ItemId": "cloth.bucket_hat",
+          "Colorway": "fab.khaki"
+        },
+        "Top": {
+          "ItemId": "cloth.graphic_tee",
+          "Colorway": "fab.cream"
+        },
+        "Bottoms": {
+          "ItemId": "cloth.ball_shorts",
+          "Colorway": "fab.royal"
+        },
+        "Shoes": {
+          "ItemId": "cloth.court_hightop",
+          "Colorway": "fab.royal"
+        },
+        "Neck": {
+          "ItemId": "cloth.rope_chain",
+          "Colorway": "fab.gold"
+        },
+        "Wrist": {
+          "ItemId": "cloth.gold_watch",
+          "Colorway": "fab.gold"
+        }
+      }
+    },
+    "look.malik": {
+      "Body": {
+        "HeightCm": 178,
+        "Weight": 0.3,
+        "Muscle": 0.65,
+        "ShoulderWidth": 0.6,
+        "HipWidth": 0.45,
+        "ArmLength": 0.55,
+        "LegLength": 0.5
+      },
+      "SkinTone": "skin.04",
+      "FacePreset": "facepreset.angular",
+      "Face": {},
+      "EyeColor": "eye.dark_brown",
+      "Hair": "hair.cornrows",
+      "HairColor": "haircol.black",
+      "FacialHair": "facial.goatee",
+      "Outfit": {
+        "Head": {
+          "ItemId": "cloth.durag",
+          "Colorway": "fab.burgundy"
+        },
+        "Top": {
+          "ItemId": "cloth.plain_tee",
+          "Colorway": "fab.olive"
+        },
+        "Outerwear": {
+          "ItemId": "cloth.flannel",
+          "Colorway": "fab.red"
+        },
+        "Bottoms": {
+          "ItemId": "cloth.slim_jeans",
+          "Colorway": "fab.black"
+        },
+        "Shoes": {
+          "ItemId": "cloth.work_boots",
+          "Colorway": "fab.tan"
+        },
+        "Neck": {
+          "ItemId": "cloth.cuban_link",
+          "Colorway": "fab.silver"
+        }
+      }
     }
   }
 }

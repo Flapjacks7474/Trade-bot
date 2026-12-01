@@ -1,22 +1,21 @@
 {
   "Crews": [
     {
-      "Id": "crew.crown_syndicate",
-      "DisplayName": "The Crown Syndicate",
+      "Id": "crew.southside_syndicate",
+      "DisplayName": "The Southside Syndicate",
       "Colors": "Black and gold",
-      "Headquarters": "Crown Tower",
+      "Headquarters": "Goldie's Detail",
       "Territory": [
-        "district.crown_center",
-        "district.north_heights"
+        "district.southside"
       ],
       "BusinessInterests": [
-        "Recording studios",
-        "Luxury lounges",
-        "Entertainment",
-        "Property investments",
-        "Industry relationships"
+        "Detail shops",
+        "Car washes",
+        "Corner stores",
+        "Youth league sponsorships",
+        "Keeping the peace on Southside"
       ],
-      "Identity": "Wealth, industry power, influence and control.",
+      "Identity": "Pride, reputation and community roots. Southside belongs to Southside.",
       "Leader": {
         "CastingReference": "Future",
         "PlaceholderName": "Aurelius \"Goldie\" Crane",
@@ -24,21 +23,20 @@
       }
     },
     {
-      "Id": "crew.slime_circle",
-      "DisplayName": "The Slime Circle",
+      "Id": "crew.east_ridge_collective",
+      "DisplayName": "The East Ridge Collective",
       "Colors": "Purple and lime",
-      "Headquarters": "Slime House",
+      "Headquarters": "Not yet chosen (East Ridge)",
       "Territory": [
-        "district.east_end"
+        "district.east_ridge"
       ],
       "BusinessInterests": [
-        "Independent studios",
-        "Labels",
-        "Artist development",
-        "Fashion",
-        "Music events"
+        "Investments",
+        "Shopping centers",
+        "Industrial property",
+        "Business partnerships"
       ],
-      "Identity": "Creativity, independence, experimentation and loyalty.",
+      "Identity": "Patience, negotiation and the money most residents never see.",
       "Leader": {
         "CastingReference": "Young Thug",
         "PlaceholderName": "Jaylen \"Verde\" Moss",
@@ -46,20 +44,20 @@
       }
     },
     {
-      "Id": "crew.slaughterhouse",
-      "DisplayName": "The Slaughterhouse",
+      "Id": "crew.west_end_reapers",
+      "DisplayName": "The West End Reapers",
       "Colors": "Red and black",
-      "Headquarters": "The Yard",
+      "Headquarters": "Not yet chosen (West End)",
       "Territory": [
-        "district.southside"
+        "district.west_end"
       ],
       "BusinessInterests": [
-        "Gyms",
-        "Fighting venues",
-        "Security",
-        "Automotive shops"
+        "Boxing gyms",
+        "Car shops",
+        "Fight venues",
+        "Security"
       ],
-      "Identity": "Discipline, reputation, organization and fighting ability.",
+      "Identity": "Respect is earned, loyalty to the inner circle, settle it with hands.",
       "Leader": {
         "CastingReference": "21 Savage",
         "PlaceholderName": "Silas \"Blade\" Mercer",
@@ -67,44 +65,43 @@
       }
     },
     {
-      "Id": "crew.4pf_empire",
-      "DisplayName": "The 4PF Empire",
+      "Id": "crew.downtown_circle",
+      "DisplayName": "The Downtown Circle",
       "Colors": "Blue and white",
-      "Headquarters": "The Blueprint",
+      "Headquarters": "Not yet chosen (Downtown)",
       "Territory": [
-        "district.westside"
+        "district.downtown"
       ],
       "BusinessInterests": [
-        "Clothing brands",
-        "Recording studios",
+        "Nightclubs",
         "Restaurants",
-        "Talent management",
-        "Artist development"
+        "Corporate fronts",
+        "Entertainment venues",
+        "Introductions"
       ],
-      "Identity": "Ambition, expansion, rising talent and business.",
+      "Identity": "Money, influence and the right people in the right rooms.",
       "Leader": {
         "CastingReference": "Lil Baby",
-        "PlaceholderName": "Darius \"Blueprint\" Hale",
+        "PlaceholderName": "Desmond \"Blueprint\" Hale",
         "LikenessRightsCleared": false
       }
     },
     {
-      "Id": "crew.tru_alliance",
-      "DisplayName": "The Tru Alliance",
+      "Id": "crew.heights_organization",
+      "DisplayName": "The Heights Organization",
       "Colors": "Emerald and gold",
-      "Headquarters": "The Estate",
+      "Headquarters": "Not yet chosen (The Heights)",
       "Territory": [
-        "district.north_heights",
-        "district.old_town"
+        "district.the_heights"
       ],
       "BusinessInterests": [
-        "Restaurants",
-        "Nightclubs",
-        "Real estate",
-        "Hospitality",
-        "Entertainment"
+        "Luxury dealerships",
+        "Exclusive clubs",
+        "Nightlife",
+        "Car meets",
+        "Real estate"
       ],
-      "Identity": "Preservation of influence, wealth and the established system.",
+      "Identity": "Status, reputation and being seen winning.",
       "Leader": {
         "CastingReference": "2 Chainz",
         "PlaceholderName": "Cornelius \"Two Rings\" Bishop",

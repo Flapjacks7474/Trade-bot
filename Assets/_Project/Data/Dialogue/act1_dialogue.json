@@ -1,0 +1,1065 @@
+{
+  "Dialogues": [
+    {
+      "Id": "dialogue.act1.ruth_homecoming",
+      "NpcId": "npc.grandma",
+      "StartNode": "start",
+      "Nodes": [
+        {
+          "Id": "start",
+          "Speaker": "Grandma Ruth",
+          "Text": "I made smothered chicken, and you gonna eat it whether you hungry or not.",
+          "Options": [
+            {
+              "Id": "starving",
+              "Text": "I'm starving, Grandma.",
+              "Tone": "Respectful",
+              "Next": "smart"
+            },
+            {
+              "Id": "no_need",
+              "Text": "You ain't have to cook for me.",
+              "Tone": "Neutral",
+              "Next": "sit"
+            }
+          ]
+        },
+        {
+          "Id": "smart",
+          "Speaker": "Grandma Ruth",
+          "Text": "That's the first smart thing you said since you got out that car.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "(Sit down)",
+              "Tone": "Neutral",
+              "Next": "b"
+            }
+          ]
+        },
+        {
+          "Id": "sit",
+          "Speaker": "Grandma Ruth",
+          "Text": "I didn't have to do a lot of things. Sit.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "(Sit down)",
+              "Tone": "Neutral",
+              "Next": "b"
+            }
+          ]
+        },
+        {
+          "Id": "b",
+          "Speaker": "Grandma Ruth",
+          "Text": "Now. You gonna tell me what you been doing out there, or do I gotta hear it from Bernice Tate?",
+          "Options": [
+            {
+              "Id": "truth",
+              "Text": "Working. Saving. Trying to figure out what's next.",
+              "Tone": "Truth",
+              "Next": "proud",
+              "Effects": [
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.grandma",
+                  "Relationship": {
+                    "Trust": 2,
+                    "Affection": 1
+                  }
+                },
+                {
+                  "Type": "Flag",
+                  "Target": "act1.ruth.told_truth",
+                  "Value": 1
+                }
+              ]
+            },
+            {
+              "Id": "joke",
+              "Text": "A little bit of everything.",
+              "Tone": "Joke",
+              "Next": "nothing"
+            },
+            {
+              "Id": "why",
+              "Text": "Why'd you call me, Grandma?",
+              "Tone": "Neutral",
+              "Next": "d"
+            }
+          ]
+        },
+        {
+          "Id": "proud",
+          "Speaker": "Grandma Ruth",
+          "Text": "Figuring it out. (she nods slowly) Well. Figuring takes as long as it takes. I'm proud of you for coming. That's all I'm saying about it.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral",
+              "Next": "c"
+            }
+          ]
+        },
+        {
+          "Id": "nothing",
+          "Speaker": "Grandma Ruth",
+          "Text": "A little bit of everything is a whole lot of nothing, baby. (she lets it go)",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral",
+              "Next": "c"
+            }
+          ]
+        },
+        {
+          "Id": "c",
+          "Speaker": "Grandma Ruth",
+          "Text": "Go on and ask what you want to ask. You been looking at that street like it owes you money.",
+          "Options": [
+            {
+              "Id": "why",
+              "Text": "Why'd you call me?",
+              "Tone": "Neutral",
+              "Next": "d"
+            },
+            {
+              "Id": "marcus",
+              "Text": "Where's Marcus at?",
+              "Tone": "Neutral",
+              "Next": "e"
+            }
+          ]
+        },
+        {
+          "Id": "d",
+          "Speaker": "Grandma Ruth",
+          "Text": "I'm sixty-eight years old. I don't need a reason to want my grandbaby home. (she looks at the street) This street been changing. Your brother been changing. I wanted my boys under one roof again. At least once.",
+          "Options": [
+            {
+              "Id": "how",
+              "Text": "Changing how?",
+              "Tone": "Neutral",
+              "Next": "how"
+            },
+            {
+              "Id": "marcus",
+              "Text": "Where's Marcus at?",
+              "Tone": "Neutral",
+              "Next": "e"
+            }
+          ]
+        },
+        {
+          "Id": "how",
+          "Speaker": "Grandma Ruth",
+          "Text": "You'll see it. Folks moving out. Folks moving in that don't wave. Young boys on corners that used to be on that court. (beat) Go see Lou. That man knows everything that happens on this side of town, and some things that don't.",
+          "Options": [
+            {
+              "Id": "yes",
+              "Text": "Yes ma'am.",
+              "Tone": "Neutral"
+            }
+          ]
+        },
+        {
+          "Id": "e",
+          "Speaker": "Grandma Ruth",
+          "Text": "Busy. Always busy. He send money, he send flowers, he send men to fix my gutters. (a smile that doesn't finish) He'll come by when he comes by. He always does. (beat) Go see Lou before he closes. He been asking about you too. And Xavier, your room's how you left it. Don't touch my good towels.",
+          "Options": [
+            {
+              "Id": "yes",
+              "Text": "Yes ma'am.",
+              "Tone": "Neutral"
+            }
+          ]
+        }
+      ],
+      "EndTrigger": "dialogue.act1.ruth_homecoming.done"
+    },
+    {
+      "Id": "dialogue.act1.tate_porch",
+      "NpcId": "npc.tate",
+      "StartNode": "start",
+      "Nodes": [
+        {
+          "Id": "start",
+          "Speaker": "Ms. Tate",
+          "Text": "Back two minutes and already wandering. You eat yet?",
+          "Options": [
+            {
+              "Id": "new",
+              "Text": "Grandma's feeding me. What's new around here?",
+              "Tone": "Neutral",
+              "Next": "dues"
+            },
+            {
+              "Id": "truck",
+              "Text": "Who's in the black truck across the street?",
+              "Tone": "Neutral",
+              "Next": "truck"
+            }
+          ]
+        },
+        {
+          "Id": "dues",
+          "Speaker": "Ms. Tate",
+          "Text": "What's new? (she lowers her voice) Them boys by the corner store asking folks for \"dues\" now. Dues! Like it's the Elks Lodge. Mr. Hector at the store paying. Half the street paying.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral",
+              "Next": "b"
+            }
+          ]
+        },
+        {
+          "Id": "truck",
+          "Speaker": "Ms. Tate",
+          "Text": "That thing? Been sitting there since this morning. I told my nephew to go knock on it. He said \"Auntie, I like my teeth.\" (she shrugs) Probably the city. They always looking at something.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral",
+              "Next": "b"
+            }
+          ]
+        },
+        {
+          "Id": "b",
+          "Speaker": "Ms. Tate",
+          "Text": "You going up to Lou's?",
+          "Options": [
+            {
+              "Id": "who",
+              "Text": "Yeah. Who's asking for the dues?",
+              "Tone": "Neutral",
+              "Next": "who",
+              "Effects": [
+                {
+                  "Type": "Flag",
+                  "Target": "act1.tate.heard_about_dues",
+                  "Value": 1
+                }
+              ]
+            },
+            {
+              "Id": "bye",
+              "Text": "Yeah. Good seeing you, Ms. Tate.",
+              "Tone": "Neutral",
+              "Next": "bye"
+            }
+          ]
+        },
+        {
+          "Id": "who",
+          "Speaker": "Ms. Tate",
+          "Text": "Some of them that run with Goldie. Or say they do. Can't tell nobody apart no more. (beat) You watch yourself, Xavier. You ain't the only one who came back different.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "I will.",
+              "Tone": "Neutral"
+            }
+          ]
+        },
+        {
+          "Id": "bye",
+          "Speaker": "Ms. Tate",
+          "Text": "Mm-hm. Tell Lou he still owe me for that pound cake.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "I'll tell him.",
+              "Tone": "Neutral"
+            }
+          ]
+        }
+      ],
+      "EndTrigger": "dialogue.act1.tate_porch.done"
+    },
+    {
+      "Id": "dialogue.act1.m01_standoff",
+      "NpcId": "npc.malik",
+      "StartNode": "start",
+      "Nodes": [
+        {
+          "Id": "start",
+          "Speaker": "Malik",
+          "Text": "(to Xavier, without turning his head) You got something to say, Hollywood, or you just visiting?",
+          "Options": [
+            {
+              "Id": "stand",
+              "Text": "He said he ain't paying.",
+              "Tone": "Challenge",
+              "MissionBranch": "mission.act1.home_aint_home:stand"
+            },
+            {
+              "Id": "lou",
+              "Text": "It's Lou's shop. Lou's call.",
+              "Tone": "Respectful",
+              "MissionBranch": "mission.act1.home_aint_home:lou"
+            },
+            {
+              "Id": "pay",
+              "Text": "How much?",
+              "Tone": "Negotiate",
+              "Next": "how_much"
+            }
+          ]
+        },
+        {
+          "Id": "how_much",
+          "Speaker": "Malik",
+          "Text": "Two hundred.",
+          "Options": [
+            {
+              "Id": "forty",
+              "Text": "I got forty.",
+              "Tone": "Negotiate",
+              "Next": "forty"
+            }
+          ]
+        },
+        {
+          "Id": "forty",
+          "Speaker": "Malik",
+          "Text": "(grins) Then it's forty.",
+          "Options": [
+            {
+              "Id": "pay",
+              "Text": "(Hand it over)",
+              "Tone": "Negotiate",
+              "MissionBranch": "mission.act1.home_aint_home:pay"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "dialogue.act1.lou_neighborhood",
+      "NpcId": "npc.lou",
+      "StartNode": "start",
+      "Nodes": [
+        {
+          "Id": "start",
+          "Speaker": "Lou",
+          "Text": "Go 'head. I see you got questions. You always had questions. Drove your grandmama crazy.",
+          "Options": [
+            {
+              "Id": "crews",
+              "Text": "Who's running what these days?",
+              "Tone": "Neutral",
+              "Next": "crews",
+              "Effects": [
+                {
+                  "Type": "Flag",
+                  "Target": "act1.m02.learned_neighborhood",
+                  "Value": 1
+                }
+              ],
+              "Trigger": "dialogue.act1.lou_neighborhood.learned"
+            },
+            {
+              "Id": "goldie",
+              "Text": "What's Goldie like?",
+              "Tone": "Neutral",
+              "Next": "goldie",
+              "Effects": [
+                {
+                  "Type": "Flag",
+                  "Target": "act1.m02.learned_neighborhood",
+                  "Value": 1
+                }
+              ],
+              "Trigger": "dialogue.act1.lou_neighborhood.learned"
+            },
+            {
+              "Id": "marcus",
+              "Text": "How's Marcus?",
+              "Tone": "Neutral",
+              "Next": "marcus",
+              "Effects": [
+                {
+                  "Type": "Flag",
+                  "Target": "act1.lou.asked_about_marcus",
+                  "Value": 1
+                }
+              ],
+              "When": {
+                "ForbidFlags": [
+                  "act1.lou.asked_about_marcus"
+                ]
+              }
+            },
+            {
+              "Id": "later",
+              "Text": "Nothing. Just came to see you.",
+              "Tone": "Neutral",
+              "When": {
+                "RequireFlags": [
+                  "act1.lou.asked_about_marcus"
+                ]
+              }
+            }
+          ],
+          "Variants": [
+            {
+              "When": {
+                "RequireFlags": [
+                  "act1.lou.asked_about_marcus"
+                ]
+              },
+              "Text": "Back again? Go 'head. You ain't asked me the real questions yet."
+            }
+          ]
+        },
+        {
+          "Id": "crews",
+          "Speaker": "Lou",
+          "Text": "Whole city's cut up five ways. Goldie got Southside. East Ridge got that quiet fella, Verde: suits, businesses, never raises his voice. West End belong to Blade, and Blade is exactly what he sounds like. Downtown, the one they call Blueprint. And up in the Heights, Two Rings, who never met a camera he didn't like. (beat) They mostly stay out each other's way. Mostly.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral",
+              "Next": "b"
+            }
+          ]
+        },
+        {
+          "Id": "goldie",
+          "Speaker": "Lou",
+          "Text": "Proud. Smart. He'll sponsor a kids' league and break your car window the same week, and he'll tell you about both. He don't hide. That's what scares me about these new ones running around in his name.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral",
+              "Next": "b"
+            }
+          ]
+        },
+        {
+          "Id": "b",
+          "Speaker": "Lou",
+          "Text": "Anything else, or you gonna stand there while I sweep around you?",
+          "Options": [
+            {
+              "Id": "marcus",
+              "Text": "How's Marcus?",
+              "Tone": "Neutral",
+              "Next": "marcus",
+              "Effects": [
+                {
+                  "Type": "Flag",
+                  "Target": "act1.lou.asked_about_marcus",
+                  "Value": 1
+                }
+              ],
+              "When": {
+                "ForbidFlags": [
+                  "act1.lou.asked_about_marcus"
+                ]
+              }
+            },
+            {
+              "Id": "crews",
+              "Text": "Who's running what these days?",
+              "Tone": "Neutral",
+              "Next": "crews",
+              "Effects": [
+                {
+                  "Type": "Flag",
+                  "Target": "act1.m02.learned_neighborhood",
+                  "Value": 1
+                }
+              ],
+              "Trigger": "dialogue.act1.lou_neighborhood.learned",
+              "When": {
+                "ForbidFlags": [
+                  "act1.m02.learned_neighborhood"
+                ]
+              }
+            },
+            {
+              "Id": "enough",
+              "Text": "That's enough for one night.",
+              "Tone": "Neutral"
+            }
+          ]
+        },
+        {
+          "Id": "marcus",
+          "Speaker": "Lou",
+          "Text": "Your brother? (the broom stops) Marcus doing good. Real good. Too good to get his hair cut in here anymore, I'll tell you that. He got a man that comes to his house now. (beat) He paid for the new lights at the court, you know that? Didn't put his name on it big. Just a little plaque. That's Marcus. Always helping. (he starts sweeping again) Always.",
+          "Options": [
+            {
+              "Id": "unhappy",
+              "Text": "You don't sound happy about it.",
+              "Tone": "Neutral",
+              "Next": "how"
+            },
+            {
+              "Id": "thats",
+              "Text": "That's Marcus.",
+              "Tone": "Neutral",
+              "Next": "thats"
+            }
+          ]
+        },
+        {
+          "Id": "how",
+          "Speaker": "Lou",
+          "Text": "I'm happy for anybody who made it off Magnolia. I just like to know how. (he shrugs) Old man talking. Don't listen to me.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral"
+            }
+          ]
+        },
+        {
+          "Id": "thats",
+          "Speaker": "Lou",
+          "Text": "That's Marcus.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral"
+            }
+          ]
+        }
+      ],
+      "EndTrigger": "dialogue.act1.lou_neighborhood.done"
+    },
+    {
+      "Id": "dialogue.act1.nia_sidewalk",
+      "NpcId": "npc.nia",
+      "StartNode": "start",
+      "Nodes": [
+        {
+          "Id": "start",
+          "Speaker": "Nia",
+          "Text": "(into the phone) ...no, the tents come at ten, the DJ at one, and if the backpacks aren't there by noon I'm driving to the warehouse myself. Thank you. (hangs up; to Xavier) What.",
+          "Options": [
+            {
+              "Id": "sorry",
+              "Text": "I'm sorry. I should've called.",
+              "Tone": "Apologize",
+              "Next": "heard",
+              "Effects": [
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.nia",
+                  "Relationship": {
+                    "Affection": 2,
+                    "Trust": 1
+                  }
+                }
+              ]
+            },
+            {
+              "Id": "flirt",
+              "Text": "You look good, Nia.",
+              "Tone": "Flirt",
+              "Next": "again",
+              "Effects": [
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.nia",
+                  "Relationship": {
+                    "Affection": -1
+                  }
+                }
+              ]
+            },
+            {
+              "Id": "truth",
+              "Text": "I had to get out. I couldn't explain it then.",
+              "Tone": "Truth",
+              "Next": "tried",
+              "Effects": [
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.nia",
+                  "Relationship": {
+                    "Trust": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Id": "again",
+          "Speaker": "Nia",
+          "Text": "Six years and that's your opener? Try again.",
+          "Options": [
+            {
+              "Id": "sorry",
+              "Text": "I'm sorry. I should've called.",
+              "Tone": "Apologize",
+              "Next": "heard",
+              "Effects": [
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.nia",
+                  "Relationship": {
+                    "Affection": 2,
+                    "Trust": 1
+                  }
+                }
+              ]
+            },
+            {
+              "Id": "truth",
+              "Text": "I had to get out. I couldn't explain it then.",
+              "Tone": "Truth",
+              "Next": "tried",
+              "Effects": [
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.nia",
+                  "Relationship": {
+                    "Trust": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Id": "heard",
+          "Speaker": "Nia",
+          "Text": "Yeah. You should have. (beat) Okay. I heard you.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral",
+              "Next": "b"
+            }
+          ]
+        },
+        {
+          "Id": "tried",
+          "Speaker": "Nia",
+          "Text": "You could've tried. (beat) I'm not mad you left, Xavier. Everybody wants to leave. I'm mad you left like we were part of what you were leaving.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral",
+              "Next": "b"
+            }
+          ]
+        },
+        {
+          "Id": "b",
+          "Speaker": "Nia",
+          "Text": "I'm running the Back-to-School Jam tomorrow. Sponsor money, city permit, two hundred kids. I could use somebody who can carry things and doesn't start trouble.",
+          "Options": [
+            {
+              "Id": "promise",
+              "Text": "I'll be there.",
+              "Tone": "Respectful",
+              "Next": "two",
+              "Effects": [
+                {
+                  "Type": "Flag",
+                  "Target": "act1.nia.promised_jam",
+                  "Value": 1
+                },
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.nia",
+                  "Relationship": {
+                    "Affection": 1
+                  }
+                }
+              ]
+            },
+            {
+              "Id": "see",
+              "Text": "We'll see.",
+              "Tone": "Neutral",
+              "Next": "last"
+            }
+          ]
+        },
+        {
+          "Id": "two",
+          "Speaker": "Nia",
+          "Text": "Two o'clock. Don't make me regret it.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral"
+            }
+          ]
+        },
+        {
+          "Id": "last",
+          "Speaker": "Nia",
+          "Text": "That's what you said last time. (she gets in her car)",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral"
+            }
+          ]
+        }
+      ],
+      "EndTrigger": "dialogue.act1.nia_sidewalk.done"
+    },
+    {
+      "Id": "dialogue.act1.m03_fight_start",
+      "NpcId": "npc.malik",
+      "StartNode": "start",
+      "Nodes": [
+        {
+          "Id": "start",
+          "Speaker": "Malik",
+          "Text": "What, Hollywood? You gonna do something?",
+          "Options": [
+            {
+              "Id": "talk",
+              "Text": "Not here, Malik. There's kids. Walk away.",
+              "Tone": "Respectful",
+              "Next": "talk",
+              "Effects": [
+                {
+                  "Type": "Flag",
+                  "Target": "act1.m03.tried_to_talk",
+                  "Value": 1
+                },
+                {
+                  "Type": "Flag",
+                  "Target": "act1.m03.fight_started",
+                  "Value": 1
+                }
+              ]
+            },
+            {
+              "Id": "stand",
+              "Text": "Pick him up. Then leave.",
+              "Tone": "Challenge",
+              "Next": "stand",
+              "Effects": [
+                {
+                  "Type": "Flag",
+                  "Target": "act1.m03.stood_ground",
+                  "Value": 1
+                },
+                {
+                  "Type": "Flag",
+                  "Target": "act1.m03.fight_started",
+                  "Value": 1
+                }
+              ]
+            },
+            {
+              "Id": "swing",
+              "Text": "(Swing first)",
+              "Tone": "Threaten",
+              "Effects": [
+                {
+                  "Type": "Flag",
+                  "Target": "act1.m03.swung_first",
+                  "Value": 1
+                },
+                {
+                  "Type": "Flag",
+                  "Target": "act1.m03.fight_started",
+                  "Value": 1
+                }
+              ],
+              "StartFight": "fighter.malik"
+            }
+          ]
+        },
+        {
+          "Id": "talk",
+          "Speaker": "Malik",
+          "Text": "Kids should see this. (He swings anyway.)",
+          "Options": [
+            {
+              "Id": "fight",
+              "Text": "(Fight)",
+              "Tone": "Neutral",
+              "StartFight": "fighter.malik"
+            }
+          ]
+        },
+        {
+          "Id": "stand",
+          "Speaker": "Malik",
+          "Text": "Make me. (he squares up)",
+          "Options": [
+            {
+              "Id": "fight",
+              "Text": "(Fight)",
+              "Tone": "Neutral",
+              "StartFight": "fighter.malik"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "dialogue.act1.m03_aftermath",
+      "NpcId": "npc.malik",
+      "StartNode": "start",
+      "Nodes": [
+        {
+          "Id": "start",
+          "Speaker": "Malik",
+          "Text": "(on the ground, spitting) ...This what you came back for?",
+          "Options": [
+            {
+              "Id": "offer",
+              "Text": "(Help him up)",
+              "Tone": "Respectful",
+              "Next": "slap",
+              "Effects": [
+                {
+                  "Type": "Flag",
+                  "Target": "act1.m03.offered_hand",
+                  "Value": 1
+                },
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.malik",
+                  "Relationship": {
+                    "Resentment": 1
+                  }
+                },
+                {
+                  "Type": "Reputation",
+                  "FaceCard": {
+                    "Respect": 2
+                  }
+                },
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.darius",
+                  "Relationship": {
+                    "Friendship": 1
+                  }
+                }
+              ]
+            },
+            {
+              "Id": "walk",
+              "Text": "(Walk away)",
+              "Tone": "WalkAway",
+              "Effects": [
+                {
+                  "Type": "Flag",
+                  "Target": "act1.m03.walked_away",
+                  "Value": 1
+                },
+                {
+                  "Type": "Reputation",
+                  "FaceCard": {
+                    "Respect": 1
+                  }
+                }
+              ]
+            },
+            {
+              "Id": "goldie",
+              "Text": "Tell Goldie I said hi.",
+              "Tone": "Threaten",
+              "Effects": [
+                {
+                  "Type": "Flag",
+                  "Target": "act1.m03.message_for_goldie",
+                  "Value": 1
+                },
+                {
+                  "Type": "Reputation",
+                  "FaceCard": {
+                    "Fear": 2
+                  }
+                },
+                {
+                  "Type": "Relationship",
+                  "Target": "npc.malik",
+                  "Relationship": {
+                    "Resentment": 3
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Id": "slap",
+          "Speaker": "Malik",
+          "Text": "(slaps your hand away, gets up alone) I don't need nothing from you, Hollywood.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral"
+            }
+          ]
+        }
+      ],
+      "EndTrigger": "dialogue.act1.m03_aftermath.done"
+    },
+    {
+      "Id": "dialogue.act1.lou_shop",
+      "NpcId": "npc.lou",
+      "StartNode": "start",
+      "Nodes": [
+        {
+          "Id": "start",
+          "Speaker": "Lou",
+          "Text": "Sit down, youngblood. Chair's open.",
+          "Options": [
+            {
+              "Id": "cut",
+              "Text": "Just a lineup, Lou.",
+              "Tone": "Neutral",
+              "Next": "cut"
+            },
+            {
+              "Id": "news",
+              "Text": "What's the word on Magnolia?",
+              "Tone": "Neutral",
+              "Next": "news"
+            },
+            {
+              "Id": "marcus",
+              "Text": "Marcus been by?",
+              "Tone": "Neutral",
+              "Next": "marcus",
+              "When": {
+                "RequireFlags": [
+                  "act1.lou.asked_about_marcus"
+                ]
+              }
+            }
+          ],
+          "Variants": [
+            {
+              "When": {
+                "RequireFlags": [
+                  "act1.goldie_aware"
+                ]
+              },
+              "Text": "Well, if it ain't the man from the internet. Sit down before somebody films you sitting down."
+            },
+            {
+              "When": {
+                "Segments": [
+                  "Night",
+                  "LateNight"
+                ]
+              },
+              "Text": "I'm closing up, youngblood. Talk fast."
+            }
+          ]
+        },
+        {
+          "Id": "cut",
+          "Speaker": "Lou",
+          "Text": "Lineup on the house for Miss Ruth's grandbaby. Don't tell nobody, I got a reputation for being cheap.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "Thanks, Lou.",
+              "Tone": "Neutral"
+            }
+          ]
+        },
+        {
+          "Id": "news",
+          "Speaker": "Lou",
+          "Text": "Same as yesterday, louder. Folks paying dues they ain't never owed. Goldie quiet about it, and Goldie ain't never been quiet about nothing.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral"
+            }
+          ],
+          "Variants": [
+            {
+              "When": {
+                "RequireFlags": [
+                  "act1.goldie_aware"
+                ]
+              },
+              "Text": "The word on Magnolia is you. Whole block seen that video. Goldie seen it too, I promise you that."
+            }
+          ]
+        },
+        {
+          "Id": "marcus",
+          "Speaker": "Lou",
+          "Text": "Your brother don't come by here. You know that. (beat) But his money do.",
+          "Options": [
+            {
+              "Id": "ok",
+              "Text": "...",
+              "Tone": "Neutral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "dialogue.side.dre_spar",
+      "NpcId": "npc.dre",
+      "StartNode": "start",
+      "Nodes": [
+        {
+          "Id": "start",
+          "Speaker": "Dre",
+          "Text": "X! Heard you put Malik on the concrete at Nia's thing. Whole block got the video.",
+          "Options": [
+            {
+              "Id": "darius",
+              "Text": "He put hands on Darius.",
+              "Tone": "Neutral",
+              "Next": "agree"
+            },
+            {
+              "Id": "ugly",
+              "Text": "It wasn't pretty.",
+              "Tone": "Neutral",
+              "Next": "agree"
+            }
+          ]
+        },
+        {
+          "Id": "agree",
+          "Speaker": "Dre",
+          "Text": "Pretty don't matter. But you was wide open on his hooks, I saw it. Gym. You and me. Loser buys wings.",
+          "Options": [
+            {
+              "Id": "go",
+              "Text": "Let's go.",
+              "Tone": "Neutral",
+              "Trigger": "dialogue.dre.spar_agreed"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

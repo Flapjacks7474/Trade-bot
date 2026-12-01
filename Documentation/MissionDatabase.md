@@ -1,36 +1,34 @@
 # Mission Database
 
-Data: `Assets/_Project/Data/Missions/chapter1.json`. Every mission has a cause, purpose, prerequisites, objectives
-(with triggers), optional objectives, failure conditions, a recovery rule and rewards. Rewards are granted once
-(reward ledger). Replays are sandboxed.
+The campaign follows **South Side Stories v1.0**. This page lists what is in the game data today; the full 30-mission
+plan, side chains, endings and save data are in `Campaign/CampaignDatabase.md`, and each written mission has its own
+document in `Campaign/Missions/`.
 
-## Chapter 1 — Southside Raised (implemented, playthrough-tested)
+Every mission has a cause, purpose, prerequisites, objectives (with triggers, and since TD-026 an optional story order),
+optional objectives, failure conditions, a recovery rule and rewards. Rewards are granted once (reward ledger). Replays
+are sandboxed.
 
-| # | ID | Title | Objectives | Branches | Failure → recovery | Rewards / consequences |
+## Act 1: Coming Home (built 2026-12-01; data `Data/Missions/act1.json`)
+| # | Id | Title | Objectives (in story order) | Branches | Failure → recovery | Rewards / consequences |
 |---|---|---|---|---|---|---|
-| 1 | `mission.ch1.home_again` | Home Again | Arrive at Grandma's (checkpoint) · Talk to Grandma · *Look at the photo (opt.)* | — | restart mission | $200, Grandma trust/affection, `ch1.home`; **photo clue** |
-| 2 | `mission.ch1.southside_stories` | Southside Stories | Lou's barbershop · corner store · find Tone's studio | — | checkpoint | Contact Lou, Respect +2, `ch1.heard_five_crews` |
-| 3 | `mission.ch1.old_friends` | Old Friends | Meet Dre (cp) · reach the gym (cp) · *block* · *3-hit combo* · *throw* · win the spar | — | lose to Dre → checkpoint | $100, Dre friendship, `ch1.tutorial_complete`. **Combat tutorial** |
-| 4 | `mission.ch1.first_recording` | First Recording | Reach the studio (cp) · deal with Rell (cp) · [fight] beat Rell · record the demo | **talk** / **stand_ground** / **fight** (locked once chosen) | lose to Rell → checkpoint (branch persists) | Talk: +Professionalism, mild rivalry. Stand: +Respect, Rell respect + rivalry. Fight: +Respect/Fear, −Professionalism, Rell resentment. All: Tone respect, first-demo item |
-| 5 | `mission.ch1.prove_yourself` | Prove Yourself | Find the venue (cp) · sign up with Big Reece (cp) · beat Brick | — | lose to Brick → checkpoint | $500 purse, Respect +10, Fear +5, Notoriety +3, contact Reece. Underground-fight consequences apply |
-| 6 | `mission.ch1.the_invitation` | The Invitation | Meet Nia · tell Grandma | — | checkpoint | Contact Nia, invitation item, `story.ch2.showcase_invited`, **→ Chapter 2** |
-| 7 | `mission.ch1.porch_lights` | Porch Lights (vertical-slice crew encounter, added 2026-11-28) | Check on Ms. Tate next door (cp) · confront Junior Mercer (cp) · beat Junior (cp) · talk to Blade | — (every answer to Junior ends in a fight; the answers change Ms. Tate's trust and Junior's rivalry) | lose to Junior → checkpoint | Ms. Tate trust/affection, Blade respect, Respect +4, `ch1.blade_met`. Unlocks after Home Again and runs beside the main chain; Junior is pinned to the porch until beaten, Blade drives over from The Yard after the fight. Browser-tested; C# test written, not yet run |
-| S | `mission.side.grandmas_errand` | Grandma's Errand | Pick up the prescription · bring it home | — | restart | **−$15 copay**, Grandma trust/affection, `side.grandmas_errand.done` → changes Grandma's lines in mission 6 |
+| 1 | `mission.act1.home_aint_home` | Home Ain't Home | Come home (opening scene, cp) · Visit Grandma Ruth · *Look at the family photos* · *Explore the neighborhood (Ms. Tate)* · Walk through Southside (Marcus calls) · Visit Lou's (scene) · the standoff's outcome scene | **stand** / **lou** / **pay** (Malik's envelope) | can't fail | Contacts Lou and Grandma, Respect +1; stand: Lou respect/trust, Malik resentment/rivalry, Respect +1; lou: Lou +1/+1, Malik resentment; pay: −$40, Lou trust −1. Photo clue flag |
+| 2 | `mission.act1.old_friends` | Old Friends | Meet Darius (scene, cp) · Talk to Lou · Learn about the neighborhood · Meet Nia · Visit the courts (scene) · *Shoot around* · Catch up with Darius (scene) | — | can't fail | Contacts Darius and Nia, Darius friendship +3; Nia's answers move affection/trust; promise flag |
+| 3 | `mission.act1.first_impressions` | First Impressions | Head home for the night (cp) · Go to the Jam (scene, cp) · *Hand out backpacks* · Join the 3-on-3 (cp) · Win the fight against Malik · *Block · Dodge · Combo · Throw* · Head home · (Goldie's scene) | fight start and aftermath are dialogue choices (flags) | lose to Malik → "Run it back" scene, restart from the checkpoint | Respect +3, Darius friendship +2, `act1.goldie_aware`; aftermath: offer a hand (Respect +2, Darius +1), walk away (Respect +1) or the message for Goldie (Fear +2, Malik resentment +3) |
 
-Cross-mission memory examples already live: Big Reece's opening line changes if you talked Rell down; Rell's
-"stand" response softens if his respect for you is ≥10; Tone refuses to record until Rell is handled.
+## Side content (built; data `Data/Missions/chapter1.json`, kept from the earlier chapter 1, CHG-010)
+| Id | Title | Opens after | Objectives | Branches | Rewards / consequences |
+|---|---|---|---|---|---|
+| `mission.side.grandmas_errand` | Grandma's Errand | Mission 1 | Pick up the prescription · bring it home | — | −$15 copay, Grandma trust/affection, `side.grandmas_errand.done` |
+| `mission.ch1.first_recording` | First Recording | Mission 2 | Reach the studio (cp) · deal with Rell (cp) · [fight] beat Rell · record the demo | **talk** / **stand_ground** / **fight** | as before (Tone respect, first demo) |
+| `mission.ch1.prove_yourself` | Prove Yourself | First Recording | Find the venue · sign up with Big Reece · beat Brick | — | $500 purse, Respect, Fear, Notoriety, contact Reece |
+| `mission.ch1.old_friends` | Spar Day (was "Old Friends") | Mission 3 | Meet Dre · reach the gym · *block · combo · throw* · win the spar | — | $100, Dre friendship, `ch1.tutorial_complete` |
+| `mission.ch1.porch_lights` | Porch Lights | Mission 3 | Check on Ms. Tate · confront Junior · beat Junior · talk to Blade | — | Ms. Tate trust, Blade respect, Respect +4, `ch1.blade_met` (see StoryBible open question 1) |
 
-## Chapters 2–8 (planned)
-| Ch | Missions |
-|---|---|
-| 2 The Introduction | The Showcase · Five Kings · The Incident · Nobody Saw Nothing · The First Favor |
-| 3 Earn Your Name | The Test · Earn Your Place · No Free Rides · The Underground · A Seat at the Table |
-| 4 Blood Isn't Always Thicker | Family Business · Old Wounds · The Leak · Broken Trust · The Chairman |
-| 5 The City Divided | Territory Lines · The Price of Loyalty · No More Business · The Missing Records · Five Against One |
-| 6 The Southern Table | Behind Closed Doors · The Old Photograph · Solo's Secret · The Family Name · Somebody Knows You |
-| 7 The Bloodline | What Grandma Knows · The Last Day · The Man Behind the Table (`mission.ch7.man_behind_table`, sets the reveal flag) · The Reunion |
-| 8 Nobody Owns the South | Nobody Owns the South · The Final Decision |
+## Retired (kept in the data, switched off)
+`mission.ch1.home_again`, `mission.ch1.southside_stories` and `mission.ch1.the_invitation` (the Finess City chapter 1)
+only start if the story flag `legacy.ch1_main` is set before a new game, which only tests do.
 
 ## Trigger conventions
-`location.<district>.<place>` · `interact.<place>.<thing>` · `dialogue.<npc>.<event>` · `fight.won|lost.<fighter>` ·
-`combat.tutorial.<step>`. `GameContentLoader.CrossCheck` fails the build if an objective's trigger can't be produced.
+`location.<district>.<place>` · `interact.<place>.<thing>` · `dialogue.<dialogue id>.<event>` · `fight.won|lost.<fighter>`
+· `combat.tutorial.<step>` (blocked, dodged, combo, thrown) · `cutscene.<scene id>.done`. `GameContentLoader.CrossCheck`
+fails the build if an objective's trigger can't be produced.

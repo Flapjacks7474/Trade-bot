@@ -19,6 +19,7 @@ namespace FFTS.Runtime
         public TextAsset[] Races;
         public TextAsset[] NpcProfiles;
         public TextAsset[] Appearance;
+        public TextAsset[] Cinematics;
         public TextAsset ConversationRules;
         public TextAsset Districts;
         public TextAsset Crews;
@@ -29,6 +30,7 @@ namespace FFTS.Runtime
             Add(s.Missions, Missions); Add(s.Dialogues, Dialogues); Add(s.Styles, Styles); Add(s.Fighters, Fighters); Add(s.Layouts, Layouts);
             Add(s.Vehicles, Vehicles); Add(s.Races, Races); Add(s.NpcProfiles, NpcProfiles);
             Add(s.Appearance, Appearance);
+            Add(s.Cinematics, Cinematics);
             return s;
         }
 

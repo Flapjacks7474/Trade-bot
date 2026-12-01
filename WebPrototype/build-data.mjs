@@ -1,6 +1,8 @@
-// Collects the shared JSON content from the Unity project so the browser build uses exactly the same data.
+// Collects the browser build's JSON content. Since 2026-11-30 the browser build is reference-only (TD-021) and reads a
+// frozen copy of the Unity data taken before the South Side Stories v1.0 rewrite (WebPrototype/data/), so the Unity
+// project can change its content without breaking this build.
 import { readFileSync, readdirSync } from 'node:fs';
-const root = new URL('../Assets/_Project/Data/', import.meta.url);
+const root = new URL('./data/', import.meta.url);
 const j = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
 export function gameData() {
   return {

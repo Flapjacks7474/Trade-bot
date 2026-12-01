@@ -80,6 +80,38 @@ namespace FFTS.Runtime
             if (_opponentAnim != null) _opponentAnim.Bind(b);
             _accumulator = 0; _endTimer = 0; _latchedPresses = ButtonMask.None;
             gm.Notify("FIGHT: " + OpponentName + " (" + _venue + ")");
+            _lastHint = null;
+            ShowNextHint(gm);
+        }
+
+        private string _lastHint;
+
+        /// <summary>
+        /// Coaching during a tutorial fight: the hint of the first open "combat.tutorial.*" objective of the tracked
+        /// mission (Mission 3: Darius shouting from the fence). Shown once per objective.
+        /// </summary>
+        private void ShowNextHint(CoreGameManager gm)
+        {
+            var missions = gm.Session.Missions;
+            var d = missions.TrackedMission != null ? missions.Definition(missions.TrackedMission) : null;
+            if (d == null) return;
+            foreach (var o in d.Objectives)
+            {
+                if (o.Hint == null || o.Trigger == null || !o.Trigger.StartsWith("combat.tutorial.")) continue;
+                if (!missions.IsObjectiveOpen(d.Id, o.Id)) continue;
+                if (o.Hint != _lastHint) { _lastHint = o.Hint; gm.Notify(o.Hint); }
+                return;
+            }
+        }
+
+        /// <summary>First-time explanations of the two bars, once per save.</summary>
+        private void CheckTips(CoreGameManager gm)
+        {
+            var me = Sim.A; var story = gm.Session.Story;
+            if (me.Stamina < me.MaxStamina / 3f && !story.Has("tutorial.tip.stamina") && story.TrySet("tutorial.tip.stamina"))
+                gm.Notify("Stamina: attacks, blocks and dodges spend it. Back off and it comes back.");
+            if (me.Health < me.MaxHealth / 2f && !story.Has("tutorial.tip.health") && story.TrySet("tutorial.tip.health"))
+                gm.Notify("Health: if it runs out, you lose. Block or dodge to stop the bleeding.");
         }
 
         /// <summary>The active world object standing in for an NPC: a scheduled <see cref="NpcAgent"/> or a static placement.</summary>
@@ -137,6 +169,7 @@ namespace FFTS.Runtime
                 Sim.Step(playerInput, Ai.Think(Sim));
                 foreach (var e in Sim.Events) HandleEvent(gm, e);
             }
+            if (!Sim.IsOver) CheckTips(gm);
             UpdateViews(gm);
         }
 
@@ -146,15 +179,18 @@ namespace FFTS.Runtime
             switch (e.Type)
             {
                 case CombatEventType.Blocked:
-                    if (e.TargetId == PlayerFighterId) gm.ReportTrigger("combat.tutorial.blocked");
+                    if (e.TargetId == PlayerFighterId) { gm.ReportTrigger("combat.tutorial.blocked"); ShowNextHint(gm); }
+                    break;
+                case CombatEventType.Dodged:
+                    if (byPlayer) { gm.ReportTrigger("combat.tutorial.dodged"); ShowNextHint(gm); } // the dodger is the event's actor
                     break;
                 case CombatEventType.Hit:
                     if (byPlayer && e.Detail != null && e.Detail.StartsWith("combo ") && int.TryParse(e.Detail.Substring(6), out var n) && n >= 3)
-                        gm.ReportTrigger("combat.tutorial.combo");
+                    { gm.ReportTrigger("combat.tutorial.combo"); ShowNextHint(gm); }
                     (e.TargetId == PlayerFighterId ? _playerView : _opponentView)?.Flash();
                     break;
                 case CombatEventType.Thrown:
-                    if (byPlayer) gm.ReportTrigger("combat.tutorial.thrown");
+                    if (byPlayer) { gm.ReportTrigger("combat.tutorial.thrown"); ShowNextHint(gm); }
                     break;
                 case CombatEventType.FinisherStarted:
                     Rig()?.PlayFinisherShot(1.4f);

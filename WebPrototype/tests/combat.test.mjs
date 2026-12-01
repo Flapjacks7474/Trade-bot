@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { CombatSim, Fighter, Moveset, defaultConfig, FighterAI, C, S } from '../src/sim/combat.js';
 import { Rng } from '../src/sim/rng.js';
 
-const root = new URL('../../Assets/_Project/Data/', import.meta.url);
+const root = new URL('../data/', import.meta.url);
 const styles = JSON.parse(readFileSync(new URL('Moves/street_fighting.json', root))).Styles;
 const fighters = JSON.parse(readFileSync(new URL('Characters/fighters.json', root))).Fighters;
 const F = (id) => fighters.find((f) => f.Id === id);

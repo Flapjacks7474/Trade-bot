@@ -2,6 +2,254 @@
   "Rules": [
     {
       "NpcId": "npc.grandma",
+      "MissionActive": "mission.act1.home_aint_home",
+      "ObjectivesNotDone": [
+        "mission.act1.home_aint_home/visit_grandma"
+      ],
+      "DialogueId": "dialogue.act1.ruth_homecoming"
+    },
+    {
+      "NpcId": "npc.grandma",
+      "MissionActive": "mission.act1.home_aint_home",
+      "Bark": "Grandma Ruth: Food's on the stove. Go see Lou, then come eat."
+    },
+    {
+      "NpcId": "npc.grandma",
+      "MissionActive": "mission.act1.first_impressions",
+      "ObjectivesNotDone": [
+        "mission.act1.first_impressions/rest"
+      ],
+      "Bark": "Grandma Ruth: Your bed's made, baby. Big day tomorrow. Don't make me come get you."
+    },
+    {
+      "NpcId": "npc.grandma",
+      "MissionActive": "mission.act1.first_impressions",
+      "ObjectivesDone": [
+        "mission.act1.first_impressions/go_jam"
+      ],
+      "ObjectivesNotDone": [
+        "mission.act1.first_impressions/win_fight"
+      ],
+      "Bark": "Grandma Ruth: We judging. Don't block the view."
+    },
+    {
+      "NpcId": "npc.grandma",
+      "MissionActive": "mission.act1.first_impressions",
+      "ObjectivesDone": [
+        "mission.act1.first_impressions/win_fight"
+      ],
+      "ObjectivesNotDone": [
+        "mission.act1.first_impressions/head_home"
+      ],
+      "RequireFlags": [
+        "act1.m03.swung_first"
+      ],
+      "Bark": "Grandma Ruth doesn't look up from her fan. \"We'll talk at home.\""
+    },
+    {
+      "NpcId": "npc.grandma",
+      "MissionActive": "mission.act1.first_impressions",
+      "ObjectivesDone": [
+        "mission.act1.first_impressions/win_fight"
+      ],
+      "ObjectivesNotDone": [
+        "mission.act1.first_impressions/head_home"
+      ],
+      "Bark": "Grandma Ruth: Go put some ice on that hand. Then go home and eat."
+    },
+    {
+      "NpcId": "npc.tate",
+      "MissionActive": "mission.act1.home_aint_home",
+      "ObjectivesNotDone": [
+        "mission.act1.home_aint_home/explore"
+      ],
+      "DialogueId": "dialogue.act1.tate_porch"
+    },
+    {
+      "NpcId": "npc.tate",
+      "MissionActive": "mission.act1.home_aint_home",
+      "Bark": "Ms. Tate: Go on, now."
+    },
+    {
+      "NpcId": "npc.tate",
+      "MissionActive": "mission.act1.first_impressions",
+      "ObjectivesDone": [
+        "mission.act1.first_impressions/go_jam"
+      ],
+      "ObjectivesNotDone": [
+        "mission.act1.first_impressions/head_home"
+      ],
+      "Bark": "Ms. Tate: That Nia work too hard. Somebody marry that girl."
+    },
+    {
+      "NpcId": "npc.lou",
+      "MissionActive": "mission.act1.home_aint_home",
+      "ObjectivesNotDone": [
+        "mission.act1.home_aint_home/visit_grandma"
+      ],
+      "Bark": "Lou (through the window): Boy, go see your grandmama first, then come see me!"
+    },
+    {
+      "NpcId": "npc.lou",
+      "MissionActive": "mission.act1.home_aint_home",
+      "Bark": "Lou: (cutting) Sit down, I'm almost done with this one."
+    },
+    {
+      "NpcId": "npc.lou",
+      "MissionActive": "mission.act1.old_friends",
+      "ObjectivesNotDone": [
+        "mission.act1.old_friends/learn_neighborhood"
+      ],
+      "DialogueId": "dialogue.act1.lou_neighborhood"
+    },
+    {
+      "NpcId": "npc.lou",
+      "MissionActive": "mission.act1.old_friends",
+      "ObjectivesNotDone": [
+        "mission.act1.old_friends/talk_lou"
+      ],
+      "DialogueId": "dialogue.act1.lou_neighborhood"
+    },
+    {
+      "NpcId": "npc.lou",
+      "MissionActive": "mission.act1.old_friends",
+      "Bark": "Lou: Go on, they waiting on you at the courts."
+    },
+    {
+      "NpcId": "npc.lou",
+      "MissionActive": "mission.act1.first_impressions",
+      "ObjectivesDone": [
+        "mission.act1.first_impressions/go_jam"
+      ],
+      "ObjectivesNotDone": [
+        "mission.act1.first_impressions/head_home"
+      ],
+      "Bark": "Lou: Free cuts till three. You next if you sit still."
+    },
+    {
+      "NpcId": "npc.darius",
+      "MissionActive": "mission.act1.old_friends",
+      "ObjectivesNotDone": [
+        "mission.act1.old_friends/visit_courts"
+      ],
+      "Bark": "Darius: Courts, X. I'll meet you there. I got the ball in the car."
+    },
+    {
+      "NpcId": "npc.darius",
+      "MissionActive": "mission.act1.old_friends",
+      "Bark": "Darius: Shoot or don't, X. I ain't got all night."
+    },
+    {
+      "NpcId": "npc.darius",
+      "MissionActive": "mission.act1.first_impressions",
+      "ObjectivesDone": [
+        "mission.act1.first_impressions/go_jam"
+      ],
+      "ObjectivesNotDone": [
+        "mission.act1.first_impressions/join_game"
+      ],
+      "Bark": "Darius: X! We need a third! Come on!"
+    },
+    {
+      "NpcId": "npc.darius",
+      "MissionActive": "mission.act1.first_impressions",
+      "ObjectivesDone": [
+        "mission.act1.first_impressions/win_fight"
+      ],
+      "ObjectivesNotDone": [
+        "mission.act1.first_impressions/head_home"
+      ],
+      "Bark": "Darius: (rubbing his elbow) I'm fine. I'm GREAT. You seen the views on this already?"
+    },
+    {
+      "NpcId": "npc.darius",
+      "Bark": "Darius: X! Sneakers, hoops, life advice. What you need?"
+    },
+    {
+      "NpcId": "npc.nia",
+      "MissionActive": "mission.act1.old_friends",
+      "ObjectivesDone": [
+        "mission.act1.old_friends/meet_darius"
+      ],
+      "ObjectivesNotDone": [
+        "mission.act1.old_friends/meet_nia"
+      ],
+      "DialogueId": "dialogue.act1.nia_sidewalk"
+    },
+    {
+      "NpcId": "npc.nia",
+      "MissionActive": "mission.act1.first_impressions",
+      "ObjectivesDone": [
+        "mission.act1.first_impressions/go_jam"
+      ],
+      "ObjectivesNotDone": [
+        "mission.act1.first_impressions/win_fight"
+      ],
+      "Bark": "Nia: (into her headset) ...no, the DJ stays on till five. (to you) Backpacks are on the table, if you're helping."
+    },
+    {
+      "NpcId": "npc.nia",
+      "MissionActive": "mission.act1.first_impressions",
+      "ObjectivesDone": [
+        "mission.act1.first_impressions/win_fight"
+      ],
+      "ObjectivesNotDone": [
+        "mission.act1.first_impressions/head_home"
+      ],
+      "Bark": "Nia is talking to a man in a bank polo. She doesn't look over."
+    },
+    {
+      "NpcId": "npc.malik",
+      "MissionActive": "mission.act1.home_aint_home",
+      "ObjectivesNotDone": [
+        "mission.act1.home_aint_home/visit_lou"
+      ],
+      "Bark": "Malik doesn't look up from his phone."
+    },
+    {
+      "NpcId": "npc.malik",
+      "MissionActive": "mission.act1.first_impressions",
+      "ObjectivesDone": [
+        "mission.act1.first_impressions/join_game"
+      ],
+      "ObjectivesNotDone": [
+        "mission.act1.first_impressions/win_fight"
+      ],
+      "RequireFlags": [
+        "act1.m03.fight_started"
+      ],
+      "FightId": "fighter.malik",
+      "Venue": "Street"
+    },
+    {
+      "NpcId": "npc.malik",
+      "MissionActive": "mission.act1.first_impressions",
+      "ObjectivesDone": [
+        "mission.act1.first_impressions/join_game"
+      ],
+      "ObjectivesNotDone": [
+        "mission.act1.first_impressions/win_fight"
+      ],
+      "DialogueId": "dialogue.act1.m03_fight_start"
+    },
+    {
+      "NpcId": "npc.malik",
+      "Bark": "Malik: Keep walking, Hollywood."
+    },
+    {
+      "NpcId": "npc.goldie",
+      "Bark": "Goldie: Not yet, young'n. I'll send for you."
+    },
+    {
+      "NpcId": "npc.dre",
+      "MissionActive": "mission.ch1.old_friends",
+      "ObjectivesNotDone": [
+        "mission.ch1.old_friends/meet_dre"
+      ],
+      "DialogueId": "dialogue.side.dre_spar"
+    },
+    {
+      "NpcId": "npc.grandma",
       "MissionActive": "mission.ch1.home_again",
       "DialogueId": "dialogue.grandma.welcome"
     },
@@ -21,10 +269,6 @@
     {
       "NpcId": "npc.grandma",
       "DialogueId": "dialogue.grandma.home"
-    },
-    {
-      "NpcId": "npc.lou",
-      "DialogueId": "dialogue.lou.barbershop"
     },
     {
       "NpcId": "npc.dre",
@@ -56,10 +300,6 @@
         "mission.ch1.old_friends/win_spar"
       ],
       "Bark": "Dre: Wings on me. Just don't tell nobody at the courts, X."
-    },
-    {
-      "NpcId": "npc.dre",
-      "DialogueId": "dialogue.dre.reunion"
     },
     {
       "NpcId": "npc.rell",
@@ -188,6 +428,14 @@
     {
       "NpcId": "npc.blade",
       "Bark": "Blade doesn't look up. \"Not today.\""
+    },
+    {
+      "NpcId": "npc.lou",
+      "DialogueId": "dialogue.act1.lou_shop"
+    },
+    {
+      "NpcId": "npc.dre",
+      "Bark": "Dre: Ayy, X! Darius told me you was back. Come by the courts sometime."
     }
   ]
 }

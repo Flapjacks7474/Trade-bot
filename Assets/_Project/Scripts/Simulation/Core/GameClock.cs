@@ -49,6 +49,19 @@ namespace FFTS.Core
             }
         }
 
+        /// <summary>
+        /// Story time jump: if the clock reads earlier than hour:minute today, moves forward to it. Never goes backwards
+        /// and never skips a whole day (a scene set at 9 PM that starts at 10 PM just plays at 10 PM). Returns minutes moved.
+        /// </summary>
+        public int AdvanceToAtLeast(int hour, int minute)
+        {
+            int target = hour * 60 + minute;
+            int delta = target - MinuteOfDay;
+            if (delta <= 0) return 0;
+            Advance(delta);
+            return delta;
+        }
+
         public void Restore(long totalMinutes)
         {
             if (totalMinutes < 0) throw new ArgumentOutOfRangeException(nameof(totalMinutes));

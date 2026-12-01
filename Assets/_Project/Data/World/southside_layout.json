@@ -70,14 +70,15 @@
         {
           "Id": "ia.grandma_house.photo",
           "Verb": "look",
-          "Prompt": "Look at the old photo",
+          "Prompt": "Look at the photos in the window",
           "Trigger": "interact.grandma_house.photo",
           "DialogueId": null,
           "FighterId": null,
           "VenueType": null,
           "OffsetX": 2,
           "OffsetZ": -6,
-          "Priority": 1
+          "Priority": 1,
+          "Description": "School pictures, three rows deep. Marcus at twelve with a gap tooth. You at six in a too-big suit. Grandma in all of them, in the back, not smiling for the camera."
         },
         {
           "Id": "ia.grandma_house.deliver",
@@ -168,7 +169,10 @@
       "Height": 5,
       "Color": "#2b5f9e",
       "EnterTrigger": "location.southside.barbershop",
-      "Interactions": []
+      "Interactions": [],
+      "Interior": true,
+      "DoorSide": "north",
+      "DoorWidth": 1.8
     },
     {
       "Id": "location.southside.clothing_store",
@@ -220,7 +224,37 @@
       "Height": 0.5,
       "Color": "#4f6d7a",
       "EnterTrigger": "location.southside.basketball_courts",
-      "Interactions": []
+      "Interactions": [
+        {
+          "Id": "ia.courts.shoot",
+          "Verb": "shoot",
+          "Prompt": "Shoot around with Darius",
+          "Trigger": "interact.courts.shoot",
+          "OffsetX": 10,
+          "OffsetZ": 0,
+          "Priority": 1,
+          "Description": "Swish. DARIUS: Okay, okay. Lucky.|Off the back iron. DARIUS: THERE it is. Hollywood got Hollywood range.|Swish. DARIUS: ...Aight, you still got it. Don't tell nobody I said that."
+        },
+        {
+          "Id": "ia.courts.backpacks",
+          "Verb": "use",
+          "Prompt": "Hand out backpacks",
+          "Trigger": "interact.courts.backpacks",
+          "OffsetX": -8,
+          "OffsetZ": 10,
+          "Priority": 3,
+          "Description": "Twenty backpacks, twenty kids, one little girl who asks if you're famous. You say no. She says 'You look famous.'"
+        },
+        {
+          "Id": "ia.courts.game",
+          "Verb": "use",
+          "Prompt": "Join Darius's 3-on-3",
+          "Trigger": "interact.courts.game",
+          "OffsetX": 3,
+          "OffsetZ": 0,
+          "Priority": 3
+        }
+      ]
     },
     {
       "Id": "location.southside.underground_venue",
@@ -286,6 +320,22 @@
       "Color": "#555555",
       "EnterTrigger": "location.southside.race_start",
       "Interactions": []
+    },
+    {
+      "Id": "location.southside.goldies_detail",
+      "DisplayName": "Goldie's Detail",
+      "Type": "hq",
+      "X": 82,
+      "Z": -45,
+      "Width": 18,
+      "Depth": 12,
+      "Height": 6,
+      "Color": "#b8860b",
+      "EnterTrigger": null,
+      "Interactions": [],
+      "Interior": true,
+      "DoorSide": "east",
+      "DoorWidth": 7
     }
   ],
   "Npcs": [
@@ -359,7 +409,8 @@
       "OffsetX": 6,
       "OffsetZ": 6,
       "Color": "#ffd166",
-      "PlacementId": "placement.nia"
+      "PlacementId": "placement.nia",
+      "ShowAfterObjective": "mission.act1.old_friends/meet_nia"
     },
     {
       "NpcId": "npc.marlo",
@@ -396,6 +447,374 @@
       "OffsetZ": -14,
       "Color": "#9d0208",
       "PlacementId": "placement.blade"
+    },
+    {
+      "PlacementId": "placement.goldie",
+      "ShowAfterObjective": "mission.act1.first_impressions/head_home",
+      "HideAfterObjective": null,
+      "NpcId": "npc.goldie",
+      "DisplayName": "Goldie",
+      "LocationId": "location.southside.goldies_detail",
+      "InteractionId": null,
+      "OffsetX": 5,
+      "OffsetZ": 0,
+      "Color": "#d4af37"
+    }
+  ],
+  "Props": [
+    {
+      "Id": "prop.grandma.porch",
+      "X": -60,
+      "Y": 0,
+      "Z": 33.6,
+      "Width": 10,
+      "Height": 0.35,
+      "Depth": 2.8,
+      "RotY": 0,
+      "Color": "#8b6b4a",
+      "Collider": true
+    },
+    {
+      "Id": "prop.grandma.steps",
+      "X": -60,
+      "Y": 0,
+      "Z": 31.8,
+      "Width": 2.2,
+      "Height": 0.18,
+      "Depth": 0.9,
+      "RotY": 0,
+      "Color": "#7a5c3e",
+      "Collider": true
+    },
+    {
+      "Id": "prop.grandma.rocker",
+      "X": -63,
+      "Y": 0.35,
+      "Z": 34.1,
+      "Width": 0.8,
+      "Height": 1.0,
+      "Depth": 0.8,
+      "RotY": 0,
+      "Color": "#5c4128"
+    },
+    {
+      "Id": "prop.grandma.rail_w",
+      "X": -64.9,
+      "Y": 0.35,
+      "Z": 33.6,
+      "Width": 0.12,
+      "Height": 0.9,
+      "Depth": 2.8,
+      "RotY": 0,
+      "Color": "#d9d2c3"
+    },
+    {
+      "Id": "prop.grandma.rail_e",
+      "X": -55.1,
+      "Y": 0.35,
+      "Z": 33.6,
+      "Width": 0.12,
+      "Height": 0.9,
+      "Depth": 2.8,
+      "RotY": 0,
+      "Color": "#d9d2c3"
+    },
+    {
+      "Id": "prop.tate.porch",
+      "X": -40,
+      "Y": 0,
+      "Z": 33.6,
+      "Width": 8,
+      "Height": 0.35,
+      "Depth": 2.6,
+      "RotY": 0,
+      "Color": "#9c8a73",
+      "Collider": true
+    },
+    {
+      "Id": "prop.suv.black",
+      "X": -66,
+      "Y": 0,
+      "Z": 15.2,
+      "Width": 4.9,
+      "Height": 1.8,
+      "Depth": 2.0,
+      "RotY": 0,
+      "Color": "#0b0b0b",
+      "HideAfterObjective": "mission.act1.home_aint_home/visit_lou"
+    },
+    {
+      "Id": "prop.lou.chair1",
+      "X": 12.5,
+      "Y": 0,
+      "Z": -27.2,
+      "Width": 0.8,
+      "Height": 1.1,
+      "Depth": 0.8,
+      "RotY": 0,
+      "Color": "#9e2b2b"
+    },
+    {
+      "Id": "prop.lou.chair2",
+      "X": 15.0,
+      "Y": 0,
+      "Z": -27.2,
+      "Width": 0.8,
+      "Height": 1.1,
+      "Depth": 0.8,
+      "RotY": 0,
+      "Color": "#9e2b2b"
+    },
+    {
+      "Id": "prop.lou.chair3",
+      "X": 17.5,
+      "Y": 0,
+      "Z": -27.2,
+      "Width": 0.8,
+      "Height": 1.1,
+      "Depth": 0.8,
+      "RotY": 0,
+      "Color": "#9e2b2b"
+    },
+    {
+      "Id": "prop.lou.mirror",
+      "X": 15,
+      "Y": 1.0,
+      "Z": -28.75,
+      "Width": 8,
+      "Height": 1.4,
+      "Depth": 0.08,
+      "RotY": 0,
+      "Color": "#cfe8ef"
+    },
+    {
+      "Id": "prop.lou.counter",
+      "X": 19.1,
+      "Y": 0,
+      "Z": -24.5,
+      "Width": 1.0,
+      "Height": 1.05,
+      "Depth": 3.0,
+      "RotY": 0,
+      "Color": "#3b3b3b"
+    },
+    {
+      "Id": "prop.lou.bench",
+      "X": 12.6,
+      "Y": 0,
+      "Z": -21.8,
+      "Width": 3.2,
+      "Height": 0.45,
+      "Depth": 0.6,
+      "RotY": 0,
+      "Color": "#6b4f2e"
+    },
+    {
+      "Id": "prop.courts.pole_sw",
+      "X": -113.5,
+      "Y": 0,
+      "Z": -38.5,
+      "Width": 0.25,
+      "Height": 8,
+      "Depth": 0.25,
+      "RotY": 0,
+      "Color": "#9aa0a6"
+    },
+    {
+      "Id": "prop.courts.pole_se",
+      "X": -86.5,
+      "Y": 0,
+      "Z": -38.5,
+      "Width": 0.25,
+      "Height": 8,
+      "Depth": 0.25,
+      "RotY": 0,
+      "Color": "#9aa0a6"
+    },
+    {
+      "Id": "prop.courts.pole_nw",
+      "X": -113.5,
+      "Y": 0,
+      "Z": -21.5,
+      "Width": 0.25,
+      "Height": 8,
+      "Depth": 0.25,
+      "RotY": 0,
+      "Color": "#9aa0a6",
+      "Label": "Lights donated by Marcus Hayes. For Magnolia."
+    },
+    {
+      "Id": "prop.courts.pole_ne",
+      "X": -86.5,
+      "Y": 0,
+      "Z": -21.5,
+      "Width": 0.25,
+      "Height": 8,
+      "Depth": 0.25,
+      "RotY": 0,
+      "Color": "#9aa0a6"
+    },
+    {
+      "Id": "prop.courts.hoop_w",
+      "X": -112.2,
+      "Y": 0,
+      "Z": -30,
+      "Width": 0.2,
+      "Height": 3.05,
+      "Depth": 1.8,
+      "RotY": 0,
+      "Color": "#e9ecef"
+    },
+    {
+      "Id": "prop.courts.hoop_e",
+      "X": -87.8,
+      "Y": 0,
+      "Z": -30,
+      "Width": 0.2,
+      "Height": 3.05,
+      "Depth": 1.8,
+      "RotY": 0,
+      "Color": "#e9ecef"
+    },
+    {
+      "Id": "prop.jam.tent_backpacks",
+      "X": -108,
+      "Y": 0,
+      "Z": -18.5,
+      "Width": 3.2,
+      "Height": 2.6,
+      "Depth": 3.0,
+      "RotY": 0,
+      "Color": "#f8f9fa",
+      "Label": "Free backpacks",
+      "ShowAfterObjective": "mission.act1.first_impressions/rest",
+      "HideAfterObjective": "mission.act1.first_impressions/head_home"
+    },
+    {
+      "Id": "prop.jam.tent_food",
+      "X": -100,
+      "Y": 0,
+      "Z": -18.5,
+      "Width": 3.2,
+      "Height": 2.6,
+      "Depth": 3.0,
+      "RotY": 0,
+      "Color": "#f8f9fa",
+      "Label": "Food",
+      "ShowAfterObjective": "mission.act1.first_impressions/rest",
+      "HideAfterObjective": "mission.act1.first_impressions/head_home"
+    },
+    {
+      "Id": "prop.jam.tent_cuts",
+      "X": -92,
+      "Y": 0,
+      "Z": -18.5,
+      "Width": 3.2,
+      "Height": 2.6,
+      "Depth": 3.0,
+      "RotY": 0,
+      "Color": "#f8f9fa",
+      "Label": "Free cuts with Lou",
+      "ShowAfterObjective": "mission.act1.first_impressions/rest",
+      "HideAfterObjective": "mission.act1.first_impressions/head_home"
+    },
+    {
+      "Id": "prop.jam.dj",
+      "X": -84.5,
+      "Y": 0,
+      "Z": -30,
+      "Width": 1.2,
+      "Height": 1.0,
+      "Depth": 3.0,
+      "RotY": 0,
+      "Color": "#212529",
+      "Label": "DJ",
+      "ShowAfterObjective": "mission.act1.first_impressions/rest",
+      "HideAfterObjective": "mission.act1.first_impressions/head_home"
+    },
+    {
+      "Id": "prop.jam.grill",
+      "X": -116,
+      "Y": 0,
+      "Z": -18.5,
+      "Width": 1.2,
+      "Height": 1.0,
+      "Depth": 0.8,
+      "RotY": 0,
+      "Color": "#343a40",
+      "ShowAfterObjective": "mission.act1.first_impressions/rest",
+      "HideAfterObjective": "mission.act1.first_impressions/head_home"
+    },
+    {
+      "Id": "prop.jam.banner",
+      "X": -100,
+      "Y": 2.8,
+      "Z": -16.8,
+      "Width": 12,
+      "Height": 0.9,
+      "Depth": 0.1,
+      "RotY": 0,
+      "Color": "#ffd166",
+      "Label": "SOUTHSIDE BACK-TO-SCHOOL JAM",
+      "ShowAfterObjective": "mission.act1.first_impressions/rest",
+      "HideAfterObjective": "mission.act1.first_impressions/head_home"
+    },
+    {
+      "Id": "prop.goldie.car",
+      "X": 80,
+      "Y": 1.1,
+      "Z": -45,
+      "Width": 2.0,
+      "Height": 1.4,
+      "Depth": 4.8,
+      "RotY": 0,
+      "Color": "#111111"
+    },
+    {
+      "Id": "prop.goldie.lift",
+      "X": 80,
+      "Y": 0,
+      "Z": -45,
+      "Width": 2.6,
+      "Height": 1.1,
+      "Depth": 0.3,
+      "RotY": 0,
+      "Color": "#6c757d"
+    },
+    {
+      "Id": "prop.goldie.bench",
+      "X": 75,
+      "Y": 0,
+      "Z": -49.5,
+      "Width": 3.0,
+      "Height": 1.0,
+      "Depth": 0.8,
+      "RotY": 0,
+      "Color": "#495057"
+    },
+    {
+      "Id": "prop.jam.chair_ruth",
+      "X": -115,
+      "Y": 0,
+      "Z": -24,
+      "Width": 0.6,
+      "Height": 0.5,
+      "Depth": 0.6,
+      "Color": "#e9c46a",
+      "ShowAfterObjective": "mission.act1.first_impressions/rest",
+      "HideAfterObjective": "mission.act1.first_impressions/head_home"
+    },
+    {
+      "Id": "prop.jam.chair_tate",
+      "X": -113.8,
+      "Y": 0,
+      "Z": -23.8,
+      "Width": 0.6,
+      "Height": 0.5,
+      "Depth": 0.6,
+      "Color": "#e9c46a",
+      "ShowAfterObjective": "mission.act1.first_impressions/rest",
+      "HideAfterObjective": "mission.act1.first_impressions/head_home"
     }
   ]
 }

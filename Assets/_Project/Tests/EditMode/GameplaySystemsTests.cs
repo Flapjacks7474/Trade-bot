@@ -232,10 +232,10 @@ namespace FFTS.Tests
         }
 
         [Test]
-        public void EightDistrictsFiveCrewsAndCastingGateDefaultsClosed()
+        public void FiveDistrictsFiveCrewsAndCastingGateDefaultsClosed()
         {
             var d = Newtonsoft.Json.JsonConvert.DeserializeObject<DistrictFile>(TestData.Read("World/districts.json"));
-            Assert.AreEqual(8, d.Districts.Count);
+            Assert.AreEqual(5, d.Districts.Count, "South Side Stories v1.0: Southside, Downtown, East Ridge, West End, The Heights");
             var crews = CrewFile.Parse(TestData.Read("Crews/crews.json"), new ValidationReport());
             Assert.AreEqual(5, crews.Crews.Count);
             foreach (var c in crews.Crews)

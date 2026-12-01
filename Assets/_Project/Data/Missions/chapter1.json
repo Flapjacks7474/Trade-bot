@@ -14,7 +14,9 @@
       "Prerequisites": {
         "MissionsCompleted": [],
         "MinChapter": 1,
-        "FlagsAtLeast": {},
+        "FlagsAtLeast": {
+          "legacy.ch1_main": 1
+        },
         "FlagsAbsent": []
       },
       "Objectives": [
@@ -81,7 +83,9 @@
           "mission.ch1.home_again"
         ],
         "MinChapter": 1,
-        "FlagsAtLeast": {},
+        "FlagsAtLeast": {
+          "legacy.ch1_main": 1
+        },
         "FlagsAbsent": []
       },
       "Objectives": [
@@ -125,24 +129,22 @@
         }
       ],
       "Recovery": "RestartFromCheckpoint",
-      "Unlocks": [
-        "mission.ch1.old_friends"
-      ]
+      "Unlocks": []
     },
     {
       "Id": "mission.ch1.old_friends",
-      "Title": "Old Friends",
+      "Title": "Spar Day",
       "Chapter": 1,
       "Order": 3,
-      "Category": "Main",
+      "Category": "Side",
       "GiverNpc": "npc.dre",
       "LocationId": "location.southside.community_gym",
-      "Cause": "Dre heard you were back and wants to see if you still got hands.",
-      "Purpose": "The first real hand-to-hand combat tutorial, framed as friendly sparring.",
-      "Summary": "Meet Dre at the courts, then spar at the community gym. Block, combo, grapple — then win.",
+      "Cause": "Dre saw the video from the Jam. He says Xavier was wide open on Malik's hooks and wants to prove it at the gym.",
+      "Purpose": "Side content (CHG-010): a friendly spar with Dre, a friend from the courts and the gym, to practise the fight basics.",
+      "Summary": "Find Dre at the courts, take the spar at the community gym, loser buys wings.",
       "Prerequisites": {
         "MissionsCompleted": [
-          "mission.ch1.southside_stories"
+          "mission.act1.first_impressions"
         ],
         "MinChapter": 1,
         "FlagsAtLeast": {},
@@ -216,16 +218,14 @@
         }
       ],
       "Recovery": "RestartFromCheckpoint",
-      "Unlocks": [
-        "mission.ch1.first_recording"
-      ]
+      "Unlocks": []
     },
     {
       "Id": "mission.ch1.first_recording",
       "Title": "First Recording",
       "Chapter": 1,
       "Order": 4,
-      "Category": "Main",
+      "Category": "Side",
       "GiverNpc": "npc.tone",
       "LocationId": "location.southside.tone_studio",
       "Cause": "Tone has one open booth slot this week. Rell has been treating it like his.",
@@ -233,7 +233,7 @@
       "Summary": "Get to Tone's studio, deal with Rell however you choose, and lay down your first demo.",
       "Prerequisites": {
         "MissionsCompleted": [
-          "mission.ch1.old_friends"
+          "mission.act1.old_friends"
         ],
         "MinChapter": 1,
         "FlagsAtLeast": {},
@@ -407,7 +407,7 @@
       "Title": "Prove Yourself",
       "Chapter": 1,
       "Order": 5,
-      "Category": "Main",
+      "Category": "Side",
       "GiverNpc": "npc.big_reece",
       "LocationId": "location.southside.underground_venue",
       "Cause": "Word of the studio got around. Big Reece runs the fights under the old cold-storage plant and wants to see you in his ring.",
@@ -472,9 +472,7 @@
         }
       ],
       "Recovery": "RestartFromCheckpoint",
-      "Unlocks": [
-        "mission.ch1.the_invitation"
-      ]
+      "Unlocks": []
     },
     {
       "Id": "mission.ch1.the_invitation",
@@ -492,7 +490,9 @@
           "mission.ch1.prove_yourself"
         ],
         "MinChapter": 1,
-        "FlagsAtLeast": {},
+        "FlagsAtLeast": {
+          "legacy.ch1_main": 1
+        },
         "FlagsAbsent": []
       },
       "Objectives": [
@@ -536,7 +536,7 @@
       "Title": "Porch Lights",
       "Chapter": 1,
       "Order": 7,
-      "Category": "Main",
+      "Category": "Side",
       "GiverNpc": "npc.tate",
       "LocationId": "location.southside.tate_house",
       "Cause": "Junior Mercer has been collecting from Ms. Tate next door every first of the month, and Blade never signed off on it.",
@@ -544,7 +544,7 @@
       "Summary": "Check on Ms. Tate next door, deal with Junior Mercer, and meet the man who runs Southside.",
       "Prerequisites": {
         "MissionsCompleted": [
-          "mission.ch1.home_again"
+          "mission.act1.first_impressions"
         ],
         "MinChapter": 1,
         "FlagsAtLeast": {},
@@ -627,7 +627,7 @@
       "Summary": "Pick up Grandma's prescription (you cover the $15 copay) and bring it home.",
       "Prerequisites": {
         "MissionsCompleted": [
-          "mission.ch1.home_again"
+          "mission.act1.home_aint_home"
         ],
         "MinChapter": 1,
         "FlagsAtLeast": {},

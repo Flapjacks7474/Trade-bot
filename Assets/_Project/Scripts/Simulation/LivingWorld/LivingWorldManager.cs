@@ -172,13 +172,23 @@ namespace FFTS.LivingWorld
             var l = _layout.Find(locationId);
             if (l == null) return Vector2.Zero;
             var center = new Vector2(l.X, l.Z);
+            if (l.Interior)
+            {
+                // Walk-in buildings: people stand inside, in a row just in from the north wall, not out on the curb.
+                var row = center + new Vector2(0, l.Depth / 2f - 1.5f);
+                return FreeSlot(locationId, npcId, row, new Vector2(1, 0));
+            }
             var road = _graph.EdgeCount > 0 ? _graph.NearestRoadPoint(center, out _) : center + new Vector2(0, -1);
             var dir = road - center;
             if (dir.LengthSquared() < 0.01f) dir = new Vector2(0, -1);
             dir = Vector2.Normalize(dir);
             float half = Math.Abs(dir.X) * l.Width / 2f + Math.Abs(dir.Y) * l.Depth / 2f;
             var door = center + dir * (half + 2f);
-            var side = new Vector2(-dir.Y, dir.X);
+            return FreeSlot(locationId, npcId, door, new Vector2(-dir.Y, dir.X));
+        }
+
+        private Vector2 FreeSlot(string locationId, string npcId, Vector2 door, Vector2 side)
+        {
             int preferred = (int)(StableHash(npcId) % 5) - 2;
 
             var taken = new List<Vector2>();
@@ -240,6 +250,26 @@ namespace FFTS.LivingWorld
                 if (!n.Held) n.Status = NpcStatus.Traveling;
                 _bus?.Publish(new NpcDeparted(id, from, e.LocationId));
             }
+        }
+
+        /// <summary>
+        /// Story-scripted placement (TD-024): puts an NPC at a location at once, where a cinematic leaves them, instead of
+        /// making the player wait while they walk there (BUG-027). x/z are world coordinates; omit them for the NPC's usual
+        /// spot. The schedule takes over at the next re-plan, so the NPC's story pin must agree with the place or they walk
+        /// off again.
+        /// </summary>
+        public bool PlaceAt(string npcId, string locationId, float? x = null, float? z = null, float? headingDeg = null)
+        {
+            var n = Get(npcId);
+            if (n == null || _layout.Find(locationId) == null) return false;
+            var spot = x.HasValue && z.HasValue ? new Vector2(x.Value, z.Value) : SpotAt(locationId, npcId);
+            n.X = spot.X; n.Z = spot.Y;
+            n.LocationId = locationId; n.TargetLocationId = locationId;
+            n.Path.Clear(); n.PathIndex = 0; n.Accumulated = 0;
+            if (headingDeg.HasValue) n.HeadingDeg = headingDeg.Value;
+            n.Status = n.Held ? NpcStatus.Held : NpcStatus.AtLocation;
+            _bus?.Publish(new NpcArrived(npcId, locationId, n.Activity));
+            return true;
         }
 
         /// <summary>Freeze an NPC (e.g. while the player talks to them).</summary>

@@ -3,9 +3,9 @@
     {
       "Id": "district.southside",
       "DisplayName": "Southside",
-      "ControllingCrew": "crew.slaughterhouse",
+      "ControllingCrew": "crew.southside_syndicate",
       "InVerticalSlice": true,
-      "Description": "Where you start. Porches, corner stores, the gym, the fights under the old cold-storage plant.",
+      "Description": "Xavier's childhood neighborhood: Grandma Ruth's house, Lou's barbershop, the courts, neighborhood businesses, and the first crew conflict.",
       "Features": [
         "Grandmother's house",
         "Apartment complexes",
@@ -29,120 +29,61 @@
       ]
     },
     {
-      "Id": "district.crown_center",
-      "DisplayName": "Crown Center",
-      "ControllingCrew": "crew.crown_syndicate",
-      "Description": "Downtown luxury and entertainment.",
-      "Features": [
-        "Luxury apartments",
-        "Executive offices",
-        "Luxury dealerships",
-        "High-end studios",
-        "Hotels",
-        "Rooftop lounges",
-        "Nightclubs"
-      ],
-      "Landmarks": [
-        "Crown Tower"
-      ]
-    },
-    {
-      "Id": "district.east_end",
-      "DisplayName": "East End",
-      "ControllingCrew": "crew.slime_circle",
-      "Description": "Industrial, independent, loud.",
-      "Features": [
-        "Warehouses",
-        "Garages",
-        "Custom shops",
-        "Underground music venues",
-        "Independent studios",
-        "Street racing"
-      ],
-      "Landmarks": [
-        "Slime House",
-        "East End Customs"
-      ]
-    },
-    {
-      "Id": "district.westside",
-      "DisplayName": "Westside",
-      "ControllingCrew": "crew.4pf_empire",
-      "Description": "Older neighborhoods and small business.",
-      "Features": [
-        "Community gyms",
-        "Barbershops",
-        "Restaurants",
-        "Clothing shops",
-        "Music venues"
-      ],
-      "Landmarks": [
-        "The Blueprint"
-      ]
-    },
-    {
-      "Id": "district.north_heights",
-      "DisplayName": "North Heights",
-      "ControllingCrew": "crew.tru_alliance",
-      "Description": "Luxury homes and private parties. Crown Syndicate influence in parts.",
-      "Features": [
-        "Luxury homes",
-        "Restaurants",
-        "Shopping",
-        "Private parties",
-        "Nightclubs"
-      ],
-      "Landmarks": [
-        "The Estate"
-      ]
-    },
-    {
-      "Id": "district.the_strip",
-      "DisplayName": "The Strip",
-      "ControllingCrew": null,
-      "Description": "Contested nightlife corridor.",
+      "Id": "district.downtown",
+      "DisplayName": "Downtown Franklin",
+      "ControllingCrew": "crew.downtown_circle",
+      "Description": "Nightclubs, expensive apartments, restaurants, corporate buildings and entertainment venues.",
       "Features": [
         "Nightclubs",
-        "Hotels",
-        "Concert venues",
-        "Lounges",
-        "Car meets"
+        "Expensive apartments",
+        "Restaurants",
+        "Corporate buildings",
+        "Entertainment venues"
       ],
-      "Landmarks": [
-        "The Overlook"
-      ]
+      "Landmarks": [],
+      "InVerticalSlice": false
     },
     {
-      "Id": "district.old_town",
-      "DisplayName": "Old Town",
-      "ControllingCrew": "crew.tru_alliance",
-      "Description": "Historic commercial district with hidden businesses.",
+      "Id": "district.east_ridge",
+      "DisplayName": "East Ridge",
+      "ControllingCrew": "crew.east_ridge_collective",
+      "Description": "Residential neighborhoods, shopping centers, industrial properties and street racing.",
       "Features": [
-        "Historic buildings",
-        "Independent stores",
-        "Offices",
-        "Hidden businesses"
+        "Residential neighborhoods",
+        "Shopping centers",
+        "Industrial properties",
+        "Street racing locations"
       ],
-      "Landmarks": [
-        "The Backroom"
-      ]
+      "Landmarks": [],
+      "InVerticalSlice": false
     },
     {
-      "Id": "district.county_line",
-      "DisplayName": "Outskirts / County Line",
-      "ControllingCrew": null,
-      "Description": "Rural roads, raceways, secrets.",
+      "Id": "district.west_end",
+      "DisplayName": "West End",
+      "ControllingCrew": "crew.west_end_reapers",
+      "Description": "Older neighborhoods, boxing gyms, car shops and local businesses with a strong community identity.",
       "Features": [
-        "County Line Motel",
-        "Raceways",
-        "Truck stops",
-        "Rural roads",
-        "Abandoned structures"
+        "Older neighborhoods",
+        "Boxing gyms",
+        "Car shops",
+        "Local businesses"
       ],
-      "Landmarks": [
-        "County Line Motel",
-        "County Line Raceway"
-      ]
+      "Landmarks": [],
+      "InVerticalSlice": false
+    },
+    {
+      "Id": "district.the_heights",
+      "DisplayName": "The Heights",
+      "ControllingCrew": "crew.heights_organization",
+      "Description": "Mansions, luxury dealerships, exclusive clubs, high-end businesses and the city's wealthy and influential residents.",
+      "Features": [
+        "Mansions",
+        "Luxury dealerships",
+        "Exclusive clubs",
+        "High-end businesses"
+      ],
+      "Landmarks": [],
+      "InVerticalSlice": false
     }
   ]
 }

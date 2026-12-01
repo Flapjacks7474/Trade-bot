@@ -23,6 +23,7 @@ namespace FFTS.Session
         public List<string> Races = new List<string>();
         public List<string> NpcProfiles = new List<string>();
         public List<string> Appearance = new List<string>();
+        public List<string> Cinematics = new List<string>();
     }
 
     public static class GameContentLoader
@@ -30,7 +31,7 @@ namespace FFTS.Session
         /// <summary>Triggers emitted by runtime code rather than content files.</summary>
         public static readonly string[] RuntimeTriggers =
         {
-            "combat.tutorial.blocked", "combat.tutorial.combo", "combat.tutorial.thrown"
+            "combat.tutorial.blocked", "combat.tutorial.combo", "combat.tutorial.thrown", "combat.tutorial.dodged"
         };
 
         public static GameContent Load(ContentSources src, ValidationReport report, out List<DistrictLayout> layouts)
@@ -49,6 +50,7 @@ namespace FFTS.Session
             content.Layout = layouts.Count > 0 ? layouts[0] : null;
             if (content.Layout != null)
                 foreach (var json in src.NpcProfiles) content.NpcProfiles.AddRange(LivingWorldManager.Parse(json, content.Layout, report));
+            foreach (var json in src.Cinematics) content.Cinematics.AddRange(FFTS.Cinematics.CinematicLoader.Parse(json, report));
             CrossCheck(content, layouts, report);
             return content;
         }
@@ -105,6 +107,14 @@ namespace FFTS.Session
                     if (layouts.Count > 0 && !layouts.Exists(l => l.Find(g.LocationId) != null)) report.Error($"Garage {g.Id}: location {g.LocationId} not in any layout.");
             if (content.Combat != null)
                 foreach (var f in content.Combat.Fighters) { producible.Add("fight.won." + f.Id); producible.Add("fight.lost." + f.Id); }
+            foreach (var c in content.Cinematics) producible.Add(FFTS.Cinematics.CinematicDirector.DoneTrigger(c.Id));
+            if (content.Cinematics.Count > 0)
+            {
+                var npcs = new HashSet<string>();
+                foreach (var p in content.NpcProfiles) npcs.Add(p.NpcId);
+                foreach (var layout in layouts) foreach (var n in layout.Npcs) npcs.Add(n.NpcId);
+                FFTS.Cinematics.CinematicLoader.CrossCheck(content, content.Layout, npcs, report);
+            }
 
             foreach (var m in content.Missions)
             {

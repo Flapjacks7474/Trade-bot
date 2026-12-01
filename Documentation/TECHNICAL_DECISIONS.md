@@ -136,3 +136,29 @@ targets: 60+ fps on Omar's desktop, a steady 30+ fps on a typical laptop, with t
 Low). Mobile-specific work (touch controls, iOS builds, ASTC textures, Apple/Google accounts) leaves the plan. Existing
 mobile-friendly code (the browser build's touch controls, the input abstraction) is kept, not deleted. Unity 6.3 LTS was
 installed with Windows build support; the iOS and Android modules that were already queued are unused.
+
+## TD-024 — Story scenes may place NPCs directly (scripted staging)
+2026-11-30. NPCs normally move by walking their schedules (TD-016), and story pins send them to where a mission needs
+them; the player then waits while they walk (BUG-027). For the v1.0 opening, a cinematic may end by **placing** named
+NPCs at a location (`Stage` in the cinematic data → `LivingWorldManager.PlaceAt`). This is a story-scripted cut, the way
+a film cuts to people already in place, not a change to travel: everywhere else NPCs still walk. Rule: a staged NPC's
+story pin must agree with the place, otherwise the next schedule pass walks them away again (tests check both). The
+general BUG-027 decision (approval #8) stays open for non-cinematic moments.
+
+## TD-025 — Data-driven cinematics, presented by a small Unity player
+2026-11-30. Story scenes are JSON (`Data/Cinematics/*.json`), not Timeline assets. The engine-free simulation owns the
+data model, validation, *when* a scene plays (`CinematicDirector`: mission state, objectives, chosen branch, flags,
+player location, once or once per mission attempt) and *what it changes* (story time, seen flags, effects through the
+reward ledger, NPC staging, the `cutscene.<id>.done` trigger). The Unity `CinematicPlayer` only presents: a scripted
+camera, graybox stand-ins for actors, procedural gestures, subtitles, cards, fades and a letterbox. Why: scenes are
+reviewable as text and diffable, every condition is unit-tested without Unity, writers can add variants by flags, and
+the same data drives the autoplay's captures. Unity Timeline/Cinemachine remain options for final art (the data maps
+onto them: shots → camera clips, actions → animation tracks, lines → dialogue/VO tracks). Skipping a scene still applies
+its end state, so skipping never breaks the story.
+
+## TD-026 — Objectives can require earlier objectives
+2026-11-30. Missions were a set of objectives completable in any order. v1.0's missions are scripted stories, so an
+objective may now list `Requires` (objectives of the same mission that must be done first). Triggers for a blocked
+objective are ignored (`MissionActionResult.Blocked`), markers stay hidden, and the HUD lists only open steps. Also
+added: `Hidden` (story beats that complete inside a scene), per-objective `Rewards` (granted once, never on replay) and
+`Hint` (shown as coaching during tutorial fights). Existing missions are unaffected (no `Requires` = old behaviour).

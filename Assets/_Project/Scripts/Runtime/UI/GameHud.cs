@@ -41,6 +41,7 @@ namespace FFTS.Runtime
         {
             var gm = CoreGameManager.Instance;
             if (gm == null) return;
+            if (gm.Cinematics != null && gm.Cinematics.Playing) return; // story scenes draw their own letterbox and subtitles
             var s = gm.Session;
             var label = DialoguePanel.RichLabel();
 
@@ -72,13 +73,17 @@ namespace FFTS.Runtime
             if (id == null) return;
             var def = gm.Session.Missions.Definition(id); var p = gm.Session.Missions.Progress(id);
             var sb = new StringBuilder("<b>" + def.Title + "</b>\n");
+            int rows = 0;
             foreach (var o in def.Objectives)
             {
+                if (o.Hidden) continue;
                 if (o.Branch != null && o.Branch != p.ChosenBranch) continue;
                 bool done = p.CompletedObjectives.Contains(o.Id);
+                if (!done && !gm.Session.Missions.IsObjectiveOpen(id, o.Id)) continue; // story order: later steps appear when they open
                 sb.Append(done ? "<color=#7bd389>✔ " : "• ").Append(o.Text).Append(o.Optional ? " (optional)" : "").Append(done ? "</color>" : "").Append('\n');
+                rows++;
             }
-            float h = 30 + def.Objectives.Count * 20;
+            float h = 30 + rows * 20;
             GUI.Box(new Rect(Screen.width - 410, 10, 400, h), GUIContent.none);
             GUI.Label(new Rect(Screen.width - 400, 14, 380, h), sb.ToString(), label);
         }

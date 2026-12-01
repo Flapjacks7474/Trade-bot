@@ -26,6 +26,7 @@ namespace FFTS.Runtime
             ground.isStatic = true;
             foreach (var r in layout.Roads) BuildRoad(root, r);
             foreach (var l in layout.Locations) BuildLocation(root, l);
+            foreach (var p in layout.Props) BuildProp(root, p);
             var lw = gm.Session.LivingWorld;
             foreach (var n in layout.Npcs)
                 if (lw == null || lw.Profile(n.NpcId) == null) BuildNpc(root, layout, n); // static fallback for unscheduled NPCs
@@ -48,6 +49,23 @@ namespace FFTS.Runtime
         {
             var s = CoreGameManager.Instance.Session;
             foreach (var n in _npcs) if (n != null) n.gameObject.SetActive(NpcConversationRules.IsVisible(s, n.Placement));
+            foreach (var (go, def) in _props)
+                if (go != null) go.SetActive(NpcConversationRules.IsVisible(s, def.ShowAfterObjective, def.HideAfterObjective));
+        }
+
+        private readonly List<(GameObject go, PropDefinition def)> _props = new List<(GameObject, PropDefinition)>();
+
+        private void BuildProp(Transform root, PropDefinition p)
+        {
+            // An unscaled holder keeps the label readable (a label under the scaled box would be stretched).
+            var go = new GameObject(p.Id);
+            go.transform.SetParent(root, false);
+            go.transform.SetPositionAndRotation(new Vector3(p.X, p.Y, p.Z), Quaternion.Euler(0, p.RotY, 0));
+            var box = Graybox.Box("Shape", go.transform, new Vector3(p.X, p.Y + p.Height / 2f, p.Z), new Vector3(p.Width, p.Height, p.Depth), p.Color, collider: p.Collider);
+            box.transform.rotation = go.transform.rotation;
+            if (!string.IsNullOrEmpty(p.Label))
+                Graybox.Label(go.transform, p.Label, new Vector3(0, Mathf.Min(p.Height, 3f) + 0.5f, 0), 0.06f, new Color(1f, 0.95f, 0.8f));
+            if (p.ShowAfterObjective != null || p.HideAfterObjective != null) _props.Add((go, p));
         }
 
         private static void EnsureLight()
@@ -75,8 +93,8 @@ namespace FFTS.Runtime
             var group = new GameObject(l.Id).transform;
             group.SetParent(root, false);
             var center = new Vector3(l.X, 0, l.Z);
-            var b = Graybox.Box("Building", group, center + Vector3.up * (l.Height / 2f), new Vector3(l.Width, l.Height, l.Depth), l.Color);
-            b.isStatic = true;
+            if (l.Interior) BuildShell(group, l, center);
+            else Graybox.Box("Building", group, center + Vector3.up * (l.Height / 2f), new Vector3(l.Width, l.Height, l.Depth), l.Color).isStatic = true;
             Graybox.Label(group, l.DisplayName, center + Vector3.up * (l.Height + 1.5f), 0.3f);
 
             foreach (var ia in l.Interactions)
@@ -87,10 +105,36 @@ namespace FFTS.Runtime
                 w.Id = ia.Id; w.Prompt = ia.Prompt; w.Verb = ia.Verb; w.Priority = ia.Priority; w.Radius = 2.5f;
                 string trigger = ia.Trigger;
                 string verb = ia.Verb;
-                w.IsAvailable = () => verb == "look" || verb == "rest" || CoreGameManager.Instance.Session.Missions.WantsTrigger(trigger);
-                w.OnInteract = () => UseInteraction(verb, trigger, ia.Prompt);
+                var lines = string.IsNullOrEmpty(ia.Description) ? null : ia.Description.Split('|');
+                int used = 0;
+                w.IsAvailable = () => verb == "look" || verb == "rest" || verb == "shoot" || CoreGameManager.Instance.Session.Missions.WantsTrigger(trigger);
+                w.OnInteract = () => UseInteraction(verb, trigger, ia.Prompt, lines != null ? lines[used++ % lines.Length] : null);
                 marker.AddComponent<MarkerVisibility>().Interactable = w;
             }
+        }
+
+        /// <summary>A walk-in building: floor, four walls 0.3 m thick, a door gap in the <c>DoorSide</c> wall, no roof.</summary>
+        private static void BuildShell(Transform group, LocationDefinition l, Vector3 center)
+        {
+            const float t = 0.3f;
+            float w = l.Width, d = l.Depth, h = l.Height, door = Mathf.Clamp(l.DoorWidth, 0.8f, Mathf.Min(w, d) - 1f);
+            Graybox.Box("Floor", group, center + Vector3.up * 0.01f, new Vector3(w, 0.02f, d), "#6f6a64", collider: false).isStatic = true;
+            void Wall(string name, Vector3 c, Vector3 size) => Graybox.Box(name, group, c + Vector3.up * (h / 2f), new Vector3(size.x, h, size.z), l.Color).isStatic = true;
+            void WallWithDoor(string name, Vector3 mid, bool alongX)
+            {
+                float len = alongX ? w : d, side = (len - door) / 2f;
+                Vector3 axis = alongX ? Vector3.right : Vector3.forward;
+                Vector3 thick = alongX ? new Vector3(0, 0, t) : new Vector3(t, 0, 0);
+                Wall(name + " A", mid - axis * (door / 2f + side / 2f), (alongX ? new Vector3(side, 0, 0) : new Vector3(0, 0, side)) + thick);
+                Wall(name + " B", mid + axis * (door / 2f + side / 2f), (alongX ? new Vector3(side, 0, 0) : new Vector3(0, 0, side)) + thick);
+                Graybox.Box(name + " Lintel", group, mid + Vector3.up * (h - 0.4f), (alongX ? new Vector3(door, 0.8f, 0) : new Vector3(0, 0.8f, door)) + thick, l.Color, collider: false).isStatic = true;
+            }
+            var north = center + new Vector3(0, 0, d / 2f - t / 2f); var south = center - new Vector3(0, 0, d / 2f - t / 2f);
+            var east = center + new Vector3(w / 2f - t / 2f, 0, 0); var west = center - new Vector3(w / 2f - t / 2f, 0, 0);
+            if (l.DoorSide == "north") WallWithDoor("North wall", north, true); else Wall("North wall", north, new Vector3(w, 0, t));
+            if (l.DoorSide == "south") WallWithDoor("South wall", south, true); else Wall("South wall", south, new Vector3(w, 0, t));
+            if (l.DoorSide == "east") WallWithDoor("East wall", east, false); else Wall("East wall", east, new Vector3(t, 0, d));
+            if (l.DoorSide == "west") WallWithDoor("West wall", west, false); else Wall("West wall", west, new Vector3(t, 0, d));
         }
 
         private static void BuildGaragesAndRaces(Transform root, CoreGameManager gm, DistrictLayout layout)
@@ -119,7 +163,7 @@ namespace FFTS.Runtime
             }
         }
 
-        private static void UseInteraction(string verb, string trigger, string prompt)
+        private static void UseInteraction(string verb, string trigger, string prompt, string description = null)
         {
             var gm = CoreGameManager.Instance;
             if (verb == "rest")
@@ -130,6 +174,7 @@ namespace FFTS.Runtime
                 clock.Advance(minutesToMorning);
                 gm.Notify("You slept until morning. " + clock);
             }
+            else if (description != null) gm.Notify(description);
             else if (verb == "look") gm.Notify(prompt.Replace("Look at", "You look at"));
             gm.ReportTrigger(trigger);
         }
@@ -201,6 +246,8 @@ namespace FFTS.Runtime
         public List<LocationDefinition> Locations;
         public const float Margin = 4f;
         private readonly HashSet<string> _inside = new HashSet<string>();
+        /// <summary>Locations the player is in or right next to (cinematic triggers use this).</summary>
+        public ICollection<string> Inside => _inside;
 
         private void Update()
         {

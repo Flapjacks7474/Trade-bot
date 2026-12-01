@@ -26,6 +26,7 @@ namespace FFTS.World
         public string VenueType;            // Underground, Sanctioned, Street
         public float OffsetX, OffsetZ;      // relative to the location centre
         public int Priority;
+        public string Description;          // text shown on use ("look", "shoot", "use"); "|" separates variants used in turn
     }
 
     public sealed class LocationDefinition
@@ -38,6 +39,22 @@ namespace FFTS.World
         public string Color = "#808080";
         public string EnterTrigger;         // reported when the player enters the location volume
         public List<InteractionDefinition> Interactions = new List<InteractionDefinition>();
+        public bool Interior;               // built as a walk-in shell (open top, a door gap) instead of a solid block
+        public string DoorSide = "south";   // north (+Z), south (-Z), east (+X) or west (-X)
+        public float DoorWidth = 1.6f;
+    }
+
+    /// <summary>A placed graybox object (porch, chair, tent, car). Optional show/hide by mission objective.</summary>
+    public sealed class PropDefinition
+    {
+        public string Id;
+        public float X, Y, Z;               // centre of the base (Y = height of the bottom face)
+        public float Width = 1, Height = 1, Depth = 1, RotY;
+        public string Color = "#808080";
+        public string Label;
+        public bool Collider;
+        public string ShowAfterObjective;   // "missionId/objectiveId"
+        public string HideAfterObjective;
     }
 
     public sealed class RoadDefinition
@@ -68,6 +85,7 @@ namespace FFTS.World
         public List<RoadDefinition> Roads = new List<RoadDefinition>();
         public List<LocationDefinition> Locations = new List<LocationDefinition>();
         public List<NpcPlacement> Npcs = new List<NpcPlacement>();
+        public List<PropDefinition> Props = new List<PropDefinition>();
 
         public static DistrictLayout Parse(string json, ValidationReport report)
         {
@@ -91,6 +109,14 @@ namespace FFTS.World
                 ids.Register(n.PlacementId, "npc placement");
                 if (!layout.Locations.Exists(l => l.Id == n.LocationId)) report.Error($"NPC {n.NpcId}: unknown location {n.LocationId}.");
             }
+            foreach (var p in layout.Props)
+            {
+                ids.Register(p.Id, "prop");
+                if (p.Width <= 0 || p.Height <= 0 || p.Depth <= 0) report.Error($"{p.Id}: invalid size.");
+            }
+            foreach (var l in layout.Locations)
+                if (l.Interior && l.DoorSide != "north" && l.DoorSide != "south" && l.DoorSide != "east" && l.DoorSide != "west")
+                    report.Error($"{l.Id}: DoorSide must be north, south, east or west.");
             report.AddRange(ids.Errors);
             return layout;
         }

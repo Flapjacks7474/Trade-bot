@@ -64,6 +64,7 @@ namespace FFTS.Session
         public DistrictLayout Layout;
         public List<NpcProfile> NpcProfiles = new List<NpcProfile>();
         public FFTS.Characters.AppearanceCatalog Appearance;
+        public List<FFTS.Cinematics.CinematicDefinition> Cinematics = new List<FFTS.Cinematics.CinematicDefinition>();
     }
 
     /// <summary>
@@ -94,6 +95,8 @@ namespace FFTS.Session
         public FFTS.Characters.WardrobeManager Wardrobe { get; }
         /// <summary>NPC routines and travel; null when content has no layout or profiles.</summary>
         public LivingWorldManager LivingWorld { get; }
+        /// <summary>Which story scene plays next and what scenes change (TD-025).</summary>
+        public FFTS.Cinematics.CinematicDirector Cinematics { get; }
         private int _lastScheduledHour = -1;
         private bool _schedulesDirty;
         public GameContent Content { get; }
@@ -101,7 +104,9 @@ namespace FFTS.Session
         public WorldPosition Position { get; private set; } = new WorldPosition();
         private int _fightCounter;
 
-        public GameSession(GameContent content, ulong seed, ValidationReport report)
+        /// <param name="newGameFlags">Story flags set before the first missions start (tests and debug starts only,
+        /// e.g. "legacy.ch1_main" to play the retired chapter 1).</param>
+        public GameSession(GameContent content, ulong seed, ValidationReport report, IDictionary<string, int> newGameFlags = null)
         {
             Content = content ?? new GameContent();
             Clock = new GameClock(Bus);
@@ -111,6 +116,8 @@ namespace FFTS.Session
             Social = new SocialManager(Bus);
             Story = new StoryManager(Bus);
             Missions = new MissionManager(Bus, Story, this);
+            if (newGameFlags != null) foreach (var kv in newGameFlags) Story.TrySet(kv.Key, kv.Value);
+            Cinematics = new FFTS.Cinematics.CinematicDirector(this);
             var vehicles = Content.Vehicles ?? VehicleDatabase.FromJson(new string[0], new ValidationReport());
             Garage = new GarageManager(vehicles, Bank, Bus);
             Racing = new RaceManager(Content.Races ?? RaceDatabase.FromJson(new string[0], vehicles, new ValidationReport()), vehicles, Bank, Reputation, Social, Bus);
@@ -280,7 +287,7 @@ namespace FFTS.Session
         public Attitude AttitudeOf(string npcId) => Social.EvaluateAttitude(npcId, PlayerId);
         public void ApplyEffect(string key, RewardDefinition effect)
         {
-            // Dialogue effect keys share the mission reward ledger so they persist across saves.
+            // Dialogue and cinematic effect keys share the mission reward ledger so they persist across saves.
             if (Missions.RewardGranted(key) || !_dialogueEffectKeys.Add(key)) return;
             Grant(key, effect);
         }
@@ -333,7 +340,7 @@ namespace FFTS.Session
             }
             PumpMissions();
             _dialogueEffectKeys.Clear();
-            foreach (var k in s.Missions.GrantedRewardKeys) if (k.StartsWith("dialogue.")) _dialogueEffectKeys.Add(k);
+            foreach (var k in s.Missions.GrantedRewardKeys) if (k.StartsWith("dialogue.") || k.StartsWith("cinematic.")) _dialogueEffectKeys.Add(k);
             _fightCounter = s.FightCounter;
         }
 

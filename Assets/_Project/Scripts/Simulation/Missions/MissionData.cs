@@ -30,6 +30,10 @@ namespace FFTS.Missions
         public string Trigger;     // world trigger that completes it, e.g. "location.southside.grandma_house"
         public bool Checkpoint;    // kept after a failure when recovery is RestartFromCheckpoint
         public string Branch;      // only required/allowed when this branch is chosen
+        public List<string> Requires = new List<string>(); // objectives of the same mission that must be done first (story order)
+        public string Hint;        // shown while the objective is open in a fight, e.g. Darius's coaching line
+        public bool Hidden;        // not listed in the HUD (a story beat that completes inside a cinematic)
+        public List<RewardDefinition> Rewards = new List<RewardDefinition>(); // granted once when this objective is done (not on replay)
     }
 
     public sealed class BranchDefinition

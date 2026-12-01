@@ -41,7 +41,7 @@
       },
       "AiStyle": "Showman",
       "AiDifficulty": "Easy",
-      "Bio": "Best friend. Talks more than he swings. Sparring partner for the tutorial.",
+      "Bio": "Friend from the courts and the gym. Talks more than he swings. Sparring partner in the Spar Day side mission.",
       "PlaceholderModel": "placeholder.capsule.dre"
     },
     {
@@ -114,46 +114,46 @@
     {
       "Id": "fighter.goldie",
       "DisplayName": "Aurelius \"Goldie\" Crane",
-      "Archetype": "Technician",
+      "Archetype": "Striker",
       "Styles": [
         "style.boxing"
       ],
       "Stats": {
-        "Strength": 70,
-        "Speed": 72,
-        "Stamina": 75,
-        "Durability": 70,
-        "Technique": 92,
-        "Aggression": 40,
-        "Confidence": 90,
-        "Composure": 95
+        "Strength": 76,
+        "Speed": 74,
+        "Stamina": 78,
+        "Durability": 72,
+        "Technique": 84,
+        "Aggression": 86,
+        "Confidence": 92,
+        "Composure": 80
       },
-      "AiStyle": "Technical",
+      "AiStyle": "Aggressive",
       "AiDifficulty": "Boss",
-      "Bio": "Crown Syndicate. Fought his way out of the old Crown Theater fight nights and never let anyone touch him since. Jab, check hook, counters; he lets you make the mistake.",
+      "Bio": "The Southside Syndicate. Proud, strategic, and Southside's for as long as anyone remembers. Aggressive boxing: walks you down and lives in close-range combinations.",
       "PlaceholderModel": "placeholder.capsule.goldie"
     },
     {
       "Id": "fighter.verde",
       "DisplayName": "Jaylen \"Verde\" Moss",
-      "Archetype": "Showman",
+      "Archetype": "Technician",
       "Styles": [
         "style.kung_fu",
-        "style.judo"
+        "style.karate"
       ],
       "Stats": {
         "Strength": 60,
-        "Speed": 88,
-        "Stamina": 70,
-        "Durability": 60,
-        "Technique": 85,
-        "Aggression": 65,
-        "Confidence": 85,
-        "Composure": 60
+        "Speed": 82,
+        "Stamina": 76,
+        "Durability": 66,
+        "Technique": 90,
+        "Aggression": 35,
+        "Confidence": 80,
+        "Composure": 94
       },
-      "AiStyle": "Showman",
+      "AiStyle": "Defensive",
       "AiDifficulty": "Boss",
-      "Bio": "Slime Circle. Learned kung fu in a church basement and judo from a cab driver. Flowing Water: switches stance mid-combo, never where you aim, always where you fall.",
+      "Bio": "The East Ridge Collective. Negotiates first and fights last. Defensive counter-fighting: deflects, waits for the overcommitment, punishes it.",
       "PlaceholderModel": "placeholder.capsule.verde"
     },
     {
@@ -161,8 +161,8 @@
       "DisplayName": "Silas \"Blade\" Mercer",
       "Archetype": "Enforcer",
       "Styles": [
-        "style.muay_thai",
-        "style.mma"
+        "style.wrestling",
+        "style.muay_thai"
       ],
       "Stats": {
         "Strength": 88,
@@ -174,18 +174,18 @@
         "Confidence": 85,
         "Composure": 75
       },
-      "AiStyle": "Aggressive",
+      "AiStyle": "Wrestler",
       "AiDifficulty": "Boss",
-      "Bio": "The Slaughterhouse. Former regional amateur champion who runs The Yard. Muay Thai and MMA: ties you up in the clinch, then knees and elbows until you fold.",
+      "Bio": "The West End Reapers. The most physically intimidating man in Franklin. Wrestling, grappling and strikes that end arguments.",
       "PlaceholderModel": "placeholder.capsule.blade"
     },
     {
       "Id": "fighter.blueprint",
-      "DisplayName": "Darius \"Blueprint\" Hale",
-      "Archetype": "Striker",
+      "DisplayName": "Desmond \"Blueprint\" Hale",
+      "Archetype": "Technician",
       "Styles": [
         "style.kickboxing",
-        "style.taekwondo"
+        "style.karate"
       ],
       "Stats": {
         "Strength": 68,
@@ -197,33 +197,55 @@
         "Confidence": 88,
         "Composure": 85
       },
-      "AiStyle": "Defensive",
+      "AiStyle": "Technical",
       "AiDifficulty": "Boss",
-      "Bio": "Westside. Youngest seat at the Table. Fights the way he does business: studies you for a round, then takes everything from range.",
+      "Bio": "The Downtown Circle. Rarely fights at all; when he does, it's technical kickboxing and counters, like everything else he does: planned.",
       "PlaceholderModel": "placeholder.capsule.blueprint"
     },
     {
       "Id": "fighter.two_rings",
       "DisplayName": "Cornelius \"Two Rings\" Bishop",
-      "Archetype": "Grappler",
+      "Archetype": "Showman",
       "Styles": [
-        "style.wrestling",
-        "style.judo"
+        "style.street",
+        "style.taekwondo"
       ],
       "Stats": {
-        "Strength": 92,
-        "Speed": 50,
-        "Stamina": 70,
-        "Durability": 92,
-        "Technique": 85,
-        "Aggression": 55,
-        "Confidence": 90,
-        "Composure": 90
+        "Strength": 66,
+        "Speed": 92,
+        "Stamina": 78,
+        "Durability": 68,
+        "Technique": 82,
+        "Aggression": 70,
+        "Confidence": 96,
+        "Composure": 70
       },
-      "AiStyle": "Wrestler",
+      "AiStyle": "Showman",
       "AiDifficulty": "Boss",
-      "Bio": "Old Town. Two state wrestling championship rings, forty years ago and still on his hand. Slow to start, impossible to move, ends it with a throw.",
+      "Bio": "The Heights Organization. Flashy, competitive, never misses a camera. Fast combinations and evasive movement: you swing at where he was.",
       "PlaceholderModel": "placeholder.capsule.two_rings"
+    },
+    {
+      "Id": "fighter.malik",
+      "DisplayName": "Malik Turner",
+      "Archetype": "Scrapper",
+      "Styles": [
+        "style.street"
+      ],
+      "Stats": {
+        "Strength": 42,
+        "Speed": 46,
+        "Stamina": 40,
+        "Durability": 42,
+        "Technique": 32,
+        "Aggression": 72,
+        "Confidence": 70,
+        "Composure": 28
+      },
+      "AiStyle": "Aggressive",
+      "AiDifficulty": "Easy",
+      "Bio": "Grew up on Magnolia with Xavier and Darius. Swings wide, talks the whole time and runs out of air. The first fight of the game.",
+      "PlaceholderModel": "placeholder.capsule.malik"
     }
   ]
 }

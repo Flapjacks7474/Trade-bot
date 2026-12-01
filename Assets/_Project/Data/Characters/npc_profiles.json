@@ -76,6 +76,42 @@
           "ObjectivesDone": [
             "mission.ch1.the_invitation/meet_nia"
           ]
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.grandma_house",
+          "Activity": "home",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.home_aint_home"
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.grandma_house",
+          "Activity": "home",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.first_impressions",
+          "ObjectivesNotDone": [
+            "mission.act1.first_impressions/go_jam"
+          ]
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.basketball_courts",
+          "Activity": "socialize",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.first_impressions",
+          "ObjectivesDone": [
+            "mission.act1.first_impressions/go_jam"
+          ],
+          "ObjectivesNotDone": [
+            "mission.act1.first_impressions/head_home"
+          ]
         }
       ]
     },
@@ -149,6 +185,42 @@
           "MissionActive": "mission.ch1.southside_stories",
           "ObjectivesNotDone": [
             "mission.ch1.southside_stories/barbershop"
+          ]
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.barbershop",
+          "Activity": "work",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.home_aint_home"
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.barbershop",
+          "Activity": "work",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.old_friends",
+          "ObjectivesNotDone": [
+            "mission.act1.old_friends/learn_neighborhood"
+          ]
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.basketball_courts",
+          "Activity": "work",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.first_impressions",
+          "ObjectivesDone": [
+            "mission.act1.first_impressions/go_jam"
+          ],
+          "ObjectivesNotDone": [
+            "mission.act1.first_impressions/head_home"
           ]
         }
       ]
@@ -636,6 +708,33 @@
           "ObjectivesNotDone": [
             "mission.ch1.the_invitation/meet_nia"
           ]
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.barbershop",
+          "Activity": "work",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.old_friends",
+          "ObjectivesNotDone": [
+            "mission.act1.old_friends/meet_nia"
+          ]
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.basketball_courts",
+          "Activity": "work",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.first_impressions",
+          "ObjectivesDone": [
+            "mission.act1.first_impressions/go_jam"
+          ],
+          "ObjectivesNotDone": [
+            "mission.act1.first_impressions/head_home"
+          ]
         }
       ]
     },
@@ -817,6 +916,30 @@
           "ObjectivesNotDone": [
             "mission.ch1.porch_lights/meet_blade"
           ]
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.tate_house",
+          "Activity": "home",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.home_aint_home"
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.basketball_courts",
+          "Activity": "socialize",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.first_impressions",
+          "ObjectivesDone": [
+            "mission.act1.first_impressions/go_jam"
+          ],
+          "ObjectivesNotDone": [
+            "mission.act1.first_impressions/head_home"
+          ]
         }
       ]
     },
@@ -941,6 +1064,196 @@
           ],
           "ObjectivesNotDone": [
             "mission.ch1.porch_lights/meet_blade"
+          ]
+        }
+      ]
+    },
+    {
+      "NpcId": "npc.darius",
+      "DisplayName": "Darius",
+      "Color": "#3a86ff",
+      "Travel": "Walk",
+      "HomeLocation": "location.southside.apartments",
+      "Personality": {
+        "Confidence": 75,
+        "Temper": 55,
+        "Loyalty": 90,
+        "Ambition": 80,
+        "Trust": 70,
+        "Patience": 25,
+        "Intelligence": 60,
+        "Sociability": 95,
+        "Courage": 65,
+        "Composure": 35
+      },
+      "Schedule": [
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.apartments",
+          "Activity": "home",
+          "Priority": 0,
+          "Days": []
+        },
+        {
+          "StartHour": 2,
+          "EndHour": 10,
+          "LocationId": "location.southside.apartments",
+          "Activity": "sleep",
+          "Priority": 1,
+          "Days": []
+        },
+        {
+          "StartHour": 11,
+          "EndHour": 15,
+          "LocationId": "location.southside.clothing_store",
+          "Activity": "work",
+          "Priority": 2,
+          "Days": []
+        },
+        {
+          "StartHour": 15,
+          "EndHour": 20,
+          "LocationId": "location.southside.basketball_courts",
+          "Activity": "socialize",
+          "Priority": 2,
+          "Days": []
+        },
+        {
+          "StartHour": 20,
+          "EndHour": 23,
+          "LocationId": "location.southside.restaurant",
+          "Activity": "eat",
+          "Priority": 2,
+          "Days": []
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.apartments",
+          "Activity": "home",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.home_aint_home"
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.basketball_courts",
+          "Activity": "socialize",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.old_friends",
+          "ObjectivesDone": [
+            "mission.act1.old_friends/meet_darius"
+          ]
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.basketball_courts",
+          "Activity": "socialize",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.first_impressions",
+          "ObjectivesDone": [
+            "mission.act1.first_impressions/go_jam"
+          ],
+          "ObjectivesNotDone": [
+            "mission.act1.first_impressions/head_home"
+          ]
+        }
+      ]
+    },
+    {
+      "NpcId": "npc.malik",
+      "DisplayName": "Malik",
+      "Color": "#7f1d1d",
+      "Travel": "Walk",
+      "HomeLocation": "location.southside.apartments",
+      "Personality": {
+        "Confidence": 70,
+        "Temper": 85,
+        "Loyalty": 35,
+        "Ambition": 75,
+        "Trust": 15,
+        "Patience": 20,
+        "Intelligence": 55,
+        "Sociability": 60,
+        "Courage": 60,
+        "Composure": 25
+      },
+      "Schedule": [
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.apartments",
+          "Activity": "home",
+          "Priority": 0,
+          "Days": []
+        },
+        {
+          "StartHour": 3,
+          "EndHour": 11,
+          "LocationId": "location.southside.apartments",
+          "Activity": "sleep",
+          "Priority": 1,
+          "Days": []
+        },
+        {
+          "StartHour": 12,
+          "EndHour": 19,
+          "LocationId": "location.southside.corner_store",
+          "Activity": "socialize",
+          "Priority": 2,
+          "Days": []
+        },
+        {
+          "StartHour": 19,
+          "EndHour": 23,
+          "LocationId": "location.southside.restaurant",
+          "Activity": "socialize",
+          "Priority": 2,
+          "Days": []
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.goldies_detail",
+          "Activity": "socialize",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.first_impressions",
+          "ObjectivesDone": [
+            "mission.act1.first_impressions/win_fight"
+          ]
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.apartments",
+          "Activity": "home",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.home_aint_home",
+          "ObjectivesDone": [],
+          "ObjectivesNotDone": [
+            "mission.act1.home_aint_home/visit_lou"
+          ]
+        },
+        {
+          "StartHour": 0,
+          "EndHour": 24,
+          "LocationId": "location.southside.basketball_courts",
+          "Activity": "socialize",
+          "Priority": 0,
+          "Days": [],
+          "MissionActive": "mission.act1.first_impressions",
+          "ObjectivesDone": [
+            "mission.act1.first_impressions/join_game"
+          ],
+          "ObjectivesNotDone": [
+            "mission.act1.first_impressions/win_fight"
           ]
         }
       ]

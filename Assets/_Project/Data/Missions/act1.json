@@ -1,0 +1,505 @@
+{
+  "Missions": [
+    {
+      "Id": "mission.act1.home_aint_home",
+      "Title": "Home Ain't Home",
+      "Chapter": 1,
+      "Order": 1,
+      "Category": "Main",
+      "GiverNpc": "npc.grandma",
+      "LocationId": "location.southside.grandma_house",
+      "Cause": "Grandma Ruth called. Six years after leaving Southside with one duffel bag, Xavier comes home to Magnolia Avenue.",
+      "Purpose": "Meet the neighborhood before anything is asked of you: Grandma at the center, Marcus everywhere but here, and somebody squeezing the small businesses.",
+      "Summary": "Come home, see Grandma Ruth, walk Southside and stop by Lou's Barbershop, where Malik Turner comes in asking for an envelope.",
+      "Prerequisites": {
+        "MissionsCompleted": [],
+        "MinChapter": 1,
+        "FlagsAtLeast": {},
+        "FlagsAbsent": [
+          "legacy.ch1_main"
+        ]
+      },
+      "Objectives": [
+        {
+          "Id": "come_home",
+          "Text": "Come home",
+          "Trigger": "cutscene.cs.act1.m01_opening.done",
+          "Checkpoint": true
+        },
+        {
+          "Id": "visit_grandma",
+          "Text": "Visit Grandma Ruth",
+          "Trigger": "dialogue.act1.ruth_homecoming.done",
+          "Requires": [
+            "come_home"
+          ]
+        },
+        {
+          "Id": "look_photos",
+          "Text": "Look at the family photos",
+          "Trigger": "interact.grandma_house.photo",
+          "Optional": true,
+          "Requires": [
+            "come_home"
+          ],
+          "Rewards": [
+            {
+              "Type": "Flag",
+              "Target": "clue.photo.first_seen",
+              "Value": 1
+            }
+          ]
+        },
+        {
+          "Id": "explore",
+          "Text": "Explore the neighborhood (talk to Ms. Tate)",
+          "Trigger": "dialogue.act1.tate_porch.done",
+          "Optional": true,
+          "Requires": [
+            "come_home"
+          ]
+        },
+        {
+          "Id": "walk_southside",
+          "Text": "Walk through Southside to the corner store",
+          "Trigger": "cutscene.cs.act1.m01_phone.done",
+          "Requires": [
+            "come_home"
+          ]
+        },
+        {
+          "Id": "visit_lou",
+          "Text": "Visit Lou's barbershop",
+          "Trigger": "cutscene.cs.act1.m01_lous.done",
+          "Requires": [
+            "visit_grandma",
+            "walk_southside"
+          ]
+        },
+        {
+          "Id": "resolve_stand",
+          "Text": "Settle it at Lou's",
+          "Trigger": "cutscene.cs.act1.m01_resolve_stand.done",
+          "Branch": "stand",
+          "Requires": [
+            "visit_lou"
+          ],
+          "Hidden": true
+        },
+        {
+          "Id": "resolve_lou",
+          "Text": "Settle it at Lou's",
+          "Trigger": "cutscene.cs.act1.m01_resolve_lou.done",
+          "Branch": "lou",
+          "Requires": [
+            "visit_lou"
+          ],
+          "Hidden": true
+        },
+        {
+          "Id": "resolve_pay",
+          "Text": "Settle it at Lou's",
+          "Trigger": "cutscene.cs.act1.m01_resolve_pay.done",
+          "Branch": "pay",
+          "Requires": [
+            "visit_lou"
+          ],
+          "Hidden": true
+        }
+      ],
+      "Branches": [
+        {
+          "Id": "stand",
+          "Text": "Stand your ground",
+          "Approach": "StandGround",
+          "Effects": [
+            {
+              "Type": "Relationship",
+              "Target": "npc.lou",
+              "Relationship": {
+                "Respect": 3,
+                "Trust": 2
+              }
+            },
+            {
+              "Type": "Relationship",
+              "Target": "npc.malik",
+              "Relationship": {
+                "Resentment": 3,
+                "Rivalry": 2
+              }
+            },
+            {
+              "Type": "Reputation",
+              "FaceCard": {
+                "Respect": 1
+              }
+            },
+            {
+              "Type": "Flag",
+              "Target": "act1.m01.stood_up_to_malik",
+              "Value": 1
+            }
+          ]
+        },
+        {
+          "Id": "lou",
+          "Text": "Stay out of it: Lou's shop, Lou's call",
+          "Approach": "WalkAway",
+          "Effects": [
+            {
+              "Type": "Relationship",
+              "Target": "npc.lou",
+              "Relationship": {
+                "Respect": 1,
+                "Trust": 1
+              }
+            },
+            {
+              "Type": "Relationship",
+              "Target": "npc.malik",
+              "Relationship": {
+                "Resentment": 1
+              }
+            },
+            {
+              "Type": "Flag",
+              "Target": "act1.m01.let_lou_handle_it",
+              "Value": 1
+            }
+          ]
+        },
+        {
+          "Id": "pay",
+          "Text": "Pay it",
+          "Approach": "Pay",
+          "Effects": [
+            {
+              "Type": "Money",
+              "AmountCents": -4000,
+              "Memo": "Malik's \"dues\" (all of it)"
+            },
+            {
+              "Type": "Relationship",
+              "Target": "npc.lou",
+              "Relationship": {
+                "Trust": -1
+              }
+            },
+            {
+              "Type": "Relationship",
+              "Target": "npc.malik",
+              "Relationship": {
+                "Resentment": 1
+              }
+            },
+            {
+              "Type": "Flag",
+              "Target": "act1.m01.paid_malik",
+              "Value": 1
+            }
+          ]
+        }
+      ],
+      "BranchRequired": true,
+      "Rewards": [
+        {
+          "Type": "Contact",
+          "Target": "npc.lou"
+        },
+        {
+          "Type": "Contact",
+          "Target": "npc.grandma"
+        },
+        {
+          "Type": "Reputation",
+          "FaceCard": {
+            "Respect": 1
+          },
+          "Memo": "He came back, and he came to Lou's"
+        }
+      ],
+      "FailureConditions": [],
+      "Recovery": "RestartMission",
+      "Unlocks": [
+        "mission.act1.old_friends",
+        "mission.side.grandmas_errand"
+      ]
+    },
+    {
+      "Id": "mission.act1.old_friends",
+      "Title": "Old Friends",
+      "Chapter": 1,
+      "Order": 2,
+      "Category": "Main",
+      "GiverNpc": "npc.darius",
+      "LocationId": "location.southside.barbershop",
+      "Cause": "Word travels fast on Magnolia: Darius bursts into Lou's, and Nia isn't far behind.",
+      "Purpose": "The friends the player should care about before the city turns, the crews in Lou's words, and Marcus as the block's quiet benefactor.",
+      "Summary": "Catch up with Darius, Lou and Nia, learn who runs what, and meet Darius at Magnolia Courts under the new lights.",
+      "Prerequisites": {
+        "MissionsCompleted": [
+          "mission.act1.home_aint_home"
+        ],
+        "MinChapter": 1,
+        "FlagsAtLeast": {},
+        "FlagsAbsent": []
+      },
+      "Objectives": [
+        {
+          "Id": "meet_darius",
+          "Text": "Meet Darius",
+          "Trigger": "cutscene.cs.act1.m02_reunion.done",
+          "Checkpoint": true
+        },
+        {
+          "Id": "talk_lou",
+          "Text": "Talk to Lou",
+          "Trigger": "dialogue.act1.lou_neighborhood.done",
+          "Requires": [
+            "meet_darius"
+          ]
+        },
+        {
+          "Id": "learn_neighborhood",
+          "Text": "Learn about the neighborhood (ask Lou who runs what)",
+          "Trigger": "dialogue.act1.lou_neighborhood.learned",
+          "Requires": [
+            "meet_darius"
+          ]
+        },
+        {
+          "Id": "meet_nia",
+          "Text": "Meet Nia (outside Lou's)",
+          "Trigger": "dialogue.act1.nia_sidewalk.done",
+          "Requires": [
+            "meet_darius"
+          ]
+        },
+        {
+          "Id": "visit_courts",
+          "Text": "Visit a local basketball court",
+          "Trigger": "cutscene.cs.act1.m02_courts.done",
+          "Requires": [
+            "meet_darius"
+          ]
+        },
+        {
+          "Id": "shoot",
+          "Text": "Shoot around with Darius",
+          "Trigger": "interact.courts.shoot",
+          "Optional": true,
+          "Requires": [
+            "visit_courts"
+          ]
+        },
+        {
+          "Id": "goodnight",
+          "Text": "Catch up with Darius at the courts",
+          "Trigger": "cutscene.cs.act1.m02_goodnight.done",
+          "Requires": [
+            "meet_darius",
+            "talk_lou",
+            "learn_neighborhood",
+            "meet_nia",
+            "visit_courts"
+          ]
+        }
+      ],
+      "Branches": [],
+      "BranchRequired": false,
+      "Rewards": [
+        {
+          "Type": "Contact",
+          "Target": "npc.darius"
+        },
+        {
+          "Type": "Contact",
+          "Target": "npc.nia"
+        },
+        {
+          "Type": "Relationship",
+          "Target": "npc.darius",
+          "Relationship": {
+            "Friendship": 3
+          }
+        }
+      ],
+      "FailureConditions": [],
+      "Recovery": "RestartMission",
+      "Unlocks": [
+        "mission.act1.first_impressions",
+        "mission.ch1.first_recording"
+      ]
+    },
+    {
+      "Id": "mission.act1.first_impressions",
+      "Title": "First Impressions",
+      "Chapter": 1,
+      "Order": 3,
+      "Category": "Main",
+      "GiverNpc": "npc.nia",
+      "LocationId": "location.southside.basketball_courts",
+      "Cause": "Nia's Back-to-School Jam fills Magnolia Courts, and Malik shows up to make a point in front of everybody.",
+      "Purpose": "The first fight, taught as it happens, public and costly; then the camera moves to Goldie, who is now paying attention.",
+      "Summary": "Sleep, bring Grandma's sweet tea to the Jam, play Darius's 3-on-3, and defend yourself when Malik turns it into a fight.",
+      "Prerequisites": {
+        "MissionsCompleted": [
+          "mission.act1.old_friends"
+        ],
+        "MinChapter": 1,
+        "FlagsAtLeast": {},
+        "FlagsAbsent": []
+      },
+      "Objectives": [
+        {
+          "Id": "rest",
+          "Text": "Head home for the night (sleep at Grandma's)",
+          "Trigger": "interact.grandma_house.rest",
+          "Checkpoint": true
+        },
+        {
+          "Id": "go_jam",
+          "Text": "Go to the Back-to-School Jam at Magnolia Courts",
+          "Trigger": "cutscene.cs.act1.m03_jam.done",
+          "Checkpoint": true,
+          "Requires": [
+            "rest"
+          ]
+        },
+        {
+          "Id": "backpacks",
+          "Text": "Help Nia hand out backpacks",
+          "Trigger": "interact.courts.backpacks",
+          "Optional": true,
+          "Requires": [
+            "go_jam"
+          ],
+          "Rewards": [
+            {
+              "Type": "Relationship",
+              "Target": "npc.nia",
+              "Relationship": {
+                "Affection": 1
+              }
+            }
+          ]
+        },
+        {
+          "Id": "join_game",
+          "Text": "Join Darius's 3-on-3",
+          "Trigger": "interact.courts.game",
+          "Checkpoint": true,
+          "Requires": [
+            "go_jam"
+          ]
+        },
+        {
+          "Id": "win_fight",
+          "Text": "Win the fight against Malik",
+          "Trigger": "fight.won.fighter.malik",
+          "Requires": [
+            "join_game"
+          ]
+        },
+        {
+          "Id": "block",
+          "Text": "Block a punch (hold Space)",
+          "Trigger": "combat.tutorial.blocked",
+          "Optional": true,
+          "Requires": [
+            "join_game"
+          ],
+          "Hint": "DARIUS: Hands up, X! He telegraphs everything!"
+        },
+        {
+          "Id": "dodge",
+          "Text": "Dodge an attack (Shift, costs stamina)",
+          "Trigger": "combat.tutorial.dodged",
+          "Optional": true,
+          "Requires": [
+            "join_game"
+          ],
+          "Hint": "DARIUS: Move your feet! Make him miss!"
+        },
+        {
+          "Id": "combo",
+          "Text": "Land a three-hit combo (J, J, K)",
+          "Trigger": "combat.tutorial.combo",
+          "Optional": true,
+          "Requires": [
+            "join_game"
+          ],
+          "Hint": "DARIUS: Now put it together!"
+        },
+        {
+          "Id": "throw",
+          "Text": "Throw him (L to grab when close, then K)",
+          "Trigger": "combat.tutorial.thrown",
+          "Optional": true,
+          "Requires": [
+            "join_game"
+          ],
+          "Hint": "DARIUS: Grab him! Put him on the ground!"
+        },
+        {
+          "Id": "aftermath",
+          "Text": "Decide how it ends with Malik",
+          "Trigger": "dialogue.act1.m03_aftermath.done",
+          "Requires": [
+            "win_fight"
+          ],
+          "Hidden": true
+        },
+        {
+          "Id": "head_home",
+          "Text": "Head home",
+          "Trigger": "location.southside.grandma_house",
+          "Requires": [
+            "aftermath"
+          ]
+        },
+        {
+          "Id": "goldie",
+          "Text": "Goldie hears about you",
+          "Trigger": "cutscene.cs.act1.m03_goldie.done",
+          "Requires": [
+            "head_home"
+          ],
+          "Hidden": true
+        }
+      ],
+      "Branches": [],
+      "BranchRequired": false,
+      "FailureConditions": [
+        "fight.lost.fighter.malik"
+      ],
+      "Rewards": [
+        {
+          "Type": "Reputation",
+          "FaceCard": {
+            "Respect": 3
+          },
+          "Memo": "Won the fight at the Jam"
+        },
+        {
+          "Type": "Relationship",
+          "Target": "npc.darius",
+          "Relationship": {
+            "Friendship": 2
+          }
+        },
+        {
+          "Type": "Flag",
+          "Target": "act1.goldie_aware",
+          "Value": 1
+        }
+      ],
+      "Recovery": "RestartFromCheckpoint",
+      "Unlocks": [
+        "mission.ch1.old_friends",
+        "mission.ch1.porch_lights"
+      ]
+    }
+  ]
+}

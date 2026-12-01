@@ -200,10 +200,9 @@ namespace FFTS.Tests
         {
             var s = TestContent.NewSession();
             var rules = TestRules.Rules(s);
-            Assert.AreEqual("dialogue.grandma.welcome", rules.Choose(s, "npc.grandma").DialogueId, "mission 1 first");
-            s.ReportTrigger("location.southside.grandma_house");
-            TestContent.Talk(s, "dialogue.grandma.welcome", "respect", "leave");
-            s.Clock.Advance(15 * 60);                // 23:00
+            Assert.AreEqual("dialogue.act1.ruth_homecoming", rules.Choose(s, "npc.grandma").DialogueId, "mission 1 first");
+            TestContent.PlayAct1Opening(s);                 // ends at 9 PM with Goldie's scene
+            s.Clock.Advance(2 * 60);                         // 23:00
             for (int i = 0; i < 400; i++) s.TickWorld(1f, -60, 30);
             Assert.AreEqual("sleep", s.LivingWorld.Get("npc.grandma").Activity);
             Assert.IsNotNull(rules.Choose(s, "npc.grandma").Bark);
@@ -212,22 +211,15 @@ namespace FFTS.Tests
         }
 
         [Test]
-        public void ChapterOneStoryNpcsReachTheirPinsFromAnyHour()
+        public void StoryNpcsReachTheirPinsFromAnyHour()
         {
             foreach (int startHour in new[] { 2, 9, 15, 21 })
             {
                 var s = TestContent.NewSession();
                 s.Clock.Advance((startHour + 24 - 8) % 24 * 60);
                 s.LivingWorld.InitializeAt(s.Clock.Day, s.Clock.Hour);
-                // Play to mission 4 (Rell pinned to the studio).
-                s.ReportTrigger("location.southside.grandma_house");
-                TestContent.Talk(s, "dialogue.grandma.welcome", "respect", "leave");
-                TestContent.Talk(s, "dialogue.lou.barbershop", "ask", "more", "sharp");
-                s.ReportTrigger("location.southside.corner_store");
-                s.ReportTrigger("location.southside.tone_studio");
-                TestContent.Talk(s, "dialogue.dre.reunion", "challenge", "go");
-                s.ReportTrigger("location.southside.community_gym");
-                s.OnFightCompleted(TestContent.Win("fighter.dre"), "fighter.dre", FFTS.Session.VenueType.Sanctioned, "location.southside.community_gym", null);
+                // Missions 1-2 done: First Recording opens with Rell pinned to the studio.
+                TestContent.PlayMission1(s); TestContent.PlayMission2(s);
                 Assert.AreEqual(MissionStatus.Active, s.Missions.Status("mission.ch1.first_recording"));
                 for (int i = 0; i < 1200 && !s.LivingWorld.IsAt("npc.rell", "location.southside.tone_studio"); i++) s.TickWorld(1f, 0, 0);
                 Assert.IsTrue(s.LivingWorld.IsAt("npc.rell", "location.southside.tone_studio"), $"start hour {startHour}");
