@@ -199,15 +199,19 @@ namespace FFTS.LivingWorld
                 if (o.LocationId == locationId && o.Status != NpcStatus.Traveling) taken.Add(new Vector2(o.X, o.Z));
                 else if (o.TargetLocationId == locationId && o.Path.Count > 0) taken.Add(o.Path[o.Path.Count - 1]);
             }
-            for (int i = 0; i < 11; i++)
-            {
-                int k = (i + 1) / 2;
-                int slot = preferred + (i % 2 == 1 ? k : -k);   // preferred, +1, -1, +2, -2, ...
-                var spot = door + side * slot * SlotSpacing;
-                bool free = true;
-                foreach (var t in taken) if (Vector2.DistanceSquared(t, spot) < SlotSpacing * SlotSpacing * 0.5f) { free = false; break; }
-                if (free) return spot;
-            }
+            // Rows of 11 slots; a busy place (twelve people live at the apartments) fills a second row behind the first,
+            // away from the wall (the outward direction is the side vector turned a quarter clockwise).
+            var outward = new Vector2(side.Y, -side.X);
+            for (int row = 0; row < 4; row++)
+                for (int i = 0; i < 11; i++)
+                {
+                    int k = (i + 1) / 2;
+                    int slot = preferred + (i % 2 == 1 ? k : -k);   // preferred, +1, -1, +2, -2, ...
+                    var spot = door + side * slot * SlotSpacing + outward * row * SlotSpacing;
+                    bool free = true;
+                    foreach (var t in taken) if (Vector2.DistanceSquared(t, spot) < SlotSpacing * SlotSpacing * 0.5f) { free = false; break; }
+                    if (free) return spot;
+                }
             return door + side * preferred * SlotSpacing;
         }
 

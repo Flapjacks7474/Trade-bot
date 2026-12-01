@@ -26,6 +26,19 @@ namespace FFTS.Runtime
         public static System.Action<CinematicDefinition> Finished;
 
         private const float Fade = 0.8f, BlendTime = 0.6f, WalkSpeed = 1.4f, RunSpeed = 3.6f;
+        /// <summary>
+        /// Stand-ins are human width (about 0.6 m across the shoulders, 0.5 m front to back), not the 1 m Unity capsule:
+        /// the shots are blocked for people, and a fat capsule put over-the-shoulder cameras inside the shoulder.
+        /// </summary>
+        private const float BodyWidth = 0.6f, BodyDepth = 0.5f;
+        /// <summary>How close the camera may get to a stand-in's centre line (its body radius plus a margin).</summary>
+        private const float CameraKeepOut = 0.42f;
+        /// <summary>
+        /// The closest the camera comes to the person a shot is about: head and shoulders at the usual 30-40 degree lens.
+        /// Closer than this a faceless stand-in is a wall of colour; when the characters have faces this can come down.
+        /// </summary>
+        private const float SubjectMinDistance = 1.0f;
+        private static Vector3 BodyScale(float s, float sy) => new Vector3(s * BodyWidth, sy, s * BodyDepth);
 
         private readonly Dictionary<string, Actor> _actors = new Dictionary<string, Actor>();
         private readonly List<GameObject> _hiddenBodies = new List<GameObject>();
@@ -79,6 +92,7 @@ namespace FFTS.Runtime
             float fov0 = cam != null ? cam.fieldOfView : 60f;
             _playerOrigin = gm.Player.position - Vector3.up; _playerYaw = gm.Player.eulerAngles.y;
             HidePlayer(gm, true);
+            try { HideWorldLabels(true); } catch (System.Exception ex) { Debug.LogException(ex); }
             try { BuildActors(gm, c); } catch (System.Exception ex) { Debug.LogException(ex); _skip = true; }
 
             Vector3 camPos = cam != null ? cam.transform.position : Vector3.zero;
@@ -143,6 +157,7 @@ namespace FFTS.Runtime
             // Hand back control.
             DestroyActors();
             HidePlayer(gm, false);
+            HideWorldLabels(false);
             if (cam != null) cam.fieldOfView = fov0;
             if (rig != null) { rig.enabled = true; rig.SetExplore(); }
             if (c.PlayerHolds != null) SetHandProp(gm, c.PlayerHolds);
@@ -285,9 +300,125 @@ namespace FFTS.Runtime
                 float tt = Time.time * 0.7f;
                 pos += new Vector3(Mathf.PerlinNoise(tt, 0.1f) - 0.5f, Mathf.PerlinNoise(0.3f, tt) - 0.5f, 0) * 0.08f;
             }
+            float fov = c.FovEnd > 0 ? Mathf.Lerp(c.Fov, c.FovEnd, e) : c.Fov;
+            pos = KeepCameraClear(pos, look, c.LookAtActor, fov);
             var dir = look - pos;
             rot = dir.sqrMagnitude > 0.0001f ? Quaternion.LookRotation(dir) : cam.transform.rotation;
-            cam.fieldOfView = c.FovEnd > 0 ? Mathf.Lerp(c.Fov, c.FovEnd, e) : c.Fov;
+            cam.fieldOfView = fov;
+        }
+
+        /// <summary>
+        /// Keeps the lens out of people and walls. A camera inside a stand-in is pushed out sideways to its surface; a
+        /// wall or prop between the subject and the camera pulls the camera in front of it (the usual game-camera rule).
+        /// The scene data stays as authored; this only corrects where the graybox world and the blocking disagree.
+        /// </summary>
+        private Vector3 KeepCameraClear(Vector3 pos, Vector3 look, string subjectId, float fov)
+        {
+            // The subject: the actor the camera tracks, or else whoever's head the shot looks at.
+            Actor subject = null;
+            if (subjectId != null) _actors.TryGetValue(subjectId, out subject);
+            if (subject == null)
+            {
+                float best = 0.7f * 0.7f;
+                foreach (var a in _actors.Values)
+                {
+                    if (!a.Person || a.Root == null || !a.Root.activeSelf) continue;
+                    float d2 = (a.Head - look).sqrMagnitude;
+                    if (d2 < best) { best = d2; subject = a; }
+                }
+            }
+            if (subject != null && subject.Person && subject.Root != null && subject.Root.activeSelf)
+            {
+                var feet = subject.Root.transform.position;
+                // Far enough that about a metre of the subject fits the frame height (head and chest) at this lens.
+                float lens = 0.5f / Mathf.Tan(Mathf.Clamp(fov, 10f, 120f) * 0.5f * Mathf.Deg2Rad);
+                float min = Mathf.Max(SubjectMinDistance, lens) * (subject.Def.Kind == "child" ? 0.8f : 1f);
+                var d = new Vector2(pos.x - feet.x, pos.z - feet.z);
+                if (d.sqrMagnitude < min * min)
+                {
+                    if (d.sqrMagnitude < 0.0001f) d = new Vector2(pos.x - look.x, pos.z - look.z);
+                    if (d.sqrMagnitude < 0.0001f) d = Vector2.up;
+                    d = d.normalized * min;
+                    pos = new Vector3(feet.x + d.x, pos.y, feet.z + d.y);
+                }
+            }
+            foreach (var a in _actors.Values)
+            {
+                if (!a.Person || a.Root == null || !a.Root.activeSelf || a.Lying) continue;
+                var feet = a.Root.transform.position;
+                if (pos.y < feet.y - 0.1f || pos.y > feet.y + a.Height + 0.15f) continue;
+                float r = CameraKeepOut * (a.Def.Kind == "child" ? 0.68f : 1f);
+                var d = new Vector2(pos.x - feet.x, pos.z - feet.z);
+                if (d.sqrMagnitude >= r * r) continue;
+                if (d.sqrMagnitude < 0.0001f) d = new Vector2(pos.x - look.x, pos.z - look.z);
+                if (d.sqrMagnitude < 0.0001f) d = Vector2.up;
+                d = d.normalized * r;
+                pos = new Vector3(feet.x + d.x, pos.y, feet.z + d.y);
+            }
+            // Over the shoulder: nobody in front of the camera may stand right on the line to the subject. Slide the
+            // camera sideways (the side it is already on) until the line clears them, so they frame the shot from the edge.
+            if (subject != null)
+            {
+                var target = new Vector2(look.x, look.z);
+                for (int pass = 0; pass < 2; pass++)
+                    foreach (var a in _actors.Values)
+                    {
+                        if (a == subject || !a.Person || a.Root == null || !a.Root.activeSelf || a.Lying) continue;
+                        var f3 = a.Root.transform.position;
+                        var f = new Vector2(f3.x, f3.z);
+                        var c2 = new Vector2(pos.x, pos.z);
+                        var seg = target - c2;
+                        float len2 = seg.sqrMagnitude;
+                        if (len2 < 0.01f) continue;
+                        float tt = Vector2.Dot(f - c2, seg) / len2;
+                        if (tt <= 0.02f || tt >= 0.95f) continue;           // not between camera and subject
+                        if (pos.y > f3.y + a.Height + 0.1f) continue;      // camera looks over them
+                        var closest = c2 + seg * tt;
+                        var off = f - closest;
+                        float clear = 0.45f * (a.Def.Kind == "child" ? 0.68f : 1f);
+                        if (off.sqrMagnitude >= clear * clear) continue;
+                        var side = new Vector2(-seg.y, seg.x).normalized;   // perpendicular to the line of sight
+                        float sign = Vector2.Dot(-off, side) >= 0 ? 1f : -1f; // move away from them
+                        float need = (clear - off.magnitude) / Mathf.Max(0.05f, 1f - tt); // shifting the camera moves the line less at their distance
+                        need = Mathf.Min(need, 1.2f);
+                        pos += new Vector3(side.x, 0, side.y) * (sign * need);
+                    }
+            }
+            var toCam = pos - look;
+            float dist = toCam.magnitude;
+            if (dist < 0.6f) return pos;
+            toCam /= dist;
+            float nearest = dist;
+            foreach (var hit in Physics.RaycastAll(look, toCam, dist, ~0, QueryTriggerInteraction.Ignore))
+            {
+                var col = hit.collider;
+                if (col is CharacterController || col.GetComponentInParent<NpcPresence>() != null) continue;
+                if (_actorRoot != null && col.transform.IsChildOf(_actorRoot.transform)) continue;
+                if (hit.distance < 0.5f) continue;               // the subject is touching it (a chair, a car door)
+                if (hit.distance < nearest) nearest = hit.distance;
+            }
+            return nearest < dist ? look + toCam * (nearest - 0.2f) : pos;
+        }
+
+        // While a scene plays, the world's floating labels (place names, "Lou · work") are hidden: they sat in every shot.
+        private readonly List<Renderer> _hiddenLabels = new List<Renderer>();
+
+        private void HideWorldLabels(bool hide)
+        {
+            if (hide)
+            {
+                _hiddenLabels.Clear();
+                foreach (var tm in Object.FindObjectsByType<TextMesh>(FindObjectsSortMode.None))
+                {
+                    var r = tm.GetComponent<Renderer>();
+                    if (r != null && r.enabled) { r.enabled = false; _hiddenLabels.Add(r); }
+                }
+            }
+            else
+            {
+                foreach (var r in _hiddenLabels) if (r != null) r.enabled = true;
+                _hiddenLabels.Clear();
+            }
         }
 
         private static float Smooth(float u) { u = Mathf.Clamp01(u); return u * u * (3 - 2 * u); }
@@ -332,12 +463,12 @@ namespace FFTS.Runtime
                     float scale = d.Kind == "child" ? 0.68f : 1f;
                     var body = Graybox.Capsule("Body", a.Root.transform, Vector3.zero, color);
                     Object.Destroy(body.GetComponent<Collider>());
-                    body.transform.localScale = Vector3.one * scale;
+                    body.transform.localScale = BodyScale(scale, scale);
                     a.Body = body.transform;
                     var nose = Graybox.Box("Facing", a.Body, Vector3.zero, new Vector3(0.28f, 0.12f, 0.22f), "#202020", collider: false);
-                    nose.transform.localPosition = new Vector3(0, 0.5f, 0.45f); nose.transform.localScale = new Vector3(0.28f, 0.12f, 0.22f);
-                    a.ArmR = Arm(a.Body, "ArmR", 0.42f, color); a.ArmL = Arm(a.Body, "ArmL", -0.42f, color);
-                    if (d.Character != null) Graybox.Label(a.Root.transform, a.Name, Vector3.up * (2.25f * scale), 0.1f, new Color(1f, 0.92f, 0.7f));
+                    nose.transform.localPosition = new Vector3(0, 0.5f, 0.5f); nose.transform.localScale = new Vector3(0.45f, 0.12f, 0.3f);
+                    a.ArmR = Arm(a.Body, "ArmR", 0.5f, color); a.ArmL = Arm(a.Body, "ArmL", -0.5f, color);
+                    // No floating name over the head: the subtitle names the speaker, and the labels covered the shots.
                 }
                 else
                 {
@@ -346,6 +477,12 @@ namespace FFTS.Runtime
                     var box = Graybox.Box("Body", a.Root.transform, Vector3.zero, d.Kind == "car" ? new Vector3(size.z, size.y, size.x) : size, color, collider: false);
                     box.transform.localPosition = new Vector3(0, size.y / 2f, 0);
                     a.Body = box.transform;
+                    if (d.Kind == "car")
+                    {
+                        // A pale window band round the cabin, so a dark car reads as a car and not a black wall (shots 1.3a/b).
+                        var glass = Graybox.Box("Windows", box.transform, Vector3.zero, Vector3.one, "#9fb4c8", collider: false);
+                        glass.transform.localPosition = new Vector3(0, 0.27f, -0.04f); glass.transform.localScale = new Vector3(1.02f, 0.36f, 0.58f);
+                    }
                 }
                 ResetPose(a);
                 a.Root.SetActive(d.Character == CinematicVocabulary.PlayerOrigin);
@@ -612,11 +749,11 @@ namespace FFTS.Runtime
             if (a.Body == null) return;
             if (!a.Person) { a.Body.localRotation = Quaternion.identity; return; }
             float s = a.Def.Kind == "child" ? 0.68f : 1f;
-            a.Body.localScale = Vector3.one * s;
+            a.Body.localScale = BodyScale(s, s);
             a.Body.localRotation = Quaternion.identity;
             a.Body.localPosition = Vector3.up * s;
-            if (a.Sitting) { a.Body.localPosition = Vector3.up * s * 0.6f; a.Body.localScale = new Vector3(s, s * 0.78f, s); }
-            if (a.Crouching) { a.Body.localPosition = Vector3.up * s * 0.62f; a.Body.localScale = new Vector3(s, s * 0.72f, s); }
+            if (a.Sitting) { a.Body.localPosition = Vector3.up * s * 0.6f; a.Body.localScale = BodyScale(s, s * 0.78f); }
+            if (a.Crouching) { a.Body.localPosition = Vector3.up * s * 0.62f; a.Body.localScale = BodyScale(s, s * 0.72f); }
             if (a.Lying) { a.Body.localPosition = Vector3.up * 0.35f; a.Body.localRotation = Quaternion.Euler(-88f, 0, 0); }
             SetArm(a.ArmR, null); SetArm(a.ArmL, null);
             if (a.PhoneProp != null) a.PhoneProp.SetActive(false);

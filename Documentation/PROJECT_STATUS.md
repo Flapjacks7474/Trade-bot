@@ -1,6 +1,22 @@
 # Project Status
 
-_Last updated: 2026-11-28_
+_Last updated: 2026-12-01_
+
+## 2026-12-01 — Opening and Missions 1-3 run in Unity
+
+The South Side Stories opening (Home Ain't Home, Old Friends, First Impressions) now compiles and plays in Unity.
+
+| Check | Result |
+|---|---|
+| Compile | Clean, first time (cinematic system, staging, objective order) |
+| EditMode tests | **167 / 167 pass** (first run 124/167: one bad look in the data stopped every new game, BUG-029) |
+| Act 1 autoplay | **PASS**: 13 story scenes at 4x, dialogue choices, the Malik fight, the side missions unlocking, Goldie's line in free roam; 96 frames saved for review |
+| Bugs found | 6 (BUG-029 to BUG-034): five fixed, one low-priority framing polish left for the character pass |
+| Still needs a person | Watching the scenes at normal speed (subtitle pace, mood), hand play, the fight by hand |
+
+Next to write, in v1.0's order: Mission 4 (Goldie, "The Introduction") and Mission 5 (the first meeting with Marcus).
+Open decisions for Omar are unchanged: BUG-027 (general fix for NPC travel; the opening is staged around it) and the
+approvals listed in the Master Plan.
 
 ## 2026-11-28 — First runs in Unity
 

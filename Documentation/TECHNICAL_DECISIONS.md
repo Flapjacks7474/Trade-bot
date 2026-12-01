@@ -156,6 +156,13 @@ the same data drives the autoplay's captures. Unity Timeline/Cinemachine remain 
 onto them: shots → camera clips, actions → animation tracks, lines → dialogue/VO tracks). Skipping a scene still applies
 its end state, so skipping never breaks the story.
 
+*Addendum 2026-12-01 (camera rules, after the first frame review in Unity).* The scene data stays as authored; the
+player corrects where the graybox world and the blocking disagree: stand-ins are human width (0.6 x 0.5 m), the camera
+never sits inside a person or behind a wall from its subject, it stays far enough from the subject that about a metre of
+them fills the frame height at the shot's lens (at least 1 m), and when someone stands on the line to the subject it
+slides sideways until they frame the shot from the edge. World labels hide while a scene plays. These rules can be
+relaxed once characters have faces, so tighter close-ups read.
+
 ## TD-026 — Objectives can require earlier objectives
 2026-11-30. Missions were a set of objectives completable in any order. v1.0's missions are scripted stories, so an
 objective may now list `Requires` (objectives of the same mission that must be done first). Triggers for a blocked

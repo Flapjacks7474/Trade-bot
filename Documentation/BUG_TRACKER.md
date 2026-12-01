@@ -40,4 +40,20 @@ Repro for the playthrough bugs: open the project, FFTS > Autoplay Chapter 1, rea
 | BUG-027 | Medium | Open, needs Omar's decision | Story NPCs walk to their scene at walking speed, so the player arrives first and waits at an empty spot. Measured in play time: Brick 210 s at Cold Storage, Lou 77 s (barbershop opens 9:00), Tone 59 s, Junior 57 s, Blade 32 s, Dre 31 s, Big Reece 31 s (about 8 minutes of dead time in Chapter 1). Any fix changes the "NPCs never teleport" rule in `LivingWorldSpecification.md`, so it isn't made yet | Autoplay WAIT lines | Options in PROJECT_STATUS.md, "Unity playthrough" |
 | BUG-028 | Medium | Open, needs hand play | Brick is a big difficulty spike. In the Unity autoplay an Expert AI playing XOmeezie lost to Brick 4 of 5 times (it beat Junior, Dre and Rell first try). With the same rules in the browser build, 60 fights each: Expert AI beats Junior 92%, Rell 88%, Brick 58%; Normal-skill AI beats Junior 43%, Rell 38%, Brick 23% | Autoplay, Prove Yourself | Judge by hand first; then tune Brick's stats (Strength 70, Durability 70 vs XOmeezie 45/45) or give the player a way to get stronger before him |
 
+BUG-027 note (2026-12-01): the new opening and Missions 1-3 avoid the wait with scripted staging (TD-024): each scene
+leaves people where the next beat needs them. The general rule for the rest of the game is still Omar's decision.
+
+### Found in Unity, opening + Missions 1-3 (2026-12-01)
+Repro: FFTS > Run EditMode Tests, then FFTS > Autoplay Chapter 1 (now plays the opening through Mission 3 and saves one
+frame per shot to `Logs/autoplay/`).
+
+| ID | Severity | Status | Summary | Repro | Fix |
+|---|---|---|---|---|---|
+| BUG-029 | High | Fixed 2026-12-01 | 43 of 167 tests failed: Darius's new look put a high-top fade under a bucket hat, which the appearance rules forbid, so every new game refused to load | Run EditMode Tests | Darius wears a curly-top fade, which fits under a hat (`appearance_catalog.json`); the look is not canon, v1.0 doesn't describe his hair |
+| BUG-030 | Medium | Fixed 2026-12-01 | Twelve NPCs now live at the apartments (Darius, Malik and Nia moved there) but a door had 11 standing spots, so at night two shared one | `NpcsAtTheSameDoorNeverStandInsideEachOther` | Spots fill in rows: a busy place gets a second row behind the first (`LivingWorldManager.FreeSlot`) |
+| BUG-031 | Medium | Fixed 2026-12-01 | The opening played at 8 AM; the mission doc sets it at 5:30 PM | `OpeningSetsTheEveningAndLeavesEveryoneInPlace` | The opening scene sets the clock to 5:30 PM (`TimeAtLeast`) |
+| BUG-032 | Medium | Fixed 2026-12-01 | "Sleep until morning" at Grandma's (now a story step between Missions 2 and 3) had priority 0, so Interact picked the driveway garage beside it | Autoplay step 18 | Marker priority 3, like the other story markers (`southside_layout.json`) |
+| BUG-033 | High | Fixed 2026-12-01 | Story scenes were hard to watch: about a third of the shots had the camera inside a character or a wall, floating place and NPC names covered the picture, the dark rideshare filled the frame as a black wall, and Lou stood inside a solid tent at the Jam | Frames in `Logs/autoplay/` | Stand-ins are human width; the camera keeps out of bodies and walls, stays far enough from the subject for a head-and-shoulders shot at the shot's lens, and slides sideways when someone blocks an over-the-shoulder shot; world labels hide during scenes; cars get a window band; the Jam tents are open canopies (TD-025 addendum) |
+| BUG-034 | Low | Open | A few close-ups now show the back of a head (2.2e reading the plaque, 3.1d) or a big foreground shoulder (1.4a, 1.4d): the shots were blocked for real faces | Frames in `Logs/autoplay/` | Per-shot pass once the characters have faces and real proportions |
+
 Other open bugs: none known.

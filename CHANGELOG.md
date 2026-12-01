@@ -2,6 +2,18 @@
 
 All notable changes. Dates are UTC.
 
+## 2026-12-01 — Opening and Missions 1-3 verified in Unity
+- First Unity run of the South Side Stories opening: compiles clean; EditMode tests 167/167 after fixing BUG-029 to
+  BUG-031 and one wrong test expectation; Act 1 autoplay passes (13 scenes, the Malik fight, side missions unlocking).
+- Fixed BUG-032 (sleep marker at Grandma's lost to the garage marker) and BUG-033 (scene framing: camera inside people
+  and walls, labels over the picture, black car, Lou inside a solid tent). Camera rules recorded in TD-025.
+- Unity `.meta` files for the new cinematic, mission and dialogue files committed; ContentLibrary lists them.
+
+## 2026-11-30 — South Side Stories v1.0: opening and Missions 1-3
+- Story bible rebuilt on v1.0; mission documents M1-M3, opening requirements and a campaign database for all 30 missions.
+- Data-driven cinematic system (TD-025), scripted staging (TD-024), objective order, hidden steps, rewards and hints
+  (TD-026); 16 scenes, act 1 missions and dialogue; the old Chapter 1 kept as side content behind a test flag.
+
 ## 2026-11-23 — Unreal vehicles, racing and Southside
 - FFTSCore: driving model, race AI, races, garage/upgrades/repair/tow (`FFTSVehicles`, `ffts::Game` garage + racing);
   open-world rules from the browser build (`FFTSExplore`: places and enter triggers, interactions, talk rules, venues,

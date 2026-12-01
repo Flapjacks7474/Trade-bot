@@ -102,7 +102,7 @@
           "VenueType": null,
           "OffsetX": 4,
           "OffsetZ": -6,
-          "Priority": 0
+          "Priority": 3
         }
       ]
     },
@@ -679,10 +679,10 @@
     {
       "Id": "prop.jam.tent_backpacks",
       "X": -108,
-      "Y": 0,
+      "Y": 2.3,
       "Z": -18.5,
       "Width": 3.2,
-      "Height": 2.6,
+      "Height": 0.3,
       "Depth": 3.0,
       "RotY": 0,
       "Color": "#f8f9fa",
@@ -693,10 +693,10 @@
     {
       "Id": "prop.jam.tent_food",
       "X": -100,
-      "Y": 0,
+      "Y": 2.3,
       "Z": -18.5,
       "Width": 3.2,
-      "Height": 2.6,
+      "Height": 0.3,
       "Depth": 3.0,
       "RotY": 0,
       "Color": "#f8f9fa",
@@ -707,10 +707,10 @@
     {
       "Id": "prop.jam.tent_cuts",
       "X": -92,
-      "Y": 0,
+      "Y": 2.3,
       "Z": -18.5,
       "Width": 3.2,
-      "Height": 2.6,
+      "Height": 0.3,
       "Depth": 3.0,
       "RotY": 0,
       "Color": "#f8f9fa",

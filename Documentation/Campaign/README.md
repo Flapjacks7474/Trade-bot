@@ -7,9 +7,9 @@ expansion beyond v1.0 are logged in `../StoryBible.md`. The full mission list, s
 ## Where each mission stands
 | # | Mission | Document | Data | Scenes | Tested |
 |---|---|---|---|---|---|
-| Opening + 1 | Home Ain't Home | `Missions/M01_HomeAintHome.md` | `Data/Missions/act1.json`, `Data/Dialogue/act1_dialogue.json` | 6 scenes in `Data/Cinematics/act1_cinematics.json` | EditMode tests written; Unity run pending |
-| 2 | Old Friends | `Missions/M02_OldFriends.md` | same files | 3 scenes | EditMode tests written; Unity run pending |
-| 3 | First Impressions | `Missions/M03_FirstImpressions.md` | same files | 7 scenes (incl. the rematch and post-fight beats) | EditMode tests written; Unity run pending |
+| Opening + 1 | Home Ain't Home | `Missions/M01_HomeAintHome.md` | `Data/Missions/act1.json`, `Data/Dialogue/act1_dialogue.json` | 6 scenes in `Data/Cinematics/act1_cinematics.json` | Unity 2026-12-01: tests pass, autoplay passes |
+| 2 | Old Friends | `Missions/M02_OldFriends.md` | same files | 3 scenes | Unity 2026-12-01: tests pass, autoplay passes |
+| 3 | First Impressions | `Missions/M03_FirstImpressions.md` | same files | 7 scenes (incl. the rematch and post-fight beats) | Unity 2026-12-01: tests pass, autoplay passes (rematch: tests only) |
 | 4–30 | see `CampaignDatabase.md` | not written | — | — | — |
 
 Next to write, in v1.0's order of priority: Mission 4 (Goldie, "The Introduction") and Mission 5 (the first meeting
@@ -33,6 +33,8 @@ with Marcus, which v1.0 lists among the scenes to polish before expanding).
   capturing one frame per shot into `Logs/autoplay/`.
 
 ## Known gaps (graybox)
+- Scene framing is corrected automatically for the graybox (TD-025 addendum); a few close-ups still need a per-shot pass
+  once characters have faces (BUG-034).
 - Characters are capsules: facial expressions are written into every line (shown in small grey text under the
   subtitle) but can't be seen; gestures are simple procedural motions until the animation phase.
 - No audio files: music and sound cues are named and shown on screen (♪) for review.

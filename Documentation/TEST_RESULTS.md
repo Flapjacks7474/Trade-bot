@@ -1,5 +1,16 @@
 # Test Results
 
+## Run 2026-12-01: opening + Missions 1-3 (South Side Stories v1.0) in Unity
+
+| Item | Value |
+|---|---|
+| Editor | Unity 6000.3.29f1 (6.3 LTS), Windows, DX11, opened as a second editor next to Chris's project |
+| Compile | 0 errors, 0 new warnings: the cinematic system (`Cinematics.cs`, `CinematicPlayer.cs`) compiled first time |
+| EditMode suite | First run **124 passed, 43 failed**: 42 from one data error (BUG-029) and 1 from BUG-030. Second run 165/167: BUG-031, plus one test that expected the wrong refusal (after paying Malik the mission is over, so a second choice is "not active", not "already chosen"; the test now checks the choice can't change). Final: **167 passed, 0 failed, 0 skipped** |
+| Act 1 autoplay | FFTS > Autoplay Chapter 1 plays the opening and Missions 1-3 in the live scene: 13 scenes at 4x speed (96 frames saved, one per shot), dialogue choices, the Malik fight, the side missions unlocking and Goldie's free-roam line. First run: 1 bug (BUG-032). Final runs: **PASS, no bugs, 0 Console warnings** |
+| Frame review | Every shot's frame checked by eye; framing problems fixed in the player (BUG-033); a few close-ups left for the character pass (BUG-034) |
+| Not covered | Hand play (controls, fight feel, reading speed of subtitles), the Malik rematch scene in the live scene (covered by EditMode test only), the "pay" and "let Lou handle it" standoff outcomes in the live scene (EditMode only) |
+
 ## Run 2026-11-28 — first runs inside Unity 6.3 LTS (Omar's PC)
 
 | Item | Value |

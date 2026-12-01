@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: ContentLibrary
   m_EditorClassIdentifier: FFTS.Runtime::FFTS.Runtime.ContentLibrary
   Missions:
+  - {fileID: 4900000, guid: 450ab53029a2c25469bb2aefccb52e1f, type: 3}
   - {fileID: 4900000, guid: a9cf080e166dc2e469490e08e219a74d, type: 3}
   Dialogues:
+  - {fileID: 4900000, guid: 24d2ce062e465eb4694323644ef39640, type: 3}
   - {fileID: 4900000, guid: 9b69cd3f37a25e143950eb4434f4383f, type: 3}
   Styles:
   - {fileID: 4900000, guid: 93d221ceae31b634c816361aba4bdb51, type: 3}
@@ -40,6 +42,8 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 49aeb91fb5cca574b8af3275c3709bfa, type: 3}
   Appearance:
   - {fileID: 4900000, guid: fa3e82ae9ae5e8240b4e3f87207d03c8, type: 3}
+  Cinematics:
+  - {fileID: 4900000, guid: 694ec8ff4924ddf4ebc84a82441e1688, type: 3}
   ConversationRules: {fileID: 4900000, guid: eb552d1822646674b852b598f1042e77, type: 3}
   Districts: {fileID: 4900000, guid: 1ce44c5d4a85ed740b2132d5312896f3, type: 3}
   Crews: {fileID: 4900000, guid: ff81296811f42b04594a994848633413, type: 3}

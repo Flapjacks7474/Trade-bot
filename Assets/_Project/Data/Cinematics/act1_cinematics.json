@@ -12,6 +12,10 @@
           "mission.act1.home_aint_home/come_home"
         ]
       },
+      "TimeAtLeast": [
+        17,
+        30
+      ],
       "Actors": [
         {
           "Id": "xavier",

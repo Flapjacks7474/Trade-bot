@@ -1,5 +1,12 @@
 # Known Limitations
 
+## Story scenes (2026-12-01)
+- Scenes play with graybox stand-ins: faces, expressions and real gestures aren't visible yet (each line's facial
+  expression shows as small grey text under the subtitle). Music and sound cues are named on screen, not heard.
+- A few close-ups show the back of a head or a large foreground shoulder (BUG-034); the shots were blocked for real faces.
+- The autoplay checks the "stand your ground" path in the live scene; the "pay" and "let Lou handle it" outcomes and the
+  Malik rematch scene are covered by EditMode tests only.
+
 ## Verification gaps (most important)
 - ~~Not opened in Unity.~~ Resolved 2026-11-28: compiles in Unity 6.3, 156/156 EditMode tests pass, Chapter 1 plays through
   with FFTS > Autoplay Chapter 1. The scene, URP assets, content library, `.meta` files and ProjectSettings are now committed.

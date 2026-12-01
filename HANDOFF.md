@@ -1,5 +1,12 @@
 # Handoff — FIGHT FOR THE SOUTH
 
+> **2026-12-01: the story now follows South Side Stories v1.0.** `Documentation/StoryBible.md` is the official narrative
+> (v1.0 text plus logged expansions ADD-xxx and changes CHG-xxx; never change established characters or plot silently).
+> The opening and Missions 1-3 are written (`Documentation/Campaign/Missions/`), built as data (`Data/Missions/act1.json`,
+> `Data/Dialogue/act1_dialogue.json`, `Data/Cinematics/act1_cinematics.json`) and verified in Unity: 167/167 EditMode
+> tests, FFTS > Autoplay Chapter 1 passes through Mission 3. The old Chapter 1 is side content behind the test flag
+> `legacy.ch1_main`. Next: Mission 4 (Goldie) and Mission 5 (Marcus). Campaign status: `Documentation/Campaign/README.md`.
+
 > **2026-11-28: Unity is the one official project again (TD-021).** Omar's decisions: Unity primary; Unreal and the browser
 > build are reference-only (don't delete them, don't keep them in sync); hybrid character pipeline (custom XOmeezie and
 > major characters, modular NPCs with real variety); original crew leaders for the commercial game with the real-artist

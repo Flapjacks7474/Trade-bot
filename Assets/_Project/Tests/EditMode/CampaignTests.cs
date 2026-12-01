@@ -95,7 +95,9 @@ namespace FFTS.Tests
             Assert.IsTrue(pay.Story.Has("act1.m01.paid_malik"));
             Assert.IsTrue(pay.Story.Has("cutscene.cs.act1.m01_resolve_pay.seen"));
             Assert.IsFalse(pay.Story.Has("cutscene.cs.act1.m01_resolve_stand.seen"));
-            Assert.AreEqual(MissionActionResult.AlreadyChosen, pay.Missions.ChooseBranch(M1, "stand"));
+            // Paying ends the mission, so a second choice is refused as "not active"; either way it can't change.
+            Assert.AreNotEqual(MissionActionResult.Ok, pay.Missions.ChooseBranch(M1, "stand"));
+            Assert.AreEqual("pay", pay.Missions.Progress(M1).ChosenBranch);
             Assert.Less(pay.Social.Get("npc.lou", "player").Trust, 0);
 
             var lou = NewSession();
