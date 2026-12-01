@@ -6,7 +6,8 @@
 > version kept as an inactive licensed configuration (`Documentation/LicensedContent.md`); protagonist Xavier Omari Hayes
 > "XOmeezie" (TD-019). Priority: a polished Unity vertical slice (XOmeezie, Southside, one crew encounter, one story mission).
 > Later the same day: free software only (TD-022), no freelance artist (characters built in Blender with free tools), PC only
-> (desktops and laptops, no iPhone; TD-023). Unity 6.3 LTS (6000.3.29f1) installing on Omar's PC; the Unity project copy lives in
+> (desktops and laptops, no iPhone; TD-023). Since 2026-11-28 the project runs in Unity 6.3 LTS (6000.3.29f1) on Omar's PC: 156/156 EditMode tests pass and
+> FFTS > Autoplay Chapter 1 plays the chapter through (see PROJECT_STATUS "First runs in Unity"). The Unity project copy lives in
 > `Documents\FightForTheSouth_Art\Unity\FightForTheSouth` on the PC (the repo stays the source of truth).
 > Before buying software, hiring artists, deleting files or making major architectural changes, present costs and
 > changes to Omar first. The plan with costs and pending approvals is in the Master Plan doc.

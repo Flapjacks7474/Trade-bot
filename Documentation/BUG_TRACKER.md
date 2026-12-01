@@ -23,4 +23,21 @@
 | BUG-018 | Medium | Fixed 2026-11-23 | Racers that finished kept a full brake held; at a standstill a held brake means reverse, so finished AI cars backed away from the line at 7 m/s (C#, JS, C++) | AI-only sprint fingerprint: finished cars at -6.995 m/s | Brake only while still rolling forward; regression test in `CoreTests/test_session.cpp` |
 | BUG-016 | Low | Open | Opponent dummy in board renders doesn't react to throws (stays in guard) | throw panels | Drive the dummy with `react.thrown` / `react.grappled` in the board render |
 
-Other open bugs: none known. Expect many once the slice runs in Unity; log them here with repro steps.
+
+### Found in Unity (first runs in Unity 6.3 LTS, 2026-11-28)
+Repro for the playthrough bugs: open the project, FFTS > Autoplay Chapter 1, read `Logs/ffts_autoplay.txt` (BUG and WAIT lines).
+
+| ID | Severity | Status | Summary | Repro | Fix |
+|---|---|---|---|---|---|
+| BUG-019 | High | Fixed 2026-11-28 | Scripts didn't compile in Unity 6.3: opening the project upgraded Input System to 1.20.1, which renamed `AddAction(expectedControlType:)` to `expectedControlLayout:` (editor started in Safe Mode) | Open the project | Parameter renamed in `PlayerInputSource.cs` |
+| BUG-020 | High | Fixed 2026-11-28 | FFTS > Build Southside Slice Scene saved the scene with no ContentLibrary on CoreGameManager, so Play showed an empty field and logged "no ContentLibrary assigned" | Build the scene on a fresh checkout, press Play | Opening the new scene unloaded the library instance; the builder now reloads it after `NewScene` and reports if the reference is still empty (`SliceSceneBuilder.cs`) |
+| BUG-021 | High | Fixed 2026-11-28 | Every fight ended with a NullReferenceException (`FightDirector.UpdateViews` ran after `End()` cleared the simulation) | Win or lose any fight | Return right after `End()` (`FightDirector.cs`) |
+| BUG-022 | Medium | Fixed 2026-11-28 | After Old Friends, talking to Dre replayed the welcome-home reunion ("X finally came home!") | Finish Old Friends, talk to Dre | New post-spar bark rule in `npc_conversations.json`; test `DreStopsReplayingTheWelcomeHomeReunionAfterTheSpar` |
+| BUG-023 | Medium | Fixed 2026-11-28 | Two NPCs at the same place could pick the same spot and stand inside each other (Junior and Ms. Tate on her porch), so Interact always picked Ms. Tate and Junior couldn't be confronted | Porch Lights: walk up to Junior | `SpotAt` takes the nearest free slot (`LivingWorldManager.cs`); test `NpcsAtTheSameDoorNeverStandInsideEachOther` |
+| BUG-024 | Medium | Fixed 2026-11-28 | Grandma stands beside the "give her the prescription" marker and NPC talk (priority 2) always beat the marker (priority 0), so the errand couldn't be finished with Interact | Grandma's Errand: deliver step | Mission "use" markers now priority 3 (`southside_layout.json`); test `MissionMarkersBeatTalkingToWhoeverStandsBesideThem` |
+| BUG-025 | Medium | Fixed 2026-11-28 | In fights the opponent's world body stayed on screen and a second fight body spawned inside it (overlapping capsules) | Start any fight with a story NPC | The world body is hidden and the NPC held in place for the fight, then restored (`FightDirector.cs`); the autoplay checks for it |
+| BUG-026 | Low | Fixed 2026-11-28 | Scheduled NPCs' interaction ids were doubled ("npc.npc.dre") | Autoplay focus report | `NpcAgent` uses the NPC id |
+| BUG-027 | Medium | Open, needs Omar's decision | Story NPCs walk to their scene at walking speed, so the player arrives first and waits at an empty spot. Measured in play time: Brick 210 s at Cold Storage, Lou 77 s (barbershop opens 9:00), Tone 59 s, Junior 57 s, Blade 32 s, Dre 31 s, Big Reece 31 s (about 8 minutes of dead time in Chapter 1). Any fix changes the "NPCs never teleport" rule in `LivingWorldSpecification.md`, so it isn't made yet | Autoplay WAIT lines | Options in PROJECT_STATUS.md, "Unity playthrough" |
+| BUG-028 | Medium | Open, needs hand play | Brick is a big difficulty spike. In the Unity autoplay an Expert AI playing XOmeezie lost to Brick 4 of 5 times (it beat Junior, Dre and Rell first try). With the same rules in the browser build, 60 fights each: Expert AI beats Junior 92%, Rell 88%, Brick 58%; Normal-skill AI beats Junior 43%, Rell 38%, Brick 23% | Autoplay, Prove Yourself | Judge by hand first; then tune Brick's stats (Strength 70, Durability 70 vs XOmeezie 45/45) or give the player a way to get stronger before him |
+
+Other open bugs: none known.

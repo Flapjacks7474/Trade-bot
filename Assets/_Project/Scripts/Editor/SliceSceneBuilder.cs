@@ -27,14 +27,22 @@ namespace FFTS.EditorTools
         public static void BuildScene()
         {
             SetupUrp();
-            var library = BuildContentLibrary();
+            BuildContentLibrary();
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+            // Load the library again after NewScene: opening a scene in Single mode unloads unused assets, which
+            // destroys the instance BuildContentLibrary returned, and assigning it would store an empty reference.
+            var library = AssetDatabase.LoadAssetAtPath<ContentLibrary>(LibraryPath);
             var core = new GameObject("FFTS Core");
             var gm = core.AddComponent<CoreGameManager>();
             var so = new SerializedObject(gm);
             so.FindProperty("content").objectReferenceValue = library;
             so.ApplyModifiedPropertiesWithoutUndo();
+            if (so.FindProperty("content").objectReferenceValue == null)
+            {
+                Debug.LogError("[FFTS] Could not assign " + LibraryPath + " to CoreGameManager. Run FFTS > Rebuild Content Library, then build the scene again.");
+                return;
+            }
             core.AddComponent<FightDirector>();
             core.AddComponent<DialoguePanel>();
             core.AddComponent<DrivingDirector>();

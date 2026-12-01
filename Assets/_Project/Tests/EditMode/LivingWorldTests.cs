@@ -78,6 +78,47 @@ namespace FFTS.Tests
         }
 
         [Test]
+        public void NpcsAtTheSameDoorNeverStandInsideEachOther()
+        {
+            // BUG-023, found by the Unity autoplay: Junior walked to Ms. Tate's porch and stood inside her,
+            // so pressing Interact always picked Ms. Tate.
+            var w = World(out _);
+            w.InitializeAt(0, 8);                    // routines: Junior at the apartments, Ms. Tate at home
+            w.StoryConditionsMet = e => e.MissionActive == "mission.ch1.porch_lights" && e.ObjectivesDone.Count == 0;
+            w.UpdateSchedules(0, 8);
+            for (int i = 0; i < 4000 && !w.IsAt("npc.junior", "location.southside.tate_house"); i++) w.Step(0.5f, 0, 0);
+            Assert.IsTrue(w.IsAt("npc.junior", "location.southside.tate_house"));
+            Assert.IsTrue(w.IsAt("npc.tate", "location.southside.tate_house"));
+            AssertNobodyShares(w);
+
+            // Every hour of the week, from a fresh placement.
+            var week = World(out _);
+            for (int day = 0; day < 7; day++)
+                for (int h = 0; h < 24; h++) { week.InitializeAt(day, h); AssertNobodyShares(week); }
+        }
+
+        [Test]
+        public void MissionMarkersBeatTalkingToWhoeverStandsBesideThem()
+        {
+            // BUG-024, found by the Unity autoplay: Grandma stands next to the "give her the prescription" marker,
+            // and talking to an NPC (priority 2) always won, so the errand couldn't be finished with Interact.
+            const int NpcTalkPriority = 2; // NpcAgent / SliceBuilder
+            foreach (var l in Layout().Locations)
+                foreach (var ia in l.Interactions.Where(i => i.Verb == "use"))
+                    Assert.Greater(ia.Priority, NpcTalkPriority, ia.Id);
+        }
+
+        private static void AssertNobodyShares(LivingWorldManager w)
+        {
+            var standing = w.All.Where(n => n.Status != NpcStatus.Traveling && n.LocationId != null).ToList();
+            foreach (var a in standing)
+                foreach (var b in standing)
+                    if (string.CompareOrdinal(a.NpcId, b.NpcId) < 0 && a.LocationId == b.LocationId)
+                        Assert.GreaterOrEqual(Vector2.Distance(new Vector2(a.X, a.Z), new Vector2(b.X, b.Z)), 0.99f,
+                            $"{a.NpcId} and {b.NpcId} share a spot at {a.LocationId}");
+        }
+
+        [Test]
         public void NpcsTravelContinuouslyAndNeverTeleport()
         {
             var w = World(out _);

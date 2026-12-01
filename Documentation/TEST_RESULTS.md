@@ -1,5 +1,16 @@
 # Test Results
 
+## Run 2026-11-28 — first runs inside Unity 6.3 LTS (Omar's PC)
+
+| Item | Value |
+|---|---|
+| Editor | Unity 6000.3.29f1 (6.3 LTS), Windows, DX11 |
+| Compile | 0 errors after BUG-019 (Input System 1.20.1 parameter rename) |
+| EditMode suite | FFTS > Run EditMode Tests → **156 passed, 0 failed, 0 skipped** (`Logs/ffts_tests.txt`). First Unity run of all C# tests, including `StyleTests`, `AppearanceTests` and the Porch Lights test; 3 new tests added from playthrough bugs |
+| Chapter 1 autoplay | FFTS > Autoplay Chapter 1 (`ChapterAutopilot`) → second run: 8/8 missions completed (6 main, Porch Lights, Grandma's Errand), story reaches Chapter 2, 0 Console errors. Third run, after the last fixes: no bugs and no Console errors through First Recording, then the AI lost to Brick three times. Bugs found over three runs: 8 fixed (BUG-019 to BUG-026). Open: BUG-027 (waiting for story NPCs), BUG-028 (third run: the Expert AI lost to Brick three times, so Prove Yourself and The Invitation did not finish that run) |
+| JS rule suite | `node --test tests/*.test.mjs` → 29 passed, 0 failed (data changes checked against the reference build) |
+| Not covered | Hand play (controls, camera, fight feel), driving and racing in the editor, a Windows player build |
+
 ## Run 2026-11-11 — fighting styles, hybrids, customisation, art pipeline
 
 | Item | Value |

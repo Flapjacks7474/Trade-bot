@@ -42,15 +42,17 @@ It is a reference build now, not the product.
 Tools/run-tests.sh
 ```
 
-## Opening in Unity (first time)
+## Opening in Unity
 
-1. Open the folder with **Unity 6.3 LTS**. Let Package Manager resolve `Packages/manifest.json`. The package
-   versions are unverified, so fix any it rejects (see `KNOWN_LIMITATIONS.md`).
-2. **Edit > Project Settings > Player > Active Input Handling** → *Input System Package (New)*.
-3. Menu **FFTS > Build Southside Slice Scene** (this also creates and assigns the URP asset).
-4. Open `Assets/_Project/Scenes/Southside_Slice.unity` and press **Play**.
-5. Run **Window > General > Test Runner > EditMode** to execute the same test suite inside Unity.
-6. Commit the generated `.meta` files.
+Tested with **Unity 6.3 LTS (6000.3.29f1)** on Windows (2026-11-28). The scene, URP assets, `.meta` files, ProjectSettings
+and `Packages/packages-lock.json` are committed, so a fresh checkout opens as-is.
+
+1. Add the folder in Unity Hub and open it with 6000.3.29f1. Package Manager restores the locked package versions.
+2. Open `Assets/_Project/Scenes/Southside_Slice.unity` and press **Play**. (If it's missing or broken: **FFTS > Build Southside Slice Scene**.)
+3. **FFTS > Run EditMode Tests** runs the whole C# suite and writes `Logs/ffts_tests.txt` (or use Window > General > Test Runner).
+4. **FFTS > Autoplay Chapter 1** plays Chapter 1 through the live scene and writes `Logs/ffts_autoplay.txt`
+   (BUG and WAIT lines) plus screenshots in `Logs/autoplay/`.
+5. Console warnings and errors are also copied to `Logs/ffts_console.log`; **FFTS > Capture Main Camera** saves `Logs/ffts_view.png`.
 
 Batch Windows build: `Unity -batchmode -quit -projectPath . -executeMethod FFTS.EditorTools.BuildScripts.BuildWindows`
 

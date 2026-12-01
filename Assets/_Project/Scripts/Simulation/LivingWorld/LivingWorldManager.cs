@@ -160,7 +160,13 @@ namespace FFTS.LivingWorld
             return best;
         }
 
-        /// <summary>Where an NPC stands at a location: in front of it on the road side, spread so NPCs don't overlap.</summary>
+        public const float SlotSpacing = 1.4f;
+
+        /// <summary>
+        /// Where an NPC stands at a location: in front of it on the road side. Each NPC prefers a slot picked from its id;
+        /// if someone already stands there (or is on their way to stand there) it takes the nearest free slot instead,
+        /// so two people never stand inside each other (BUG-023: Junior and Ms. Tate shared a spot on her porch).
+        /// </summary>
         public Vector2 SpotAt(string locationId, string npcId)
         {
             var l = _layout.Find(locationId);
@@ -173,8 +179,26 @@ namespace FFTS.LivingWorld
             float half = Math.Abs(dir.X) * l.Width / 2f + Math.Abs(dir.Y) * l.Depth / 2f;
             var door = center + dir * (half + 2f);
             var side = new Vector2(-dir.Y, dir.X);
-            int slot = (int)(StableHash(npcId) % 5) - 2;
-            return door + side * slot * 1.4f;
+            int preferred = (int)(StableHash(npcId) % 5) - 2;
+
+            var taken = new List<Vector2>();
+            foreach (var id in _order)
+            {
+                if (id == npcId) continue;
+                var o = _npcs[id];
+                if (o.LocationId == locationId && o.Status != NpcStatus.Traveling) taken.Add(new Vector2(o.X, o.Z));
+                else if (o.TargetLocationId == locationId && o.Path.Count > 0) taken.Add(o.Path[o.Path.Count - 1]);
+            }
+            for (int i = 0; i < 11; i++)
+            {
+                int k = (i + 1) / 2;
+                int slot = preferred + (i % 2 == 1 ? k : -k);   // preferred, +1, -1, +2, -2, ...
+                var spot = door + side * slot * SlotSpacing;
+                bool free = true;
+                foreach (var t in taken) if (Vector2.DistanceSquared(t, spot) < SlotSpacing * SlotSpacing * 0.5f) { free = false; break; }
+                if (free) return spot;
+            }
+            return door + side * preferred * SlotSpacing;
         }
 
         private static uint StableHash(string s)

@@ -89,7 +89,7 @@
           "VenueType": null,
           "OffsetX": -2,
           "OffsetZ": -6,
-          "Priority": 0
+          "Priority": 3
         },
         {
           "Id": "ia.grandma_house.rest",
@@ -153,7 +153,7 @@
           "VenueType": null,
           "OffsetX": 0,
           "OffsetZ": 5,
-          "Priority": 0
+          "Priority": 3
         }
       ]
     },

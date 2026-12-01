@@ -270,5 +270,18 @@ namespace FFTS.Tests
             Assert.IsTrue(s.Story.Has("ch1.blade_met"));
             StringAssert.Contains("Tell Ruth I said thank you", rules.Choose(s, "npc.tate").Bark);
         }
+
+        [Test]
+        public void DreStopsReplayingTheWelcomeHomeReunionAfterTheSpar()
+        {
+            // Found by the Unity autoplay (BUG-022): talking to Dre after Old Friends restarted "X finally came home!".
+            var s = TestContent.NewSession();
+            var rules = TestRules.Rules(s);
+            Assert.AreEqual("dialogue.dre.reunion", rules.Choose(s, "npc.dre").DialogueId);
+            PlayToMission4(s);
+            var after = rules.Choose(s, "npc.dre");
+            Assert.IsNull(after.DialogueId);
+            StringAssert.Contains("Wings on me", after.Bark);
+        }
     }
 }

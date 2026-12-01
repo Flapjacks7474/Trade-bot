@@ -40,9 +40,9 @@ namespace FFTS.Runtime
 
         public InputSystemSource(InputBindingMap bindings)
         {
-            _move = _map.AddAction("Move", InputActionType.Value, expectedControlType: "Vector2");
-            _lookPointer = _map.AddAction("LookPointer", InputActionType.Value, expectedControlType: "Vector2");
-            _lookStick = _map.AddAction("LookStick", InputActionType.Value, expectedControlType: "Vector2");
+            _move = _map.AddAction("Move", InputActionType.Value, expectedControlLayout: "Vector2");
+            _lookPointer = _map.AddAction("LookPointer", InputActionType.Value, expectedControlLayout: "Vector2");
+            _lookStick = _map.AddAction("LookStick", InputActionType.Value, expectedControlLayout: "Vector2");
 
             var composite = new Dictionary<string, string>();
             foreach (var b in bindings.Bindings)

@@ -30,7 +30,7 @@ namespace FFTS.Runtime
                 agent._car.SetActive(false);
             }
             var w = go.AddComponent<WorldInteractable>();
-            w.Id = "npc." + p.NpcId; w.Verb = "talk"; w.Prompt = "Talk to " + p.DisplayName; w.Radius = 2.5f; w.Priority = 2;
+            w.Id = p.NpcId; w.Verb = "talk"; w.Prompt = "Talk to " + p.DisplayName; w.Radius = 2.5f; w.Priority = 2;
             w.IsAvailable = () => agent.CanTalk;
             w.OnInteract = () => CoreGameManager.Instance.TalkTo(p.NpcId, p.DisplayName);
             go.AddComponent<NpcPresence>(); // so legacy witness/visibility code paths still see NPCs

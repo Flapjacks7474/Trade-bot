@@ -52,6 +52,13 @@
     },
     {
       "NpcId": "npc.dre",
+      "ObjectivesDone": [
+        "mission.ch1.old_friends/win_spar"
+      ],
+      "Bark": "Dre: Wings on me. Just don't tell nobody at the courts, X."
+    },
+    {
+      "NpcId": "npc.dre",
       "DialogueId": "dialogue.dre.reunion"
     },
     {

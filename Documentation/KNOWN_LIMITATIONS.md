@@ -1,13 +1,13 @@
 # Known Limitations
 
 ## Verification gaps (most important)
-- **Not opened in Unity.** No editor in the development environment. Scenes, materials, URP assets and `.meta` files
-  do not exist until FFTS menu commands are run in the editor.
-- `ProjectVersion.txt` says `6000.3.0f1` — **unverified patch number**. Package versions in `Packages/manifest.json`
-  (URP 17.3.0, Input System 1.14.2, Cinemachine 3.1.4, Addressables 2.7.4, Test Framework 1.6.0, Newtonsoft 3.2.1,
-  uGUI 2.0.0, AI Navigation 2.0.9) are **best guesses**. Let Package Manager pick the versions bundled with the installed editor.
-- Runtime scripts were compile-checked only against **UnityEngine 2021.3** reference assemblies. Input System code
-  and all Editor scripts have **not been compiled at all**.
+- ~~Not opened in Unity.~~ Resolved 2026-11-28: compiles in Unity 6.3, 156/156 EditMode tests pass, Chapter 1 plays through
+  with FFTS > Autoplay Chapter 1. The scene, URP assets, content library, `.meta` files and ProjectSettings are now committed.
+- **Not hand-played yet.** The autoplay teleports between places and an AI fights for XOmeezie, so walking, driving, camera,
+  controls and how fights feel are untested by a person.
+- Resolved 2026-11-28: the project opens in Unity 6000.3.29f1 (6.3 LTS). Package versions are the ones Unity resolved on first open
+  (URP 17.3.0, Input System 1.20.1, Cinemachine 3.1.4, Addressables 2.10.3, Test Framework 1.6.0, Newtonsoft 3.2.2, uGUI 2.0.0,
+  AI Navigation 2.0.16), pinned by the committed `Packages/packages-lock.json`.
 - `Shader.Find("Universal Render Pipeline/Lit")` for graybox materials may be stripped from player builds. If
   geometry renders magenta in a build, add a material asset reference or include the shader in Always Included Shaders.
 

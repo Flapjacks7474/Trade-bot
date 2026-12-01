@@ -22,6 +22,8 @@ namespace FFTS.Runtime
         public string OpponentName { get; private set; }
         public string LastEventText { get; private set; }
         public FinisherDenial FinisherStatus => Sim != null ? Sim.CanFinish(Sim.A) : FinisherDenial.NoFinisherMove;
+        /// <summary>Optional replacement for the player's controller input (used by the Chapter autopilot). Cleared when the fight ends.</summary>
+        public System.Func<CombatSimulation, FighterInput> PlayerBrain { get; set; }
 
         private string _opponentId, _locationId;
         private VenueType _venue;
@@ -29,6 +31,8 @@ namespace FFTS.Runtime
         private FighterView _playerView, _opponentView;
         private FighterAnimator _playerAnim, _opponentAnim;   // present only once the rigged character prefabs exist
         private GameObject _opponentGo;
+        private GameObject _hiddenNpcBody;   // the opponent's world body, hidden while their fight body is out
+        private string _opponentNpcId;
         private float _accumulator, _endTimer;
         private ButtonMask _latchedPresses;
         private readonly List<string> _witnesses = new List<string>();
@@ -62,6 +66,11 @@ namespace FFTS.Runtime
             _playerView = gm.Player.gameObject.GetComponent<FighterView>();
             if (_playerView == null) _playerView = gm.Player.gameObject.AddComponent<FighterView>();
             _playerView.Bind(a);
+            // The opponent's own world body steps out while the fight body is in: otherwise two capsules overlap (BUG-025).
+            _opponentNpcId = GameSession.NpcIdForFighter(opponentFighterId);
+            _hiddenNpcBody = FindNpcBody(_opponentNpcId);
+            if (_hiddenNpcBody != null) _hiddenNpcBody.SetActive(false);
+            gm.Session.LivingWorld?.Hold(_opponentNpcId, true);
             _opponentGo = Graybox.Capsule("Opponent " + oppDef.DisplayName, null, _origin + _axis * 1.1f, "#8a8a8a");
             _opponentView = _opponentGo.AddComponent<FighterView>();
             _opponentView.Bind(b);
@@ -71,6 +80,16 @@ namespace FFTS.Runtime
             if (_opponentAnim != null) _opponentAnim.Bind(b);
             _accumulator = 0; _endTimer = 0; _latchedPresses = ButtonMask.None;
             gm.Notify("FIGHT: " + OpponentName + " (" + _venue + ")");
+        }
+
+        /// <summary>The active world object standing in for an NPC: a scheduled <see cref="NpcAgent"/> or a static placement.</summary>
+        private static GameObject FindNpcBody(string npcId)
+        {
+            foreach (var a in Object.FindObjectsByType<NpcAgent>(FindObjectsSortMode.None))
+                if (a.NpcId == npcId) return a.gameObject;
+            foreach (var n in Object.FindObjectsByType<NpcPresence>(FindObjectsSortMode.None))
+                if (n.Placement != null && n.Placement.NpcId == npcId) return n.gameObject;
+            return null;
         }
 
         private void CollectWitnesses(CoreGameManager gm)
@@ -102,7 +121,7 @@ namespace FFTS.Runtime
             if (Sim.IsOver)
             {
                 _endTimer += Time.deltaTime;
-                if (_endTimer > 2.5f) End(gm);
+                if (_endTimer > 2.5f) { End(gm); return; } // End() clears Sim; presenting after it threw a NullReferenceException (BUG-021)
                 UpdateViews(gm);
                 return;
             }
@@ -114,7 +133,7 @@ namespace FFTS.Runtime
                 _accumulator -= dt;
                 var tickFrame = frame; tickFrame.Pressed = _latchedPresses; _latchedPresses = ButtonMask.None;
                 float toward = Mathf.Sign(Sim.B.X - Sim.A.X);
-                var playerInput = CombatInputMapper.Map(tickFrame, toward);
+                var playerInput = PlayerBrain != null ? PlayerBrain(Sim) : CombatInputMapper.Map(tickFrame, toward);
                 Sim.Step(playerInput, Ai.Think(Sim));
                 foreach (var e in Sim.Events) HandleEvent(gm, e);
             }
@@ -174,10 +193,13 @@ namespace FFTS.Runtime
             if (_playerAnim != null) _playerAnim.Unbind();
             if (_opponentAnim != null) _opponentAnim.Unbind();
             if (_opponentGo != null) Destroy(_opponentGo);
+            if (_hiddenNpcBody != null) _hiddenNpcBody.SetActive(true);
+            _hiddenNpcBody = null;
+            gm.Session.LivingWorld?.Hold(_opponentNpcId, false);
             var cc = player.GetComponent<CharacterController>();
             if (cc != null) cc.enabled = true;
             Rig()?.SetExplore();
-            Sim = null; Ai = null;
+            Sim = null; Ai = null; PlayerBrain = null;
             gm.Unlock(this);
 
             bool won = result.WinnerId == PlayerFighterId;

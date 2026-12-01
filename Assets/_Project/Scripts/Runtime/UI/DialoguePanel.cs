@@ -9,6 +9,8 @@ namespace FFTS.Runtime
         private DialogueRunner _runner;
         private string _speakerFallback;
         public bool IsOpen => _runner != null;
+        /// <summary>The conversation on screen, or null. Read-only use (the autopilot logs lines from it).</summary>
+        public DialogueRunner Runner => _runner;
 
         private string _npcId;
 
@@ -39,6 +41,15 @@ namespace FFTS.Runtime
                 var gm = CoreGameManager.Instance;
                 gm.Fights.Begin(outcome.StartFight, null, gm.CurrentLocationId());
             }
+        }
+
+        /// <summary>Chooses an offered option by id, exactly as clicking it would. False if it is not offered right now.</summary>
+        public bool Pick(string optionId)
+        {
+            if (_runner == null || _runner.Current == null) return false;
+            foreach (var o in _runner.AvailableOptions())
+                if (o.Id == optionId) { Choose(o); return true; }
+            return false;
         }
 
         private void OnGUI()
